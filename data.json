@@ -4,259 +4,163 @@
         "buyQuantity": 1,
         "items": [
             {
-                "store": "K‑Citymarket Kerava",
-                "distance": 12.0,
-                "product": "Coca-Cola Zero 0,33l 24-pack",
-                "basePrice": 16.15,
-                "liters": 7.92,
-                "deposit": 2.4
-            },
-            {
-                "store": "K‑Citymarket Kerava",
-                "distance": 12.0,
-                "product": "Fanta Appelsiini Zero virvoitusjuoma 0,33l 24-pack",
-                "basePrice": 16.25,
-                "liters": 7.92,
-                "deposit": 2.4
-            },
-            {
-                "store": "K‑Citymarket Kerava",
-                "distance": 12.0,
-                "product": "Sprite Zero Sugar Lemon-Lime virvoitusjuoma 0,33l 24-pack",
-                "basePrice": 16.25,
-                "liters": 7.92,
-                "deposit": 2.4
-            },
-            {
-                "store": "K‑Citymarket Kerava",
-                "distance": 12.0,
-                "product": "Fanta Vadelma Zero virvoitusjuoma 0,33l 24-pack",
-                "basePrice": 16.25,
-                "liters": 7.92,
-                "deposit": 2.4
-            },
-            {
-                "store": "K‑Citymarket Kerava",
-                "distance": 12.0,
-                "product": "Coca-Cola 0,33l 24-pack",
-                "basePrice": 20.2,
-                "liters": 7.92,
-                "deposit": 2.4
-            },
-            {
-                "store": "K‑Supermarket Karuselli",
-                "distance": 12.0,
-                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
-                "basePrice": 8.99,
-                "liters": 5.94,
-                "deposit": 1.8
-            },
-            {
-                "store": "K‑Market Parila",
-                "distance": 5.0,
-                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
-                "basePrice": 14.9,
-                "liters": 5.94,
-                "deposit": 2.7
-            },
-            {
                 "store": "K‑Market Sahankulma",
                 "distance": 4.0,
-                "product": "Pepsi Max 0,33L tlk 6-pack",
-                "basePrice": 5.39,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.45,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Hartwall Jaffa Appelsiini sokeriton virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.39,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Hartwall Jaffa Lemonade sokeriton virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.39,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Hartwall Jaffa Italia sokeriton virvoitusjuoma 0,33 6-pack",
-                "basePrice": 5.39,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Pepsi Max Mango virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.39,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.45,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Parila",
-                "distance": 5.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.19,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Lahela",
-                "distance": 3.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.45,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Supermarket Karuselli",
-                "distance": 12.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.29,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Kalevantori",
-                "distance": 12.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.39,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Citymarket Kerava",
-                "distance": 12.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.15,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Keravan asema",
-                "distance": 12.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.49,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Supermarket Oregano",
-                "distance": 16.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.29,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Supermarket Korso",
-                "distance": 15.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.35,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Ahjontori",
-                "distance": 12.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.39,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Parila",
-                "distance": 5.0,
-                "product": "Mountain Dew No Sugar 0,33l 6-pack",
-                "basePrice": 6.59,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
-                "basePrice": 2.75,
-                "liters": 0.5,
-                "deposit": 0.2
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Smurffit päärynän makuinen sokeriton virvoitusjuoma 0,5l",
-                "basePrice": 2.75,
-                "liters": 0.5,
-                "deposit": 0.2
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Smurffi Päärynälimonadi 0,5l",
-                "basePrice": 3.15,
-                "liters": 0.5,
-                "deposit": 0.2
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Muumi Metsämansikka 0,5l virvoitusjuoma",
-                "basePrice": 3.15,
-                "liters": 0.5,
-                "deposit": 0.2
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.99,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 6.29,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Parila",
-                "distance": 5.0,
-                "product": "Nocco Julmust energiajuoma 0,33l",
-                "basePrice": 2.3333333333333335,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
                 "liters": 0.33,
                 "deposit": 0.15
             },
             {
-                "store": "K‑Market Kulomäki",
+                "store": "K‑Market Parila",
+                "distance": 5.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Lahela",
+                "distance": 3.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Karuselli",
+                "distance": 12.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Citymarket Kerava",
+                "distance": 12.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.39,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Keravan asema",
+                "distance": 12.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Oregano",
+                "distance": 16.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Riskiläkuja",
+                "distance": 18.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Korso",
                 "distance": 15.0,
-                "product": "Volt Cola 0,5L",
-                "basePrice": 3.45,
-                "liters": 0.5,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Ahjontori",
+                "distance": 12.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Sahankulma",
+                "distance": 4.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Parila",
+                "distance": 5.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.89,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Lahela",
+                "distance": 3.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Karuselli",
+                "distance": 12.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Kalevantori",
+                "distance": 12.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.89,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Citymarket Kerava",
+                "distance": 12.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Keravan asema",
+                "distance": 12.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Oregano",
+                "distance": 16.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Riskiläkuja",
+                "distance": 18.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.89,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Korso",
+                "distance": 15.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
                 "deposit": 0.15
             }
         ]
@@ -264,475 +168,273 @@
     "24-pack-limut": {
         "name": "24-packit (Limut)",
         "buyQuantity": 2,
-        "items": [
-            {
-                "store": "K‑Citymarket Kerava",
-                "distance": 12.0,
-                "product": "Coca-Cola Zero 0,33l 24-pack",
-                "basePrice": 16.15,
-                "liters": 7.92,
-                "deposit": 2.4
-            },
-            {
-                "store": "K‑Citymarket Kerava",
-                "distance": 12.0,
-                "product": "Fanta Appelsiini Zero virvoitusjuoma 0,33l 24-pack",
-                "basePrice": 16.25,
-                "liters": 7.92,
-                "deposit": 2.4
-            },
-            {
-                "store": "K‑Citymarket Kerava",
-                "distance": 12.0,
-                "product": "Sprite Zero Sugar Lemon-Lime virvoitusjuoma 0,33l 24-pack",
-                "basePrice": 16.25,
-                "liters": 7.92,
-                "deposit": 2.4
-            },
-            {
-                "store": "K‑Citymarket Kerava",
-                "distance": 12.0,
-                "product": "Fanta Vadelma Zero virvoitusjuoma 0,33l 24-pack",
-                "basePrice": 16.25,
-                "liters": 7.92,
-                "deposit": 2.4
-            },
-            {
-                "store": "K‑Citymarket Kerava",
-                "distance": 12.0,
-                "product": "Coca-Cola 0,33l 24-pack",
-                "basePrice": 20.2,
-                "liters": 7.92,
-                "deposit": 2.4
-            }
-        ]
+        "items": []
     },
     "novelle": {
         "name": "24-packit (Novelle)",
         "buyQuantity": 2,
-        "items": [
-            {
-                "store": "K‑Supermarket Karuselli",
-                "distance": 12.0,
-                "product": "Hartwall Novelle kivennäisvesi 0,33l 24-pack",
-                "basePrice": 11.99,
-                "liters": 7.92,
-                "deposit": 2.4
-            },
-            {
-                "store": "K‑Supermarket Karuselli",
-                "distance": 12.0,
-                "product": "Hartwall Novelle Citronelle kivennäisvesi 0,33l 24-pack",
-                "basePrice": 11.99,
-                "liters": 7.92,
-                "deposit": 2.4
-            },
-            {
-                "store": "K‑Supermarket Karuselli",
-                "distance": 12.0,
-                "product": "Hartwall Novelle Plus Sinkki E 0,33l 12-pack",
-                "basePrice": 10.75,
-                "liters": 7.92,
-                "deposit": 2.4
-            }
-        ]
+        "items": []
     },
     "18-pack": {
         "name": "18-packit",
         "buyQuantity": 2,
-        "items": [
-            {
-                "store": "K‑Supermarket Karuselli",
-                "distance": 12.0,
-                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
-                "basePrice": 8.99,
-                "liters": 5.94,
-                "deposit": 1.8
-            }
-        ]
+        "items": []
     },
     "18-pack-tulkki": {
         "name": "18-packit (Tölkki)",
         "buyQuantity": 2,
-        "items": [
-            {
-                "store": "K‑Market Parila",
-                "distance": 5.0,
-                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
-                "basePrice": 14.9,
-                "liters": 5.94,
-                "deposit": 2.7
-            }
-        ]
+        "items": []
     },
     "6-pack": {
         "name": "6-packit",
         "buyQuantity": 4,
-        "items": [
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Pepsi Max 0,33L tlk 6-pack",
-                "basePrice": 5.39,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.45,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Hartwall Jaffa Appelsiini sokeriton virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.39,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Hartwall Jaffa Lemonade sokeriton virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.39,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Hartwall Jaffa Italia sokeriton virvoitusjuoma 0,33 6-pack",
-                "basePrice": 5.39,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Pepsi Max Mango virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.39,
-                "liters": 1.98,
-                "deposit": 0.9
-            }
-        ]
+        "items": []
     },
     "7up": {
         "name": "7up 6-packit",
         "buyQuantity": 4,
-        "items": [
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.45,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Parila",
-                "distance": 5.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.19,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Lahela",
-                "distance": 3.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.45,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Supermarket Karuselli",
-                "distance": 12.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.29,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Kalevantori",
-                "distance": 12.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.39,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Citymarket Kerava",
-                "distance": 12.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.15,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Keravan asema",
-                "distance": 12.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.49,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Supermarket Oregano",
-                "distance": 16.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.29,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Supermarket Korso",
-                "distance": 15.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.35,
-                "liters": 1.98,
-                "deposit": 0.9
-            },
-            {
-                "store": "K‑Market Ahjontori",
-                "distance": 12.0,
-                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.39,
-                "liters": 1.98,
-                "deposit": 0.9
-            }
-        ]
+        "items": []
     },
     "mountaindew": {
         "name": "Mountain Dew 6-packit",
         "buyQuantity": 4,
-        "items": [
-            {
-                "store": "K‑Market Parila",
-                "distance": 5.0,
-                "product": "Mountain Dew No Sugar 0,33l 6-pack",
-                "basePrice": 6.59,
-                "liters": 1.98,
-                "deposit": 0.9
-            }
-        ]
+        "items": []
     },
     "muumilimu": {
         "name": "Muumilimu (0.5L)",
         "buyQuantity": 4,
-        "items": [
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
-                "basePrice": 2.75,
-                "liters": 0.5,
-                "deposit": 0.2
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Smurffit päärynän makuinen sokeriton virvoitusjuoma 0,5l",
-                "basePrice": 2.75,
-                "liters": 0.5,
-                "deposit": 0.2
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Smurffi Päärynälimonadi 0,5l",
-                "basePrice": 3.15,
-                "liters": 0.5,
-                "deposit": 0.2
-            },
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Muumi Metsämansikka 0,5l virvoitusjuoma",
-                "basePrice": 3.15,
-                "liters": 0.5,
-                "deposit": 0.2
-            }
-        ]
+        "items": []
     },
     "muumilimu-6pack": {
         "name": "Muumilimu 6-pack (Tölkki)",
         "buyQuantity": 4,
-        "items": [
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 5.99,
-                "liters": 1.98,
-                "deposit": 0.9
-            }
-        ]
+        "items": []
     },
     "dr-pepper": {
         "name": "Dr. Pepper",
         "buyQuantity": 4,
-        "items": [
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
-                "basePrice": 6.29,
-                "liters": 1.98,
-                "deposit": 0.9
-            }
-        ]
+        "items": []
     },
     "julmust": {
         "name": "Nocco Julmust",
         "buyQuantity": 4,
+        "items": []
+    },
+    "volt-cola": {
+        "name": "Volt Cola (0.5L)",
+        "buyQuantity": 4,
+        "items": []
+    },
+    "olvi-hard-seltzer-cherry-pop": {
+        "name": "Olvi Hard Seltzer Cherry Pop",
+        "buyQuantity": 1,
         "items": [
+            {
+                "store": "K‑Market Sahankulma",
+                "distance": 4.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
             {
                 "store": "K‑Market Parila",
                 "distance": 5.0,
-                "product": "Nocco Julmust energiajuoma 0,33l",
-                "basePrice": 2.3333333333333335,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Lahela",
+                "distance": 3.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Karuselli",
+                "distance": 12.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Citymarket Kerava",
+                "distance": 12.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.39,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Keravan asema",
+                "distance": 12.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Oregano",
+                "distance": 16.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Riskiläkuja",
+                "distance": 18.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Korso",
+                "distance": 15.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Ahjontori",
+                "distance": 12.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
                 "liters": 0.33,
                 "deposit": 0.15
             }
         ]
     },
-    "volt-cola": {
-        "name": "Volt Cola (0.5L)",
-        "buyQuantity": 4,
+    "koff-ld-vibe-cherry": {
+        "name": "Koff Long Drink Vibe Cherry",
+        "buyQuantity": 1,
         "items": [
             {
-                "store": "K‑Market Kulomäki",
+                "store": "K‑Market Sahankulma",
+                "distance": 4.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Parila",
+                "distance": 5.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.89,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Lahela",
+                "distance": 3.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Karuselli",
+                "distance": 12.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Kalevantori",
+                "distance": 12.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.89,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Citymarket Kerava",
+                "distance": 12.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Keravan asema",
+                "distance": 12.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Oregano",
+                "distance": 16.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Market Riskiläkuja",
+                "distance": 18.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.89,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Korso",
                 "distance": 15.0,
-                "product": "Volt Cola 0,5L",
-                "basePrice": 3.45,
-                "liters": 0.5,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
                 "deposit": 0.15
             }
         ]
     },
-    "olvi-hard-seltzer-cherry-pop": {
-        "name": "Olvi Hard Seltzer Cherry Pop",
-        "buyQuantity": 1,
-        "items": []
-    },
-    "koff-ld-vibe-cherry": {
-        "name": "Koff Long Drink Vibe Cherry",
-        "buyQuantity": 1,
-        "items": []
-    },
     "elonen-kuningatarkakku": {
         "name": "Elonen Kuningatarkakku",
         "buyQuantity": 1,
-        "items": [
-            {
-                "store": "K‑Citymarket Kerava",
-                "distance": 12.0,
-                "product": "Elonen kuningatarkakku 650g",
-                "basePrice": 14.95,
-                "liters": 0.65,
-                "deposit": 0.0
-            }
-        ]
+        "items": []
     },
     "elonen-mansikka-taytekakku": {
         "name": "Elonen Mansikkatäytekakku",
         "buyQuantity": 1,
-        "items": [
-            {
-                "store": "K‑Citymarket Kerava",
-                "distance": 12.0,
-                "product": "Elonen mansikka täytekakku 800g",
-                "basePrice": 19.95,
-                "liters": 0.8,
-                "deposit": 0.0
-            }
-        ]
+        "items": []
     },
     "elonen-kinuskikakku": {
         "name": "Elonen Kinuskikakku",
         "buyQuantity": 1,
-        "items": [
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Elonen kinuskikakku 800g",
-                "basePrice": 23.99,
-                "liters": 0.8,
-                "deposit": 0.0
-            }
-        ]
+        "items": []
     },
     "nocco-joulukalenteri-2026": {
         "name": "NOCCO Joulukalenteri 2026",
         "buyQuantity": 1,
-        "items": [
-            {
-                "store": "K‑Market Parila",
-                "distance": 5.0,
-                "product": "Nocco Joulukalenteri 2026 23 tlk energiajuoma 0,33l",
-                "basePrice": 64.99,
-                "liters": 7.59,
-                "deposit": 3.45
-            }
-        ]
+        "items": []
     },
     "redbull-joulukalenteri": {
         "name": "Red Bull Joulukalenteri",
         "buyQuantity": 1,
-        "items": [
-            {
-                "store": "K‑Market Sahankulma",
-                "distance": 4.0,
-                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
-                "basePrice": 49.99,
-                "liters": 6.0,
-                "deposit": 3.6
-            }
-        ]
+        "items": []
     },
     "pringles-joulukalenteri": {
         "name": "Pringles Joulukalenteri",
         "buyQuantity": 1,
-        "items": [
-            {
-                "store": "K‑Market Parila",
-                "distance": 5.0,
-                "product": "Pringles Joulukalenteri 990g",
-                "basePrice": 29.9,
-                "liters": 0.99,
-                "deposit": 0.0
-            }
-        ]
+        "items": []
     },
     "twinings-teejoulukalenteri": {
         "name": "Twinings Teejoulukalenteri",
         "buyQuantity": 1,
-        "items": [
-            {
-                "store": "K‑Supermarket Pajala",
-                "distance": 11.0,
-                "product": "Twinings Teejoulukalenteri 24pss lajitelma",
-                "basePrice": 20.69,
-                "liters": 4.8,
-                "deposit": 0.0
-            }
-        ]
+        "items": []
     },
     "ets-teejoulukalenteri": {
         "name": "ETS Teejoulukalenteri",
         "buyQuantity": 1,
-        "items": [
-            {
-                "store": "K‑Citymarket Jumbo",
-                "distance": 18.0,
-                "product": "English Tea Shop Teejoulukalenteri punainen pyramidi 50g luomu",
-                "basePrice": 17.29,
-                "liters": 4.8,
-                "deposit": 0.0
-            }
-        ]
+        "items": []
     }
 }
