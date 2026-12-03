@@ -2,10 +2,16 @@ import json
 import os
 import re
 import subprocess
+import sys
 from playwright.sync_api import sync_playwright
 
 # Tarkistetaan automaattisesti, ajetaanko skriptiä GitHub Actionsissa (CI) vai omalla koneella
 is_ci = os.getenv("CI") is not None
+
+# Oletuskauppamäärät (0 = ohita kategoria kokonaan)
+# Komentoriviltä voi halutessaan antaa: python skripti.py <oletus_kaupat> <lonkero_ja_seltzer_kaupat>
+DEFAULT_STORE_COUNT = int(sys.argv[1]) if len(sys.argv) > 1 else 50
+DRINK_STORE_COUNT = int(sys.argv[2]) if len(sys.argv) > 2 else 50
 
 # Täydennetty etäisyyssanakirja Tuusulasta (km yhdensuuntaisesti)
 TUUSULA_DISTANCES = {
@@ -233,7 +239,7 @@ def set_store_to_hyrra(page):
     try:
         page.goto("https://www.k-ruoka.fi/kauppa/k-supermarket-hyrra", timeout=30000)
         page.wait_for_timeout(2000)
-        
+
         onetrust_btn = page.locator(
             '#onetrust-accept-btn-handler, button:has-text("Hyväksy kaikki")'
         )
@@ -243,7 +249,7 @@ def set_store_to_hyrra(page):
                 page.wait_for_timeout(1000)
             except Exception:
                 pass
-                
+
         select_btn = page.locator(
             'button:has-text("Valitse kaupaksi"), button:has-text("Valitse tämä kauppa")'
         )
@@ -294,16 +300,42 @@ def get_store_links_from_page(page):
     """)
 
 
+def parse_price_and_qty(price_text: str):
+    """Poimii hinnan ja mahdollisen monipakkausmäärän (esim. '7 kpl / 10,00 €' tai '3 kpl / 5,00 €')."""
+    if not price_text:
+        return None
+
+    match = re.search(r"(\d+[\.,]\d+|\d+)\s*€", price_text)
+    if not match:
+        return None
+
+    total_val = float(match.group(1).replace(",", "."))
+
+    # Tunnistetaan monipakkaustarjous vain hintatekstistä (esim. '3 kpl', '7 kpl')
+    qty = 1
+    qty_match = re.search(r"(?:^|\s|/)(\d{1,2})\s*kpl\b", price_text, re.IGNORECASE)
+    if qty_match:
+        parsed_qty = int(qty_match.group(1))
+        if 2 <= parsed_qty <= 24:
+            qty = parsed_qty
+
+    return total_val / qty
+
+
 def check_product_group(
     search_url: str,
     group_label: str,
-    target_store_count: int = 50,
+    target_store_count: int = DEFAULT_STORE_COUNT,
     required_keywords: list = None,
     exclude_keywords: list = None,
     liters: float = 7.92,
     total_deposit: float = 0.0,
 ):
-    print(f"\n🥤 HAETAAN KATEGORIA: {group_label.upper()}")
+    if target_store_count <= 0:
+        print(f"\n⏭️ OHITETAAN KATEGORIA: {group_label.upper()} (target_store_count={target_store_count})")
+        return []
+
+    print(f"\n🥤 HAETAAN KATEGORIA: {group_label.upper()} (kauppoja: {target_store_count})")
 
     if required_keywords is None:
         required_keywords = []
@@ -377,8 +409,8 @@ def check_product_group(
                     () => {
                         const items = [];
                         const parseCard = (card) => {
-                            const nameEl = card.querySelector('h3, h4, [class*="title"], [class*="Name"]');
-                            const priceEl = card.querySelector('[class*="price"], [class*="Price"], [class*="price-container"]');
+                            const nameEl = card.querySelector('[data-testid="product-name"], h3, h4, [class*="title"], [class*="Name"]');
+                            const priceEl = card.querySelector('[data-testid="product-price"], [class*="ProductPrice__Container"], [class*="price-container"]');
                             
                             if (nameEl) {
                                 const name = nameEl.innerText.trim().replace(/\\n/g, ' ');
@@ -391,8 +423,8 @@ def check_product_group(
                             }
                         };
 
-                        const h1 = document.querySelector('h1');
-                        const mainPriceEl = document.querySelector('[class*="price-container"], [class*="Price"], [class*="price"]');
+                        const h1 = document.querySelector('[data-testid="product-name"], h1');
+                        const mainPriceEl = document.querySelector('[data-testid="product-price"], [class*="ProductPrice__Container"], [class*="price-container"]');
                         if (h1) {
                             const name = h1.innerText.trim().replace(/\\n/g, ' ');
                             const price = mainPriceEl ? mainPriceEl.innerText.trim().replace(/\\n/g, ' ') : '';
@@ -441,27 +473,15 @@ def check_product_group(
                     if any(ex in p_name for ex in exclude_keywords):
                         continue
 
-                    match = re.search(r"(\d+[\.,]\d+|\d+)\s*€", p["price"])
-                    if match:
-                        total_val = float(match.group(1).replace(",", "."))
-                        
-                        # Etsitään monipakkauksen määrä (2 kpl, 3 kpl, 5 kpl jne.) hintatekstistä tai kortilta
-                        combined_text = f"{p.get('price', '')} {p.get('cardText', '')}"
-                        qty = 1
-                        qty_match = re.search(r"(?:/|\b)([2345])\s*kpl", combined_text, re.IGNORECASE)
-                        if qty_match:
-                            qty = int(qty_match.group(1))
-
-                        # Lasketaan yksikköhinta (esim. 7 € / 3 kpl = 2.33 €)
-                        unit_val = total_val / qty
-
+                    unit_val = parse_price_and_qty(p.get("price", ""))
+                    if unit_val is not None:
                         results.append({
                             "store": s_name,
                             "distance": s_dist,
                             "product": p["name"],
                             "basePrice": unit_val,
-                            "liters": liters,       # Yhden yksikön litrat (esim. 0.33 l)
-                            "deposit": total_deposit, # Yhden yksikön pantti (esim. 0.15 €)
+                            "liters": liters,
+                            "deposit": total_deposit,
                         })
 
     return results
@@ -492,7 +512,7 @@ if __name__ == "__main__":
             "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=Coca%20cola&tuote=coca-cola-zero-033l-kmp-24-pack-6415600550413"
         ),
         group_label="24-packit (Limut)",
-        target_store_count=50,
+        target_store_count=DEFAULT_STORE_COUNT,
         required_keywords=["24"],
         exclude_keywords=["novelle", "kivennäisvesi", "vichy"],
         liters=7.92,
@@ -504,7 +524,7 @@ if __name__ == "__main__":
             "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=novelle&tuote=novelle-kivennaisve-033l-kmp-24-pack-6413601003846"
         ),
         group_label="24-packit (Novelle)",
-        target_store_count=50,
+        target_store_count=DEFAULT_STORE_COUNT,
         required_keywords=["novelle"],
         exclude_keywords=[],
         liters=7.92,
@@ -516,7 +536,7 @@ if __name__ == "__main__":
             "https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat/cola-juomat?tuote=pepsi-max-033l-kmp-18-pack-6413605291584"
         ),
         group_label="18-packit",
-        target_store_count=50,
+        target_store_count=DEFAULT_STORE_COUNT,
         required_keywords=["18"],
         exclude_keywords=["novelle", "kivennäisvesi"],
         liters=5.94,
@@ -528,7 +548,7 @@ if __name__ == "__main__":
             "https://www.k-ruoka.fi/haku?q=24%20pack%20pepsi&tuote=pepsi-max-033l-tlk-18-pack-6413605203440"
         ),
         group_label="18-packit (Tölkki)",
-        target_store_count=50,
+        target_store_count=DEFAULT_STORE_COUNT,
         required_keywords=["18"],
         exclude_keywords=["novelle", "kivennäisvesi"],
         liters=5.94,
@@ -540,7 +560,7 @@ if __name__ == "__main__":
             "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=Pepsi%20max&tuote=pepsi-max-033l-tlk-6-pack-6413605015555"
         ),
         group_label="6-packit",
-        target_store_count=100,
+        target_store_count=DEFAULT_STORE_COUNT,
         required_keywords=["6"],
         exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
         liters=1.98,
@@ -552,7 +572,7 @@ if __name__ == "__main__":
             "https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=7up-zero-sugar-033l-tlk-6-pack-6413605254411"
         ),
         group_label="7up 6-packit",
-        target_store_count=100,
+        target_store_count=DEFAULT_STORE_COUNT,
         required_keywords=["7up"],
         exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
         liters=1.98,
@@ -564,7 +584,7 @@ if __name__ == "__main__":
             "https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=mountain-dew-no-sugar-033l-tlk-6-pack-6413605191600"
         ),
         group_label="Mountain Dew 6-packit",
-        target_store_count=100,
+        target_store_count=DEFAULT_STORE_COUNT,
         required_keywords=["mountain", "dew"],
         exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
         liters=1.98,
@@ -576,7 +596,7 @@ if __name__ == "__main__":
             "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=Muumi&tuote=muumi-metsamansikka-sokeriton-05l-kmp-6415600566667"
         ),
         group_label="Muumilimu (0.5L)",
-        target_store_count=100,
+        target_store_count=DEFAULT_STORE_COUNT,
         required_keywords=["0,5l"],
         exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
         liters=0.5,
@@ -588,7 +608,7 @@ if __name__ == "__main__":
             "https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=muumi-metsamansikka-033l-tlk-6-pack-6415600591737"
         ),
         group_label="Muumilimu 6-pack (Tölkki)",
-        target_store_count=100,
+        target_store_count=DEFAULT_STORE_COUNT,
         required_keywords=["muumi"],
         exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
         liters=1.98,
@@ -600,7 +620,7 @@ if __name__ == "__main__":
             "https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=dr-pepper-original-033l-tlk-6-pack-6415600596589"
         ),
         group_label="Dr. Pepper",
-        target_store_count=100,
+        target_store_count=DEFAULT_STORE_COUNT,
         required_keywords=["dr", "pepper"],
         exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
         liters=1.98,
@@ -612,7 +632,7 @@ if __name__ == "__main__":
             "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=julmust&tuote=nocco-julmust-033l-tlk-7340131605853"
         ),
         group_label="Nocco Julmust",
-        target_store_count=100,
+        target_store_count=DEFAULT_STORE_COUNT,
         required_keywords=["julmust"],
         exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
         liters=0.33,
@@ -624,14 +644,134 @@ if __name__ == "__main__":
             "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=volt%20cola&tuote=volt-cola-energy-05l-tlk-4027752000795"
         ),
         group_label="Volt Cola",
-        target_store_count=50,
+        target_store_count=DEFAULT_STORE_COUNT,
         required_keywords=["volt", "cola"],
         exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
         liters=0.5,
         total_deposit=0.15,
     )
 
-    # Kokonaisvertailuun kerätään limut ja energiajuomat (Novelle jätetty pois)
+    res_hard_seltzer_cherry = check_product_group(
+        search_url=(
+            "https://www.k-ruoka.fi/haku?q=Seltzer&tuote=olvi-hard-seltzer-che-pop-45-033l-tlk-6419800082392"
+        ),
+        group_label="Olvi Hard Seltzer Cherry Pop",
+        target_store_count=DRINK_STORE_COUNT,
+        required_keywords=["cherry", "pop"],
+        exclude_keywords=[],
+        liters=0.33,
+        total_deposit=0.15,
+    )
+
+    res_koff_ld_cherry = check_product_group(
+        search_url=(
+            "https://www.k-ruoka.fi/haku?q=Long%20drink%20Cherry&tuote=koff-ld-vibe-55-033l-tlk-6415600595254"
+        ),
+        group_label="Koff Long Drink Vibe Cherry",
+        target_store_count=DRINK_STORE_COUNT,
+        required_keywords=["koff", "vibe"],
+        exclude_keywords=[],
+        liters=0.33,
+        total_deposit=0.15,
+    )
+
+    res_elonen_kuningatarkakku = check_product_group(
+        search_url=(
+            "https://www.k-ruoka.fi/haku?q=T%C3%A4ytekakku&tuote=elonen-kuningatarkakku-650g-6410580078131&kauppa=k-citymarket-hyvinkaa"
+        ),
+        group_label="Elonen Kuningatarkakku",
+        target_store_count=DEFAULT_STORE_COUNT,
+        required_keywords=["kuningatar"],
+        exclude_keywords=[],
+        liters=0.65,
+        total_deposit=0.0,
+    )
+
+    res_elonen_mansikkakakku = check_product_group(
+        search_url=(
+            "https://www.k-ruoka.fi/haku?q=T%C3%A4ytekakku&kauppa=k-citymarket-hyvinkaa&tuote=elonen-mansikka-taytekakku-800g-6410580008541"
+        ),
+        group_label="Elonen Mansikkatäytekakku",
+        target_store_count=DEFAULT_STORE_COUNT,
+        required_keywords=["mansikka"],
+        exclude_keywords=[],
+        liters=0.80,
+        total_deposit=0.0,
+    )
+
+    res_elonen_kinuskikakku = check_product_group(
+        search_url=(
+            "https://www.k-ruoka.fi/haku?q=T%C3%A4ytekakku&kauppa=k-citymarket-jarvenpaa&tuote=elonen-kakku-800g-kinuski-6410580078155"
+        ),
+        group_label="Elonen Kinuskikakku",
+        target_store_count=DEFAULT_STORE_COUNT,
+        required_keywords=["kinuski"],
+        exclude_keywords=[],
+        liters=0.80,
+        total_deposit=0.0,
+    )
+
+    res_nocco_joulukalenteri_2026 = check_product_group(
+        search_url=(
+            "https://www.k-ruoka.fi/haku?q=Nocco&tuote=nocco-joulukalenteri-2026-033l-23-tlk-7340131606195"
+        ),
+        group_label="NOCCO Joulukalenteri 2026",
+        target_store_count=DEFAULT_STORE_COUNT,
+        required_keywords=["nocco", "joulukalenteri"],
+        exclude_keywords=[],
+        liters=7.59,
+        total_deposit=3.45,
+    )
+
+    res_redbull_joulukalenteri = check_product_group(
+        search_url=(
+            "https://www.k-ruoka.fi/haku?q=Joulukalenteri&tuote=red-bull-joulukalenteri-26-025l-24-tlk-9002490299842"
+        ),
+        group_label="Red Bull Joulukalenteri",
+        target_store_count=DEFAULT_STORE_COUNT,
+        required_keywords=["red bull", "joulukalenteri"],
+        exclude_keywords=[],
+        liters=6.0,
+        total_deposit=3.60,
+    )
+
+    res_pringles_joulukalenteri = check_product_group(
+        search_url=(
+            "https://www.k-ruoka.fi/haku?q=Joulukalenteri%20pringles&tuote=pringles-joulukalenteri-990g-5053990195275"
+        ),
+        group_label="Pringles Joulukalenteri",
+        target_store_count=DEFAULT_STORE_COUNT,
+        required_keywords=["pringles", "joulukalenteri"],
+        exclude_keywords=[],
+        liters=0.99,
+        total_deposit=0.0,
+    )
+
+    res_twinings_teejoulukalenteri = check_product_group(
+        search_url=(
+            "https://www.k-ruoka.fi/haku?q=teejoulukalenteri&tuote=twinings-teejoulukalenteri-24pss-lajitel-0070177235734"
+        ),
+        group_label="Twinings Teejoulukalenteri",
+        target_store_count=DEFAULT_STORE_COUNT,
+        required_keywords=["twinings", "teejoulukalenteri"],
+        exclude_keywords=[],
+        liters=4.8,
+        total_deposit=0.0,
+    )
+
+    res_ets_teejoulukalenteri = check_product_group(
+        search_url=(
+            "https://www.k-ruoka.fi/haku?q=teejoulukalenteri&tuote=ets-teejoulukalenteri-pyr-50g-pun-luomu-0680275064589"
+        ),
+        group_label="ETS Teejoulukalenteri",
+        target_store_count=DEFAULT_STORE_COUNT,
+        required_keywords=["teejoulukalenteri"],
+        exclude_keywords=["twinings"],
+        liters=4.8,
+        total_deposit=0.0,
+    )
+
+    # Kokonaisvertailuun kerätään juomat (Novelle, kakut ja joulukalenterit omissa vertailuissaan)
     res_kokonais = (
         res_limut
         + res_18pack
@@ -644,6 +784,8 @@ if __name__ == "__main__":
         + res_drpepper
         + res_julmust
         + res_voltcola
+        + res_hard_seltzer_cherry
+        + res_koff_ld_cherry
     )
 
     output_data = {
@@ -684,6 +826,56 @@ if __name__ == "__main__":
         "dr-pepper": {"name": "Dr. Pepper", "buyQuantity": 4, "items": res_drpepper},
         "julmust": {"name": "Nocco Julmust", "buyQuantity": 4, "items": res_julmust},
         "volt-cola": {"name": "Volt Cola (0.5L)", "buyQuantity": 4, "items": res_voltcola},
+        "olvi-hard-seltzer-cherry-pop": {
+            "name": "Olvi Hard Seltzer Cherry Pop",
+            "buyQuantity": 1,
+            "items": res_hard_seltzer_cherry,
+        },
+        "koff-ld-vibe-cherry": {
+            "name": "Koff Long Drink Vibe Cherry",
+            "buyQuantity": 1,
+            "items": res_koff_ld_cherry,
+        },
+        "elonen-kuningatarkakku": {
+            "name": "Elonen Kuningatarkakku",
+            "buyQuantity": 1,
+            "items": res_elonen_kuningatarkakku,
+        },
+        "elonen-mansikka-taytekakku": {
+            "name": "Elonen Mansikkatäytekakku",
+            "buyQuantity": 1,
+            "items": res_elonen_mansikkakakku,
+        },
+        "elonen-kinuskikakku": {
+            "name": "Elonen Kinuskikakku",
+            "buyQuantity": 1,
+            "items": res_elonen_kinuskikakku,
+        },
+        "nocco-joulukalenteri-2026": {
+            "name": "NOCCO Joulukalenteri 2026",
+            "buyQuantity": 1,
+            "items": res_nocco_joulukalenteri_2026,
+        },
+        "redbull-joulukalenteri": {
+            "name": "Red Bull Joulukalenteri",
+            "buyQuantity": 1,
+            "items": res_redbull_joulukalenteri,
+        },
+        "pringles-joulukalenteri": {
+            "name": "Pringles Joulukalenteri",
+            "buyQuantity": 1,
+            "items": res_pringles_joulukalenteri,
+        },
+        "twinings-teejoulukalenteri": {
+            "name": "Twinings Teejoulukalenteri",
+            "buyQuantity": 1,
+            "items": res_twinings_teejoulukalenteri,
+        },
+        "ets-teejoulukalenteri": {
+            "name": "ETS Teejoulukalenteri",
+            "buyQuantity": 1,
+            "items": res_ets_teejoulukalenteri,
+        },
     }
 
     with open("data.json", "w", encoding="utf-8") as f:
