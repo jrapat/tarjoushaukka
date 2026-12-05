@@ -10,123 +10,190 @@
         body { font-family: 'Inter', sans-serif; }
     </style>
 </head>
-<body class="bg-slate-900 text-slate-100 p-4 sm:p-8 min-h-screen">
+<body class="bg-slate-950 text-slate-100 p-4 sm:p-8 min-h-screen">
     <div class="max-w-7xl mx-auto space-y-6">
-        
+
         <!-- Header -->
-        <header class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+        <header class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-2xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
             <div>
+                <div class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-2">
+                    <span>📍 Lähtöpiste: Tuusula</span>
+                    <span>•</span>
+                    <span>Edestakainen matka &amp; efektiivinen hinta</span>
+                </div>
                 <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-2">
-                    🥤 Juomavertailu & Matkakululaskuri
+                    🥤 Juomavertailu &amp; Matkakululaskuri
                 </h1>
-                <p class="text-slate-400 text-sm mt-1">Lähtöpiste: Tuusula • Automaattinen efektiivisen hinnan laskenta</p>
+                <p class="text-slate-400 text-sm mt-1">
+                    Vertaile kauppojen hintoja, etäisyyksiä, hintaeroja ja polttoaine- / sähkökustannuksia.
+                </p>
             </div>
-            
+
             <div class="flex flex-wrap items-center gap-4 w-full lg:w-auto justify-between lg:justify-end">
                 <!-- Kävijämäärälaskuri -->
-                <div class="flex items-center gap-2 text-xs text-slate-400 bg-slate-900/60 px-3 py-2 rounded-xl border border-slate-700/60">
+                <div class="flex items-center gap-2 text-xs text-slate-400 bg-slate-950/80 px-3 py-2 rounded-xl border border-slate-800">
                     <span>👁️ Kävijät:</span>
                     <img src="https://api.visitorbadge.io/api/visitors?path=tuusula-juomavertailu&countColor=%233b82f6&style=flat" alt="Kävijämäärä" class="inline-block h-4" />
-                </div>
-
-                <!-- Category Tabs -->
-                <div id="categoryTabs" class="flex flex-wrap gap-2">
-                    <!-- Dynamically generated -->
                 </div>
             </div>
         </header>
 
+        <!-- Category Tabs -->
+        <nav aria-label="Kategoriat" class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 shadow-lg">
+            <div id="categoryTabs" class="flex flex-wrap gap-2">
+                <!-- Dynamically generated -->
+            </div>
+        </nav>
+
+        <!-- Min / Max / Spread Summary Strip (Absoluuttinen hyllyhinta kaikista kaupoista) -->
+        <section id="spreadSummary" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Dynamically populated -->
+        </section>
+
         <!-- Main Content Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            
+
             <!-- Controls / Settings Sidebar -->
-            <div class="lg:col-span-1 space-y-6">
-                
+            <aside class="lg:col-span-1 space-y-6">
+
                 <!-- Vehicle Settings Card -->
-                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-lg space-y-4">
-                    <h2 class="text-lg font-semibold text-white border-b border-slate-700 pb-2">🚗 Autoasetukset</h2>
-                    
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+                    <h2 class="text-lg font-semibold text-white border-b border-slate-800 pb-2">🚗 Autoasetukset</h2>
+
                     <!-- EV Settings -->
                     <div class="space-y-3">
                         <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Sähköauto (EV)</h3>
                         <div>
-                            <label class="block text-xs text-slate-400 mb-1">Kulutus (kWh / 100km)</label>
-                            <input type="number" id="evConsumption" value="16.0" step="0.5" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
+                            <label class="block text-xs text-slate-400 mb-1">Kulutus (kWh / 100 km)</label>
+                            <input type="number" id="evConsumption" value="16.0" step="0.5" oninput="recalculate()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
                         </div>
                         <div>
                             <label class="block text-xs text-slate-400 mb-1">Sähkön hinta (€ / kWh)</label>
-                            <input type="number" id="evPrice" value="0.08" step="0.01" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
+                            <input type="number" id="evPrice" value="0.08" step="0.01" oninput="recalculate()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
                         </div>
                     </div>
 
-                    <hr class="border-slate-700">
+                    <hr class="border-slate-800">
 
                     <!-- ICE Settings -->
                     <div class="space-y-3">
                         <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">Polttomoottori (Bensa/Diesel)</h3>
                         <div>
-                            <label class="block text-xs text-slate-400 mb-1">Kulutus (l / 100km)</label>
-                            <input type="number" id="iceConsumption" value="6.0" step="0.1" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                            <label class="block text-xs text-slate-400 mb-1">Kulutus (l / 100 km)</label>
+                            <input type="number" id="iceConsumption" value="6.0" step="0.1" oninput="recalculate()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
                         </div>
                         <div>
                             <label class="block text-xs text-slate-400 mb-1">Polttoaineen hinta (€ / l)</label>
-                            <input type="number" id="icePrice" value="2.20" step="0.05" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                            <input type="number" id="icePrice" value="2.20" step="0.05" oninput="recalculate()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
                         </div>
                     </div>
 
-                    <button onclick="recalculate()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2 px-4 rounded-lg transition text-sm shadow-md cursor-pointer">
+                    <button onclick="recalculate()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 px-4 rounded-xl transition text-sm shadow-md cursor-pointer">
                         Laske uudelleen
                     </button>
                 </div>
 
-                <!-- Info Box -->
-                <div class="bg-slate-800/50 border border-slate-700/60 rounded-2xl p-5 text-xs text-slate-400 space-y-2">
-                    <p class="font-semibold text-slate-300">💡 Vinkki:</p>
-                    <p>Efektiivinen hinta laskee yhteen tuotteen hinnan sekä edestakaisen matkan polttoaine- / sähkökustannukset jaettuna ostomäärällä.</p>
+                <!-- Filter & View Card -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+                    <h2 class="text-lg font-semibold text-white border-b border-slate-800 pb-2">🎛️ Suodattimet &amp; Näkymä</h2>
+
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Hae kauppaa tai tuotetta</label>
+                        <input type="text" id="searchFilter" placeholder="Esim. Järvenpää, Cherry, 24-pack..." oninput="recalculate()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-blue-500">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-400 mb-1">
+                            <span>Maks. etäisyys (yhdensuuntainen)</span>
+                            <span id="maxDistLabel" class="text-slate-200 font-semibold">Kaikki</span>
+                        </div>
+                        <input type="range" id="maxDistance" min="5" max="220" step="5" value="220" oninput="updateDistLabel(); recalculate();" class="w-full accent-blue-500 cursor-pointer">
+                        <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                            <span>5 km</span>
+                            <span>50 km</span>
+                            <span>120 km</span>
+                            <span>220+ km</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1.5">Esitystapa</label>
+                        <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800">
+                            <button id="viewCardsBtn" onclick="setViewMode('cards')" class="py-1.5 px-2 rounded-lg text-xs font-medium bg-blue-600 text-white cursor-pointer transition">
+                                Top 10 Kortit
+                            </button>
+                            <button id="viewTableBtn" onclick="setViewMode('table')" class="py-1.5 px-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer transition">
+                                Kaikki (Taulukko)
+                            </button>
+                        </div>
+                    </div>
+
+                    <button onclick="resetFilters()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium py-2 px-3 rounded-xl transition text-xs cursor-pointer">
+                        Nollaa suodattimet
+                    </button>
                 </div>
-            </div>
+
+                <!-- Info Box -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 text-xs text-slate-400 space-y-2">
+                    <p class="font-semibold text-slate-300">💡 Miten laskenta toimii?</p>
+                    <p>Yläkortit näyttävät puhtaan hyllyhinnan kaikista kategorian kaupoista etäisyydestä riippumatta. Alemmissa listoissa efektiivinen hinta laskee yhteen tuotteen hinnan ja edestakaisen matkan kulut jaettuna ostomäärällä (<span id="buyQtyInfo" class="text-slate-200 font-medium">-</span>).</p>
+                    <p id="evVsIceDiffInfo" class="text-slate-300 pt-1"></p>
+                </div>
+            </aside>
 
             <!-- Results Section -->
-            <div class="lg:col-span-3 space-y-6">
-                
-                <!-- EV Top Choice Banner / List -->
-                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
-                    <div class="flex justify-between items-center mb-4">
+            <main class="lg:col-span-3 space-y-6">
+
+                <!-- EV Results -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
                         <h2 class="text-xl font-bold text-white flex items-center gap-2">
-                            ⚡ Sähköauton Top 10 -valinnat
+                            ⚡ Sähköauton tulokset
                         </h2>
-                        <span id="categoryTitleEV" class="text-xs bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full font-medium"></span>
+                        <div class="flex items-center gap-2">
+                            <span id="resultCountEV" class="text-xs text-slate-400 bg-slate-950 px-2.5 py-1 rounded-full border border-slate-800"></span>
+                            <span id="categoryTitleEV" class="text-xs bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 px-3 py-1 rounded-full font-medium"></span>
+                        </div>
                     </div>
                     <div id="evResultsList" class="space-y-3">
                         <!-- Dynamically populated -->
                     </div>
                 </div>
 
-                <!-- ICE Top Choice Banner / List -->
-                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
-                    <div class="flex justify-between items-center mb-4">
+                <!-- ICE Results -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
                         <h2 class="text-xl font-bold text-white flex items-center gap-2">
-                            ⛽ Polttomoottorin Top 10 -valinnat
+                            ⛽ Polttomoottorin tulokset
                         </h2>
-                        <span id="categoryTitleICE" class="text-xs bg-amber-500/20 text-amber-400 px-3 py-1 rounded-full font-medium"></span>
+                        <div class="flex items-center gap-2">
+                            <span id="resultCountICE" class="text-xs text-slate-400 bg-slate-950 px-2.5 py-1 rounded-full border border-slate-800"></span>
+                            <span id="categoryTitleICE" class="text-xs bg-amber-500/15 text-amber-400 border border-amber-500/25 px-3 py-1 rounded-full font-medium"></span>
+                        </div>
                     </div>
                     <div id="iceResultsList" class="space-y-3">
                         <!-- Dynamically populated -->
                     </div>
                 </div>
 
-            </div>
+            </main>
         </div>
     </div>
 
     <script>
         let categories = {};
+        let currentCategoryKey = "kokonaisvertailu";
+        let viewMode = "cards"; // "cards" | "table"
 
         async function loadData() {
             try {
                 const response = await fetch('data.json?t=' + new Date().getTime());
                 if (!response.ok) throw new Error('Dataa ei löytynyt');
                 categories = await response.json();
+                if (!categories[currentCategoryKey]) {
+                    const keys = Object.keys(categories);
+                    if (keys.length > 0) currentCategoryKey = keys[0];
+                }
                 initTabs();
                 recalculate();
             } catch (error) {
@@ -136,17 +203,36 @@
         }
 
         window.onload = () => {
+            updateDistLabel();
             loadData();
         };
 
-        let currentCategoryKey = "kokonaisvertailu";
+        function setViewMode(mode) {
+            viewMode = mode;
+            document.getElementById("viewCardsBtn").className = `py-1.5 px-2 rounded-lg text-xs font-medium cursor-pointer transition ${mode === 'cards' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'}`;
+            document.getElementById("viewTableBtn").className = `py-1.5 px-2 rounded-lg text-xs font-medium cursor-pointer transition ${mode === 'table' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'}`;
+            recalculate();
+        }
+
+        function updateDistLabel() {
+            const val = parseInt(document.getElementById("maxDistance").value, 10);
+            document.getElementById("maxDistLabel").innerText = val >= 220 ? "Kaikki" : `≤ ${val} km`;
+        }
+
+        function resetFilters() {
+            document.getElementById("searchFilter").value = "";
+            document.getElementById("maxDistance").value = 220;
+            updateDistLabel();
+            recalculate();
+        }
 
         function initTabs() {
             const container = document.getElementById("categoryTabs");
             container.innerHTML = "";
             for (const [key, cat] of Object.entries(categories)) {
                 const btn = document.createElement("button");
-                btn.className = `px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer ${key === currentCategoryKey ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-700 hover:bg-slate-600 text-slate-300'}`;
+                const isActive = key === currentCategoryKey;
+                btn.className = `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer ${isActive ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/60'}`;
                 btn.innerText = cat.name;
                 btn.onclick = () => {
                     currentCategoryKey = key;
@@ -157,7 +243,7 @@
             }
         }
 
-        function calculateDriveTime(distanceOneWay, speedKmh = 100) {
+        function calculateDriveTime(distanceOneWay, speedKmh = 90) {
             const roundTripKm = distanceOneWay * 2;
             const hours = roundTripKm / speedKmh;
             const h = Math.floor(hours);
@@ -174,20 +260,40 @@
             const iceCons = parseFloat(document.getElementById("iceConsumption").value) || 6;
             const icePriceVal = parseFloat(document.getElementById("icePrice").value) || 2.20;
 
+            const searchText = (document.getElementById("searchFilter").value || "").trim().toLowerCase();
+            const maxDist = parseInt(document.getElementById("maxDistance").value, 10) || 220;
+
             const costPerKmEV = (evCons / 100) * evPriceVal;
             const costPerKmICE = (iceCons / 100) * icePriceVal;
 
             const cat = categories[currentCategoryKey];
             if (!cat || !cat.items) return;
-            
+
+            const buyQty = cat.buyQuantity || 1;
+            document.getElementById("buyQtyInfo").innerText = `${buyQty} kpl`;
+
             document.getElementById("categoryTitleEV").innerText = cat.name;
             document.getElementById("categoryTitleICE").innerText = cat.name;
 
             const isLitrahintaCat = currentCategoryKey === "kokonaisvertailu";
 
+            // Päivitetään halvin, kallein ja hintaero aina puhtaasta hyllyhinnasta kaikista kaupoista
+            renderSpreadSummary(isLitrahintaCat);
+
+            // Suodatetaan raakadata etäisyyden ja hakusanan mukaan alempia listoja varten
+            const filteredRaw = cat.items.filter(item => {
+                const dist = Number(item.distance) || 0;
+                if (maxDist < 220 && dist > maxDist) return false;
+                if (searchText) {
+                    const haystack = `${item.store || ""} ${item.product || ""}`.toLowerCase();
+                    if (!haystack.includes(searchText)) return false;
+                }
+                return true;
+            });
+
             // 1. Etsitään halvin hinta/litrahinta per kauppa
             const storeBestValues = {};
-            cat.items.forEach(item => {
+            filteredRaw.forEach(item => {
                 const itemLitres = item.liters || 1.0;
                 const itemDeposit = item.deposit || 0;
                 const val = isLitrahintaCat ? ((item.basePrice - itemDeposit) / itemLitres) : item.basePrice;
@@ -197,7 +303,7 @@
             });
 
             // 2. Suodatetaan mukaan vain parhaan arvon tuotteet
-            const bestItems = cat.items.filter(item => {
+            const bestItems = filteredRaw.filter(item => {
                 const itemLitres = item.liters || 1.0;
                 const itemDeposit = item.deposit || 0;
                 const val = isLitrahintaCat ? ((item.basePrice - itemDeposit) / itemLitres) : item.basePrice;
@@ -211,7 +317,7 @@
                 if (!storeMap[key]) {
                     storeMap[key] = {
                         store: item.store,
-                        distance: item.distance,
+                        distance: Number(item.distance) || 0,
                         products: new Set(),
                         basePrice: item.basePrice,
                         liters: item.liters || 1.0,
@@ -223,14 +329,14 @@
 
             const processedItems = Object.values(storeMap).map(storeObj => {
                 const dt = calculateDriveTime(storeObj.distance);
-                const addCostEV = (dt.roundTripKm * costPerKmEV) / cat.buyQuantity;
-                const addCostICE = (dt.roundTripKm * costPerKmICE) / cat.buyQuantity;
+                const addCostEV = (dt.roundTripKm * costPerKmEV) / buyQty;
+                const addCostICE = (dt.roundTripKm * costPerKmICE) / buyQty;
                 const productNames = Array.from(storeObj.products).join(" / ");
                 const itemLitres = storeObj.liters;
                 const itemDeposit = storeObj.deposit;
 
-                const basePrice = storeObj.basePrice; 
-                const netBasePrice = basePrice - itemDeposit; 
+                const basePrice = storeObj.basePrice;
+                const netBasePrice = basePrice - itemDeposit;
 
                 const effEV = basePrice + addCostEV;
                 const effICE = basePrice + addCostICE;
@@ -247,6 +353,8 @@
                     liters: itemLitres,
                     roundTripKm: dt.roundTripKm,
                     driveTime: dt.timeStr,
+                    addCostEV: addCostEV,
+                    addCostICE: addCostICE,
                     effEV: effEV,
                     effICE: effICE,
                     effEVPerL: effEVPerL,
@@ -259,33 +367,160 @@
             const sortKeyICE = isLitrahintaCat ? 'effICEPerL' : 'effICE';
 
             const sortedEV = [...processedItems].sort((a, b) => a[sortKeyEV] - b[sortKeyEV]);
-            renderList("evResultsList", sortedEV, sortKeyEV, 'emerald', isLitrahintaCat);
-
             const sortedICE = [...processedItems].sort((a, b) => a[sortKeyICE] - b[sortKeyICE]);
-            renderList("iceResultsList", sortedICE, sortKeyICE, 'amber', isLitrahintaCat);
+
+            document.getElementById("resultCountEV").innerText = `${sortedEV.length} kauppaa`;
+            document.getElementById("resultCountICE").innerText = `${sortedICE.length} kauppaa`;
+
+            renderEvVsIceInfo(sortedEV, sortedICE, sortKeyEV, sortKeyICE, isLitrahintaCat);
+
+            if (viewMode === "table") {
+                renderTable("evResultsList", sortedEV, sortKeyEV, isLitrahintaCat, "addCostEV");
+                renderTable("iceResultsList", sortedICE, sortKeyICE, isLitrahintaCat, "addCostICE");
+            } else {
+                renderList("evResultsList", sortedEV, sortKeyEV, 'emerald', isLitrahintaCat);
+                renderList("iceResultsList", sortedICE, sortKeyICE, 'amber', isLitrahintaCat);
+            }
+        }
+
+        function renderSpreadSummary(isLitrahinta) {
+            const container = document.getElementById("spreadSummary");
+            const cat = categories[currentCategoryKey];
+            if (!cat || !cat.items || !cat.items.length) {
+                container.innerHTML = "";
+                return;
+            }
+
+            const unit = isLitrahinta ? "€/l" : "€";
+
+            // Lasketaan puhtaasta tuotehinnasta (ilman matkakuluja ja etäisyyssuodatinta)
+            const rawAnalyzed = cat.items.map(item => {
+                const liters = item.liters || 1.0;
+                const deposit = item.deposit || 0;
+                const netBase = item.basePrice - deposit;
+                const compareVal = isLitrahinta ? (netBase / liters) : item.basePrice;
+                return {
+                    store: item.store,
+                    product: item.product,
+                    distance: Number(item.distance) || 0,
+                    basePrice: item.basePrice,
+                    compareVal: compareVal
+                };
+            });
+
+            // Järjestetään puhtaan hinnan mukaan halvimmasta kalleimpaan
+            rawAnalyzed.sort((a, b) => a.compareVal - b.compareVal);
+
+            const cheapest = rawAnalyzed[0];
+            const priciest = rawAnalyzed[rawAnalyzed.length - 1];
+            const diff = priciest.compareVal - cheapest.compareVal;
+            const diffPct = cheapest.compareVal > 0 ? (diff / cheapest.compareVal) * 100 : 0;
+
+            container.innerHTML = `
+                <!-- Halvin hyllyhinta (riippumatta etäisyydestä) -->
+                <div class="bg-slate-900/90 border border-emerald-500/25 rounded-2xl p-5 shadow-lg">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-1">🟢 Halvin hyllyhinta (kaikki kaupat)</div>
+                    <div class="flex items-baseline justify-between gap-2">
+                        <span class="text-2xl font-bold text-white">${cheapest.compareVal.toFixed(2)} ${unit}</span>
+                        <span class="text-xs font-medium px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">📍 ${cheapest.distance} km</span>
+                    </div>
+                    <p class="text-sm font-medium text-slate-200 mt-1.5 truncate" title="${cheapest.store}">${cheapest.store}</p>
+                    <p class="text-xs text-slate-400 truncate mt-0.5" title="${cheapest.product}">${cheapest.product}</p>
+                </div>
+
+                <!-- Kallein hyllyhinta (riippumatta etäisyydestä) -->
+                <div class="bg-slate-900/90 border border-rose-500/25 rounded-2xl p-5 shadow-lg">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-rose-400 mb-1">🔴 Kallein hyllyhinta (kaikki kaupat)</div>
+                    <div class="flex items-baseline justify-between gap-2">
+                        <span class="text-2xl font-bold text-white">${priciest.compareVal.toFixed(2)} ${unit}</span>
+                        <span class="text-xs font-medium px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">📍 ${priciest.distance} km</span>
+                    </div>
+                    <p class="text-sm font-medium text-slate-200 mt-1.5 truncate" title="${priciest.store}">${priciest.store}</p>
+                    <p class="text-xs text-slate-400 truncate mt-0.5" title="${priciest.product}">${priciest.product}</p>
+                </div>
+
+                <!-- Hintanero -->
+                <div class="bg-slate-900/90 border border-blue-500/25 rounded-2xl p-5 shadow-lg">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-blue-400 mb-1">📊 Hintanero (kallein vs. halvin)</div>
+                    <div class="flex items-baseline justify-between gap-2">
+                        <span class="text-2xl font-bold text-white">+${diff.toFixed(2)} ${unit}</span>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300">+${diffPct.toFixed(0)} %</span>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-1.5">
+                        Etäisyysero: <span class="font-medium">${cheapest.distance} km</span> vs. <span class="font-medium">${priciest.distance} km</span>
+                    </p>
+                    <p class="text-[11px] text-slate-400 mt-1">
+                        Pakkaus-/kpl-hinta: ${cheapest.basePrice.toFixed(2)} € → ${priciest.basePrice.toFixed(2)} €
+                    </p>
+                </div>
+            `;
+        }
+
+        function renderEvVsIceInfo(sortedEV, sortedICE, keyEV, keyICE, isLitrahinta) {
+            const el = document.getElementById("evVsIceDiffInfo");
+            if (!sortedEV.length || !sortedICE.length) {
+                el.innerText = "";
+                return;
+            }
+            const unit = isLitrahinta ? "€/l" : "€";
+            const diff = sortedICE[0][keyICE] - sortedEV[0][keyEV];
+            if (Math.abs(diff) < 0.005) {
+                el.innerText = `Paras valinta on molemmilla sama (${sortedEV[0].store}).`;
+            } else if (diff > 0) {
+                el.innerText = `Sähköauton paras vaihtoehto on ${diff.toFixed(2)} ${unit} edullisempi kuin polttomoottorin paras.`;
+            } else {
+                el.innerText = `Polttomoottorin paras vaihtoehto on ${Math.abs(diff).toFixed(2)} ${unit} edullisempi kuin sähköauton paras.`;
+            }
         }
 
         function renderList(elementId, items, priceKey, colorTheme, isLitrahinta = false) {
             const container = document.getElementById(elementId);
             container.innerHTML = "";
 
-            items.slice(0, 10).forEach((item, index) => {
+            if (!items.length) {
+                container.innerHTML = `<p class="text-slate-400 text-sm">Ei näytettäviä tuloksia.</p>`;
+                return;
+            }
+
+            const topItems = items.slice(0, 10);
+            const minVal = Math.min(...topItems.map(x => x[priceKey]));
+            const maxVal = Math.max(...topItems.map(x => x[priceKey]));
+            const range = Math.max(maxVal - minVal, 0.0001);
+            const unitLabel = isLitrahinta ? '€ / l' : '/ kpl';
+
+            topItems.forEach((item, index) => {
                 const priceVal = item[priceKey];
                 const priceStr = priceVal.toFixed(2);
                 const baseStr = item.basePrice.toFixed(2);
-                const unitLabel = isLitrahinta ? '€ / l' : '/ kpl';
-                const baseUnitLabel = isLitrahinta ? `${item.basePerL.toFixed(2)} €/l (ilman panttia)` : `Tuotehinta: ${baseStr} €`;
+                const diffFromBest = priceVal - minVal;
+                const diffStr = index === 0 ? "Halvin" : `+${diffFromBest.toFixed(2)} ${isLitrahinta ? '€/l' : '€'}`;
+                const barWidth = Math.max(8, Math.min(100, Math.round(((priceVal - minVal) / range) * 100)));
 
-                const badgeColor = index === 0 ? `bg-${colorTheme}-500/20 text-${colorTheme}-400 border border-${colorTheme}-500/30` : 'bg-slate-700 text-slate-300';
+                const baseUnitLabel = isLitrahinta
+                    ? `${item.basePerL.toFixed(2)} €/l (ilman panttia, hinta ${baseStr} €)`
+                    : `Tuotehinta: ${baseStr} €`;
+
+                const badgeColor = index === 0
+                    ? `bg-${colorTheme}-500/20 text-${colorTheme}-400 border border-${colorTheme}-500/30`
+                    : 'bg-slate-800 text-slate-300 border border-slate-700';
 
                 const div = document.createElement("div");
-                div.className = "bg-slate-900/60 border border-slate-700/80 rounded-xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 transition hover:border-slate-600";
+                div.className = "bg-slate-950/70 border border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 transition hover:border-slate-700";
                 div.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <span class="w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 ${badgeColor}">${index + 1}</span>
-                        <div>
-                            <h4 class="font-semibold text-white text-sm sm:text-base">${item.store}</h4>
-                            <p class="text-xs text-slate-400">${item.product} • Suoraan ${item.distance} km (edestakaisin ${item.roundTripKm} km, ${item.driveTime})</p>
+                    <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+                        <span class="w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 sm:mt-0 ${badgeColor}">${index + 1}</span>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h4 class="font-semibold text-white text-sm sm:text-base truncate">${item.store}</h4>
+                                <span class="text-[11px] px-2 py-0.5 rounded-md ${index === 0 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${diffStr}</span>
+                            </div>
+                            <p class="text-xs text-slate-400 truncate">${item.product}</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">
+                                Suoraan <span class="text-slate-300">${item.distance} km</span> • Edestakaisin <span class="text-slate-300">${item.roundTripKm} km</span> (${item.driveTime})
+                            </p>
+                            <div class="w-full max-w-xs bg-slate-800/80 h-1.5 rounded-full overflow-hidden mt-2">
+                                <div class="h-full bg-${colorTheme}-500/70 rounded-full" style="width: ${barWidth}%"></div>
+                            </div>
                         </div>
                     </div>
                     <div class="text-left sm:text-right w-full sm:w-auto flex sm:flex-col justify-between items-center sm:items-end border-t sm:border-0 border-slate-800 pt-2 sm:pt-0 shrink-0">
@@ -295,6 +530,54 @@
                 `;
                 container.appendChild(div);
             });
+        }
+
+        function renderTable(elementId, items, priceKey, isLitrahinta, addCostKey) {
+            const container = document.getElementById(elementId);
+            if (!items.length) {
+                container.innerHTML = `<p class="text-slate-400 text-sm">Ei näytettäviä tuloksia.</p>`;
+                return;
+            }
+
+            const minVal = items[0][priceKey];
+            const unitSuffix = isLitrahinta ? "€/l" : "€";
+
+            const rows = items.map((item, idx) => {
+                const diff = item[priceKey] - minVal;
+                const diffText = idx === 0 ? "0.00" : `+${diff.toFixed(2)}`;
+                return `
+                    <tr class="border-b border-slate-800/80 hover:bg-slate-800/40 transition">
+                        <td class="py-2.5 px-2 text-xs font-bold text-slate-400">${idx + 1}</td>
+                        <td class="py-2.5 px-2 text-xs font-semibold text-white">${item.store}</td>
+                        <td class="py-2.5 px-2 text-xs text-slate-400 max-w-[200px] truncate" title="${item.product}">${item.product}</td>
+                        <td class="py-2.5 px-2 text-xs text-right text-slate-300">${item.distance} km</td>
+                        <td class="py-2.5 px-2 text-xs text-right text-slate-300">${item.basePrice.toFixed(2)} €</td>
+                        <td class="py-2.5 px-2 text-xs text-right text-slate-400">+${item[addCostKey].toFixed(2)} €</td>
+                        <td class="py-2.5 px-2 text-xs text-right font-bold text-white">${item[priceKey].toFixed(2)} ${unitSuffix}</td>
+                        <td class="py-2.5 px-2 text-xs text-right ${idx === 0 ? 'text-emerald-400 font-semibold' : 'text-slate-400'}">${diffText}</td>
+                    </tr>
+                `;
+            }).join("");
+
+            container.innerHTML = `
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                                <th class="py-2 px-2">#</th>
+                                <th class="py-2 px-2">Kauppa</th>
+                                <th class="py-2 px-2">Tuote</th>
+                                <th class="py-2 px-2 text-right">Matka</th>
+                                <th class="py-2 px-2 text-right">Hinta</th>
+                                <th class="py-2 px-2 text-right">Matka/kpl</th>
+                                <th class="py-2 px-2 text-right">Efektiivinen</th>
+                                <th class="py-2 px-2 text-right">Ero</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                </div>
+            `;
         }
     </script>
 </body>
