@@ -82,6 +82,86 @@
                 "basePrice": 13.35,
                 "liters": 5.94,
                 "deposit": 2.7
+            },
+            {
+                "store": "K‑Market Sello",
+                "distance": 28.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 2.99,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Konala",
+                "distance": 25.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 3.44,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Mankkaa",
+                "distance": 120.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 3.6,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Pohjois-Haaga",
+                "distance": 26.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 3.29,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Citymarket Myyrmäki",
+                "distance": 22.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 3.19,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Grani",
+                "distance": 120.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 2.98,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Suuris",
+                "distance": 120.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 3.29,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Mustapekka",
+                "distance": 25.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 2.99,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Citymarket Iso Omena",
+                "distance": 33.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 3.29,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Kamppi",
+                "distance": 120.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 2.98,
+                "liters": 0.5,
+                "deposit": 0.15
             }
         ]
     },
@@ -224,7 +304,88 @@
     "volt-cola": {
         "name": "Volt Cola (0.5L)",
         "buyQuantity": 4,
-        "items": []
+        "items": [
+            {
+                "store": "K‑Market Sello",
+                "distance": 28.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 2.99,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Konala",
+                "distance": 25.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 3.44,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Mankkaa",
+                "distance": 120.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 3.6,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Pohjois-Haaga",
+                "distance": 26.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 3.29,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Citymarket Myyrmäki",
+                "distance": 22.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 3.19,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Grani",
+                "distance": 120.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 2.98,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Suuris",
+                "distance": 120.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 3.29,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Mustapekka",
+                "distance": 25.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 2.99,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Citymarket Iso Omena",
+                "distance": 33.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 3.29,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K‑Supermarket Kamppi",
+                "distance": 120.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 2.98,
+                "liters": 0.5,
+                "deposit": 0.15
+            }
+        ]
     },
     "olvi-hard-seltzer-cherry-pop": {
         "name": "Olvi Hard Seltzer Cherry Pop",
@@ -332,80 +493,80 @@
         "buyQuantity": 1,
         "items": [
             {
-                "store": "K‑Market Iivisniemi",
-                "distance": 120.0,
+                "store": "K‑Market Kartanonkoski",
+                "distance": 18.0,
                 "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
                 "basePrice": 49.99,
                 "liters": 6.0,
                 "deposit": 3.6
             },
             {
-                "store": "K‑Supermarket Malminmäki",
-                "distance": 28.0,
+                "store": "K‑Supermarket Torpparinmäki",
+                "distance": 21.0,
                 "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
                 "basePrice": 49.99,
                 "liters": 6.0,
                 "deposit": 3.6
             },
             {
-                "store": "K‑Market Pohjantähti",
-                "distance": 120.0,
+                "store": "K‑Market Tapuli",
+                "distance": 20.0,
                 "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
                 "basePrice": 49.99,
                 "liters": 6.0,
                 "deposit": 3.6
             },
             {
-                "store": "K‑Supermarket Lippulaiva",
-                "distance": 120.0,
+                "store": "K‑Market Pukinmäki",
+                "distance": 22.0,
                 "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
                 "basePrice": 49.99,
                 "liters": 6.0,
                 "deposit": 3.6
             },
             {
-                "store": "K‑Market Kuurinniitty",
-                "distance": 120.0,
+                "store": "K‑Market Ylästö",
+                "distance": 16.0,
                 "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
                 "basePrice": 49.99,
                 "liters": 6.0,
                 "deposit": 3.6
             },
             {
-                "store": "K‑Supermarket Mankkaa",
-                "distance": 120.0,
+                "store": "K‑Supermarket Yliveto",
+                "distance": 18.0,
                 "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
                 "basePrice": 49.99,
                 "liters": 6.0,
                 "deposit": 3.6
             },
             {
-                "store": "K‑Market Maarinsolmu",
-                "distance": 120.0,
-                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
-                "basePrice": 59.9,
-                "liters": 6.0,
-                "deposit": 3.6
-            },
-            {
-                "store": "K‑Market Otaniemi",
-                "distance": 120.0,
+                "store": "K‑Market Puistori",
+                "distance": 20.0,
                 "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
                 "basePrice": 49.99,
                 "liters": 6.0,
                 "deposit": 3.6
             },
             {
-                "store": "K‑Market Kivenlahti",
-                "distance": 35.0,
+                "store": "K‑Market Jokiniemi",
+                "distance": 18.0,
                 "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
                 "basePrice": 49.99,
                 "liters": 6.0,
                 "deposit": 3.6
             },
             {
-                "store": "K‑Market Oliivi",
-                "distance": 120.0,
+                "store": "K‑Market Pihlajisto",
+                "distance": 24.0,
+                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
+                "basePrice": 49.99,
+                "liters": 6.0,
+                "deposit": 3.6
+            },
+            {
+                "store": "K‑Market Kielotie",
+                "distance": 18.0,
                 "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
                 "basePrice": 49.99,
                 "liters": 6.0,
@@ -418,18 +579,10 @@
         "buyQuantity": 1,
         "items": [
             {
-                "store": "K‑Supermarket Postitalo",
-                "distance": 30.0,
+                "store": "K‑Supermarket Korso",
+                "distance": 15.0,
                 "product": "Pringles Joulukalenteri 990g",
-                "basePrice": 29.9,
-                "liters": 0.99,
-                "deposit": 0.0
-            },
-            {
-                "store": "K‑Market Mäkelänkatu",
-                "distance": 28.0,
-                "product": "Pringles Joulukalenteri 990g",
-                "basePrice": 29.9,
+                "basePrice": 31.9,
                 "liters": 0.99,
                 "deposit": 0.0
             },
@@ -458,10 +611,18 @@
                 "deposit": 0.0
             },
             {
-                "store": "K‑Supermarket Korso",
-                "distance": 15.0,
+                "store": "K‑Market Mäkelänkatu",
+                "distance": 28.0,
                 "product": "Pringles Joulukalenteri 990g",
-                "basePrice": 31.9,
+                "basePrice": 29.9,
+                "liters": 0.99,
+                "deposit": 0.0
+            },
+            {
+                "store": "K‑Supermarket Postitalo",
+                "distance": 30.0,
+                "product": "Pringles Joulukalenteri 990g",
+                "basePrice": 29.9,
                 "liters": 0.99,
                 "deposit": 0.0
             },
@@ -504,10 +665,34 @@
         "buyQuantity": 1,
         "items": [
             {
-                "store": "K‑Supermarket Malminmäki",
-                "distance": 28.0,
+                "store": "K‑Supermarket Kellokoski",
+                "distance": 14.0,
                 "product": "Twinings Teejoulukalenteri 24pss lajitelma",
-                "basePrice": 9.0,
+                "basePrice": 21.29,
+                "liters": 4.8,
+                "deposit": 0.0
+            },
+            {
+                "store": "K‑Citymarket Laune",
+                "distance": 68.0,
+                "product": "Twinings Teejoulukalenteri 24pss lajitelma",
+                "basePrice": 10.29,
+                "liters": 4.8,
+                "deposit": 0.0
+            },
+            {
+                "store": "K‑Supermarket Orimattila",
+                "distance": 60.0,
+                "product": "Twinings Teejoulukalenteri 24pss lajitelma",
+                "basePrice": 21.29,
+                "liters": 4.8,
+                "deposit": 0.0
+            },
+            {
+                "store": "K‑Supermarket Pähkinärinne",
+                "distance": 25.0,
+                "product": "Twinings Teejoulukalenteri 24pss lajitelma",
+                "basePrice": 21.29,
                 "liters": 4.8,
                 "deposit": 0.0
             },
@@ -520,10 +705,18 @@
                 "deposit": 0.0
             },
             {
-                "store": "K‑Supermarket Pähkinärinne",
-                "distance": 25.0,
+                "store": "K‑Citymarket Sastamala",
+                "distance": 120.0,
                 "product": "Twinings Teejoulukalenteri 24pss lajitelma",
-                "basePrice": 21.29,
+                "basePrice": 20.29,
+                "liters": 4.8,
+                "deposit": 0.0
+            },
+            {
+                "store": "K‑Supermarket Malminmäki",
+                "distance": 28.0,
+                "product": "Twinings Teejoulukalenteri 24pss lajitelma",
+                "basePrice": 9.0,
                 "liters": 4.8,
                 "deposit": 0.0
             },
@@ -540,22 +733,6 @@
                 "distance": 25.0,
                 "product": "Twinings Teejoulukalenteri 24pss lajitelma",
                 "basePrice": 20.95,
-                "liters": 4.8,
-                "deposit": 0.0
-            },
-            {
-                "store": "K‑Supermarket Kellokoski",
-                "distance": 14.0,
-                "product": "Twinings Teejoulukalenteri 24pss lajitelma",
-                "basePrice": 21.29,
-                "liters": 4.8,
-                "deposit": 0.0
-            },
-            {
-                "store": "K‑Supermarket Orimattila",
-                "distance": 60.0,
-                "product": "Twinings Teejoulukalenteri 24pss lajitelma",
-                "basePrice": 21.29,
                 "liters": 4.8,
                 "deposit": 0.0
             }
