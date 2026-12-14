@@ -4,7 +4,7 @@ import re
 import subprocess
 import sys
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 # Tarkistetaan automaattisesti, ajetaanko skriptiä GitHub Actionsissa (CI) vai omalla koneella
 is_ci = os.getenv("CI") is not None
@@ -469,10 +469,31 @@ def get_other_store_rows(page, base_url: str):
 
 
 def extract_product_data(page, fallback_store_name: str = ""):
+    try:
+        page.wait_for_function(
+            """() => {
+                const details = document.querySelector('[data-testid="product-details"]')
+                    || document.querySelector('[data-testid="product-details-sidebar"]')
+                    || document;
+                const price = details.querySelector('[data-testid="product-price"]');
+                const priceGrid = details.querySelector('[data-testid="product-main-price-grid"]');
+                return Boolean(
+                    (price && price.textContent.trim())
+                    || (priceGrid && priceGrid.textContent.trim())
+                );
+            }""",
+            timeout=1800,
+        )
+    except PlaywrightTimeoutError:
+        print(f"Hinnan latausta ei havaittu: {page.url}")
+
     data = page.evaluate("""
         () => {
             const dialog = document.querySelector('[role="dialog"]');
             const scope = dialog || document;
+            const productScope = document.querySelector('[data-testid="product-details"]')
+                || document.querySelector('[data-testid="product-details-sidebar"]')
+                || scope;
 
             const storeNameEl = document.querySelector('[data-testid="store-selector-store-name"]');
             const chainTitleEl = document.querySelector('button[aria-label*="Vaihda kauppaa"] svg title')
@@ -486,16 +507,18 @@ def extract_product_data(page, fallback_store_name: str = ""):
                     : sName;
             }
 
-            const nameEl = scope.querySelector('[data-testid="product-name"]')
-                || scope.querySelector('h1')
+            const nameEl = productScope.querySelector('[data-testid="product-name"]')
+                || productScope.querySelector('h1')
                 || document.querySelector('[data-testid="product-name"]')
                 || document.querySelector('h1');
             const productName = nameEl ? nameEl.innerText.trim().replace(/\\s+/g, ' ') : '';
 
-            const priceContainer = scope.querySelector('[class*="ProductPrice__Container"]')
+            const productPrice = productScope.querySelector('[data-testid="product-price"]');
+            let priceText = productPrice ? productPrice.innerText.trim().replace(/\\s+/g, ' ') : '';
+
+            const priceContainer = productScope.querySelector('[class*="ProductPrice__Container"]')
                 || document.querySelector('[class*="ProductPrice__Container"]');
-            let priceText = '';
-            if (priceContainer) {
+            if (!priceText && priceContainer) {
                 const intPart = priceContainer.querySelector('[class*="IntegerPart"]');
                 const decPart = priceContainer.querySelector('[class*="DecimalPart"]');
                 const srPrice = priceContainer.querySelector('[data-testid="product-price"]');
@@ -506,8 +529,8 @@ def extract_product_data(page, fallback_store_name: str = ""):
                 } else {
                     priceText = priceContainer.innerText.trim().replace(/\\s+/g, ' ');
                 }
-            } else {
-                const fallbackPrice = scope.querySelector('[data-testid="product-price"]')
+            } else if (!priceText) {
+                const fallbackPrice = productScope.querySelector('[data-testid="product-price"]')
                     || document.querySelector('[data-testid="product-price"]');
                 if (fallbackPrice) {
                     priceText = fallbackPrice.innerText.trim().replace(/\\s+/g, ' ');
