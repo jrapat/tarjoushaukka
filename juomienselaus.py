@@ -10,8 +10,10 @@ from playwright.sync_api import sync_playwright
 is_ci = os.getenv("CI") is not None
 
 HOME_STORE_URL = "https://www.k-ruoka.fi/kauppa/k-supermarket-hyrra"
+HOME_STORE_SLUG = "k-supermarket-hyrra"
 
 # Oletuskauppamäärät (0 = ohita kategoria kokonaan)
+# Komentoriviltä voi halutessaan antaa: python juomienselaus.py <oletus_kaupat> <lonkero_ja_seltzer_kaupat>
 DEFAULT_STORE_COUNT = int(sys.argv[1]) if len(sys.argv) > 1 else 50
 DRINK_STORE_COUNT = int(sys.argv[2]) if len(sys.argv) > 2 else 50
 
@@ -200,84 +202,45 @@ TUUSULA_DISTANCES = {
     "Jämsä": 205,
 }
 
-JUNK_STORE_WORDS = [
-    "yhteystiedot",
-    "aukioloajat",
-    "työhakemus",
-    "kaupan tiedot",
-    "ruokalistat",
-    "ruokalista",
-    "lounas",
-    "tilaus",
-    "lomake",
-    "kinkku",
-    "kakku",
-    "sushi",
-    "kalat",
-    "kalaherkut",
-    "herkut",
-    "herkkukorit",
-    "kalkkuna",
-    "maksapasteija",
-    "rosolli",
-    "sienisalaatti",
-    "tarjouslehti",
-    "wolt",
-    "verkkokauppa",
-]
 
-
-def normalize_store_key(name: str) -> str:
-    return (
-        (name or "")
+def canonical_store_id(name_or_slug: str) -> str:
+    """Yhdistää kaupan nimen ja slug-muodot samaan vertailuavaimeen."""
+    s = (
+        (name_or_slug or "")
         .lower()
         .replace("\u2011", "-")
         .replace("\u2013", "-")
         .replace("\u00a0", " ")
-        .strip()
     )
-
-
-def is_valid_store_name(name: str) -> bool:
-    if not name or len(name) < 3 or len(name) > 80:
-        return False
-    low = normalize_store_key(name)
-    if any(w in low for w in JUNK_STORE_WORDS):
-        return False
-    return any(chain in low for chain in ["k-market", "k-supermarket", "k-citymarket", "k-ruoka"])
+    return re.sub(r"[^a-z0-9äöå]+", "-", s).strip("-")
 
 
 def slug_to_store_name(slug: str) -> str:
     if not slug:
         return ""
-    s = normalize_store_key(slug)
+    s = canonical_store_id(slug)
     s = re.sub(r"^k-citymarket-", "K-Citymarket ", s)
     s = re.sub(r"^k-supermarket-", "K-Supermarket ", s)
     s = re.sub(r"^k-market-", "K-Market ", s)
     s = re.sub(r"^k-", "K-", s)
-    parts = [p.capitalize() if p not in ["ja", "oy", "ab"] else p for p in s.split("-")]
-    return " ".join(parts).strip()
+    return " ".join(
+        p.capitalize() if p not in ["ja", "oy", "ab"] else p for p in s.split("-")
+    ).strip()
 
 
-def build_product_page_url(base_url: str, store_slug: str = "") -> str:
-    """Muodostaa /kauppa/tuote/<slug>-URL:n jos tuote-slug löytyy, muuten päivittää kauppa-parametrin."""
+def build_store_target_url(base_url: str, store_slug: str = "") -> str:
+    if not store_slug:
+        return base_url
     parsed = urlparse(base_url)
     qs = parse_qs(parsed.query)
-    tuote_slug = qs.get("tuote", [None])[0]
-    if tuote_slug:
-        prod_url = f"https://www.k-ruoka.fi/kauppa/tuote/{tuote_slug}"
-        if store_slug:
-            return f"{prod_url}?{urlencode({'kauppa': store_slug})}"
-        return prod_url
-
-    if store_slug:
-        qs["kauppa"] = [store_slug]
-        return urlunparse(parsed._replace(query=urlencode(qs, doseq=True)))
-    return base_url
+    qs["kauppa"] = [store_slug]
+    return urlunparse(parsed._replace(query=urlencode(qs, doseq=True)))
 
 
 def get_distance(store_name: str, city_hint: str = "") -> float:
-    combined = f"{normalize_store_key(store_name)} {normalize_store_key(city_hint)}"
+    combined = (
+        f"{canonical_store_id(store_name)} {canonical_store_id(city_hint)}".replace("-", " ")
+    )
     for key, dist in TUUSULA_DISTANCES.items():
         if key.lower() in combined:
             return float(dist)
@@ -313,231 +276,170 @@ def get_distance(store_name: str, city_hint: str = "") -> float:
     return 120.0
 
 
-def accept_cookies_if_present(page):
+def accept_cookies(page):
     try:
-        onetrust_btn = page.locator(
+        btn = page.locator(
             '#onetrust-accept-btn-handler, button:has-text("Hyväksy kaikki")'
         )
-        if onetrust_btn.count() > 0 and onetrust_btn.first.is_visible():
-            onetrust_btn.first.click(force=True, timeout=2500)
-            page.wait_for_timeout(300)
-    except Exception:
-        pass
-
-
-def init_home_store(page):
-    print(f"🏠 Avataan aloitussivu: {HOME_STORE_URL}")
-    try:
-        page.goto(HOME_STORE_URL, wait_until="domcontentloaded", timeout=30000)
-        page.wait_for_timeout(1500)
-        accept_cookies_if_present(page)
-
-        select_btn = page.locator(
-            'button:has-text("Valitse kaupaksi"), button:has-text("Valitse tämä kauppa")'
-        )
-        if select_btn.count() > 0 and select_btn.first.is_visible():
-            select_btn.first.click(force=True, timeout=3000)
-            page.wait_for_timeout(800)
-    except Exception as e:
-        print(f"⚠️ Aloitussivun latauksessa huomio: {e}")
-
-
-def is_access_denied(page) -> bool:
-    try:
-        body_text = page.inner_text("body")
-        denied_phrases = [
-            "pyyntö evätty",
-            "pyyntö estetty",
-            "access denied",
-            "request blocked",
-            "forbidden",
-            "reference #",
-        ]
-        b_lower = body_text.lower()
-        return any(phrase in b_lower for phrase in denied_phrases) and len(body_text) < 3000
-    except Exception:
-        return False
-
-
-def open_other_stores_section(page):
-    """Avaa 'Saatavuus muissa kaupoissa' -osion ja vierittää sen näkyviin."""
-    try:
-        avail_btn = page.locator(
-            'button:has-text("Saatavuus muissa kaupoissa"), a:has-text("Saatavuus muissa kaupoissa")'
-        )
-        if avail_btn.count() > 0:
-            btn = avail_btn.first
-            btn.scroll_into_view_if_needed(timeout=2000)
-            page.wait_for_timeout(250)
-            expanded = btn.get_attribute("aria-expanded")
-            if expanded != "true":
-                btn.click(force=True, timeout=2500)
-                page.wait_for_timeout(700)
-
-        for _ in range(4):
-            more_btn = page.locator(
-                'button:has-text("Näytä lisää"), button:has-text("Lataa lisää")'
-            )
-            if more_btn.count() > 0 and more_btn.first.is_visible():
-                try:
-                    more_btn.first.click(force=True, timeout=700)
-                    page.wait_for_timeout(300)
-                except Exception:
-                    pass
-            page.evaluate("""
-                () => {
-                    const dlg = document.querySelector('[role="dialog"]');
-                    if (dlg) dlg.scrollTop += 1500;
-                    window.scrollBy(0, 1200);
-                }
-            """)
+        if btn.count() > 0 and btn.first.is_visible():
+            btn.first.click(force=True, timeout=1500)
             page.wait_for_timeout(200)
     except Exception:
         pass
 
 
-def get_other_store_rows(page, base_url: str):
-    """Tarkistaa 'Saatavuus muissa kaupoissa' -osion nykyisellä sivulla ja palauttaa uudet kaupat."""
-    open_other_stores_section(page)
+def is_blocked(page) -> bool:
+    try:
+        txt = (page.inner_text("body") or "").lower()
+        return any(
+            w in txt
+            for w in [
+                "pyyntö estetty",
+                "pyyntö evätty",
+                "access denied",
+                "request blocked",
+            ]
+        )
+    except Exception:
+        return False
 
-    raw_stores = page.evaluate("""
+
+def goto_with_retry(page, url: str, attempts: int = 2, wait_after_ms: int = 400) -> bool:
+    for attempt in range(1, attempts + 1):
+        page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        if wait_after_ms > 0:
+            page.wait_for_timeout(wait_after_ms)
+        accept_cookies(page)
+        if not is_blocked(page):
+            return True
+        if attempt < attempts:
+            print(
+                f"\n   ⚠️ Estetty yrityksellä {attempt}/{attempts} ({url}), odotetaan ja yritetään uudelleen...",
+                end=" ",
+                flush=True,
+            )
+            page.wait_for_timeout(1200)
+    return not is_blocked(page)
+
+
+def reset_to_hyrra(page, ensure_twice: bool = False):
+    """Palaa K-Supermarket Hyrrä -kauppasivulle ennen uuden tuotteen hakua."""
+    goto_with_retry(page, HOME_STORE_URL, attempts=2, wait_after_ms=600)
+    if ensure_twice:
+        goto_with_retry(page, HOME_STORE_URL, attempts=2, wait_after_ms=600)
+
+
+def wait_for_product_dom(page, timeout_ms: int = 6000) -> bool:
+    try:
+        page.wait_for_selector(
+            '[data-testid="product-name"], [data-testid="product-price"]',
+            state="attached",
+            timeout=timeout_ms,
+        )
+        page.wait_for_timeout(150)
+        return True
+    except Exception:
+        return False
+
+
+def get_other_stores(page, base_url: str):
+    """Avaa 'Saatavuus muissa kaupoissa' ja palauttaa kaupat a[href*='?kauppa=']-linkeistä."""
+    try:
+        avail = page.locator(
+            'button:has-text("Saatavuus"), a:has-text("Saatavuus"), [role="button"]:has-text("Saatavuus"), summary:has-text("Saatavuus")'
+        )
+        if avail.count() > 0:
+            btn = avail.first
+            if btn.get_attribute("aria-expanded") != "true":
+                btn.scroll_into_view_if_needed(timeout=1200)
+                btn.click(force=True, timeout=1500)
+                try:
+                    page.wait_for_selector('a[href*="?kauppa="]', timeout=1500)
+                except Exception:
+                    pass
+    except Exception:
+        pass
+
+    raw = page.evaluate("""
         () => {
-            const results = [];
-            const tableRows = document.querySelectorAll('[data-testid="product-on-other-stores-table-row"]');
-            tableRows.forEach(row => {
-                const link = row.querySelector('a[href]');
-                const name = link && link.innerText
-                    ? link.innerText.trim().replace(/\\s+/g, ' ')
-                    : (row.innerText ? row.innerText.trim().split('\\n')[0].trim() : '');
-                const href = link ? (link.getAttribute('href') || '') : '';
-                const lines = (row.innerText || '').split('\\n').map(s => s.trim()).filter(Boolean);
-                const city = lines.length > 1 ? lines[lines.length - 1] : '';
-                if (name) {
-                    const fullUrl = href
-                        ? (href.startsWith('http') ? href : 'https://www.k-ruoka.fi' + href)
-                        : '';
-                    results.push({ name, url: fullUrl, city });
-                }
-            });
-            return results;
+            const links = Array.from(document.querySelectorAll('a[href*="?kauppa="]'));
+            return links.map(a => ({
+                name: (a.innerText || '').trim().replace(/\\s+/g, ' '),
+                href: a.getAttribute('href') || ''
+            })).filter(x => x.name.length > 0 && x.href.length > 0);
         }
     """)
 
-    parsed_stores = []
-    seen_in_call = set()
-
-    for item in raw_stores:
-        raw_name = item.get("name", "").strip()
-        raw_url = item.get("url", "").strip()
-        city = item.get("city", "").strip()
-
-        slug = ""
-        if raw_url:
-            parsed_u = urlparse(raw_url)
-            qs = parse_qs(parsed_u.query)
-            slug = qs.get("kauppa", [None])[0] or ""
-            if not slug:
-                m = re.search(r"/kauppa/(k-[^/?#]+)", parsed_u.path)
-                if m and not parsed_u.path.startswith("/kauppa/tuote/"):
-                    slug = m.group(1)
-
-        clean_name = raw_name if is_valid_store_name(raw_name) else slug_to_store_name(slug)
-        if not is_valid_store_name(clean_name):
+    stores = []
+    seen = set()
+    for item in raw:
+        href = item["href"]
+        full_href = href if href.startswith("http") else "https://www.k-ruoka.fi" + href
+        parsed = urlparse(full_href)
+        qs = parse_qs(parsed.query)
+        slug = qs.get("kauppa", [None])[0] or ""
+        if not slug:
             continue
 
-        key = normalize_store_key(slug or clean_name)
-        if key in seen_in_call:
-            continue
-        seen_in_call.add(key)
-
-        if slug:
-            target_url = build_product_page_url(base_url, store_slug=slug)
-        elif raw_url:
-            target_url = raw_url
-        else:
-            continue
-
-        parsed_stores.append({
-            "name": clean_name,
-            "url": target_url,
-            "city": city,
-            "slug": slug,
-            "key": key,
-        })
-
-    return parsed_stores
+        name = item["name"] or slug_to_store_name(slug)
+        key = canonical_store_id(slug or name)
+        if key and key not in seen:
+            seen.add(key)
+            stores.append({
+                "key": key,
+                "name": name,
+                "slug": slug,
+                "url": build_store_target_url(base_url, slug),
+            })
+    return stores
 
 
 def extract_product_data(page, fallback_store_name: str = ""):
     data = page.evaluate("""
         () => {
-            const dialog = document.querySelector('[role="dialog"]');
-            const scope = dialog || document;
-
-            const storeNameEl = document.querySelector('[data-testid="store-selector-store-name"]');
-            const chainTitleEl = document.querySelector('button[aria-label*="Vaihda kauppaa"] svg title')
-                || document.querySelector('a[href*="/kauppa/k-"] svg title');
-            let storeName = '';
-            if (storeNameEl) {
-                const chain = chainTitleEl ? chainTitleEl.textContent.trim() : '';
-                const sName = storeNameEl.innerText.trim();
-                storeName = chain && !sName.toLowerCase().startsWith(chain.toLowerCase())
-                    ? `${chain} ${sName}`
-                    : sName;
-            }
+            const scope = document.querySelector('[role="dialog"]') || document;
+            const infoLink = document.querySelector('a[href^="/kauppa/k-"]');
+            const storeHref = infoLink ? (infoLink.getAttribute('href') || '') : '';
 
             const nameEl = scope.querySelector('[data-testid="product-name"]')
-                || scope.querySelector('h1')
-                || document.querySelector('[data-testid="product-name"]')
-                || document.querySelector('h1');
-            const productName = nameEl ? nameEl.innerText.trim().replace(/\\s+/g, ' ') : '';
+                || document.querySelector('[data-testid="product-name"]');
+            const product = nameEl ? nameEl.innerText.trim().replace(/\\s+/g, ' ') : '';
 
-            const priceContainer = scope.querySelector('[class*="ProductPrice__Container"]')
+            const pc = scope.querySelector('[class*="ProductPrice__Container"]')
                 || document.querySelector('[class*="ProductPrice__Container"]');
-            let priceText = '';
-            if (priceContainer) {
-                const intPart = priceContainer.querySelector('[class*="IntegerPart"]');
-                const decPart = priceContainer.querySelector('[class*="DecimalPart"]');
-                const srPrice = priceContainer.querySelector('[data-testid="product-price"]');
-                if (intPart && decPart) {
-                    priceText = `${intPart.innerText.trim()},${decPart.innerText.trim()} €`;
-                } else if (srPrice) {
-                    priceText = srPrice.innerText.trim().replace(/\\s+/g, ' ');
-                } else {
-                    priceText = priceContainer.innerText.trim().replace(/\\s+/g, ' ');
-                }
+            let price = '';
+            if (pc) {
+                const ip = pc.querySelector('[class*="IntegerPart"]');
+                const dp = pc.querySelector('[class*="DecimalPart"]');
+                const sr = pc.querySelector('[data-testid="product-price"]');
+                if (ip && dp) price = `${ip.innerText.trim()},${dp.innerText.trim()} €`;
+                else if (sr) price = sr.innerText.trim().replace(/\\s+/g, ' ');
+                else price = pc.innerText.trim().replace(/\\s+/g, ' ');
             } else {
-                const fallbackPrice = scope.querySelector('[data-testid="product-price"]')
-                    || document.querySelector('[data-testid="product-price"]');
-                if (fallbackPrice) {
-                    priceText = fallbackPrice.innerText.trim().replace(/\\s+/g, ' ');
-                }
+                const fp = document.querySelector('[data-testid="product-price"]');
+                if (fp) price = fp.innerText.trim().replace(/\\s+/g, ' ');
             }
-
-            return { storeName, productName, priceText };
+            return { storeHref, product, price };
         }
     """)
 
     qs = parse_qs(urlparse(page.url).query)
-    url_slug = qs.get("kauppa", [None])[0] or ""
-    url_store = slug_to_store_name(url_slug)
+    slug = qs.get("kauppa", [None])[0] or ""
+    if not slug and data.get("storeHref"):
+        m = re.search(r"/kauppa/(k-[^/?#]+)", data["storeHref"])
+        if m:
+            slug = m.group(1)
 
-    detected_store = data.get("storeName") or ""
-    if is_valid_store_name(url_store):
-        final_store = url_store
-    elif is_valid_store_name(detected_store):
-        final_store = detected_store
-    else:
-        final_store = fallback_store_name
-
+    store = slug_to_store_name(slug) if slug else fallback_store_name
     return {
-        "storeName": final_store,
-        "productName": data.get("productName") or "",
-        "priceText": data.get("priceText") or "",
+        "store": store,
+        "product": data.get("product", ""),
+        "price": data.get("price", ""),
     }
 
 
 def parse_price_and_qty(price_text: str):
+    """Poimii hinnan ja mahdollisen monipakkausmäärän (esim. '7 kpl / 10,00 €')."""
     if not price_text:
         return None
 
@@ -571,7 +473,9 @@ def check_product_group(
     fallback_items: list = None,
 ):
     if target_store_count <= 0:
-        print(f"\n⏭️ OHITETAAN KATEGORIA: {group_label.upper()} (target_store_count={target_store_count})")
+        print(
+            f"\n⏭️ OHITETAAN KATEGORIA: {group_label.upper()} (target_store_count={target_store_count})"
+        )
         return fallback_items if fallback_items else []
 
     print(f"\n🥤 HAETAAN KATEGORIA: {group_label.upper()} (kauppoja: {target_store_count})")
@@ -584,95 +488,73 @@ def check_product_group(
     results = []
     checked_keys = set()
     queued_keys = set()
-    stores_to_visit = []
+    queue = []
 
     def enqueue_stores(new_list):
         added = 0
         for s in new_list:
-            k = s.get("key") or normalize_store_key(s.get("slug") or s.get("name", ""))
+            k = s.get("key") or canonical_store_id(s.get("slug") or s.get("name", ""))
             if not k or k in checked_keys or k in queued_keys:
                 continue
             queued_keys.add(k)
             s["key"] = k
-            stores_to_visit.append(s)
+            queue.append(s)
             added += 1
         return added
 
     try:
-        primary_url = build_product_page_url(search_url)
-        page.goto(primary_url, wait_until="domcontentloaded", timeout=30000)
-        page.wait_for_timeout(1300)
-        accept_cookies_if_present(page)
+        # Palataan aina ensin Hyrrään, jotta aloitussivu ja aktiivinen kauppa lähtevät puhtaasti liikkeelle
+        reset_to_hyrra(page, ensure_twice=False)
 
-        if is_access_denied(page):
-            print("\n⚠️ Havaittiin eston/pyynnön eväyksen sivu, palataan aloitussivulle ja yritetään uudelleen...", end=" ")
-            init_home_store(page)
-            page.goto(primary_url, wait_until="domcontentloaded", timeout=30000)
-            page.wait_for_timeout(1300)
-            accept_cookies_if_present(page)
+        start_url = build_store_target_url(search_url, HOME_STORE_SLUG)
+        ok = goto_with_retry(page, start_url, attempts=2, wait_after_ms=500)
+        if not ok:
+            print("⚠️ Sivu estettiin myös uusintayrityksellä.")
+        wait_for_product_dom(page, timeout_ms=7000)
 
-        initial_info = extract_product_data(page)
-        # Jos suora /kauppa/tuote/-sivu ei löytänyt tuotetta, kokeillaan alkuperäistä hakusivua ja tuotekortin klikkausta
-        if not initial_info.get("productName") and primary_url != search_url:
-            page.goto(search_url, wait_until="domcontentloaded", timeout=30000)
-            page.wait_for_timeout(1300)
-            accept_cookies_if_present(page)
-            card = page.locator(
-                'article a[href*="/kauppa/tuote/"], [class*="ProductCard"] a, a[href*="tuote="]'
-            )
-            if card.count() > 0 and card.first.is_visible():
-                card.first.click(force=True, timeout=3000)
-                page.wait_for_timeout(800)
-            initial_info = extract_product_data(page)
+        active_base = page.url
+        initial_info = extract_product_data(page, fallback_store_name="K-Supermarket Hyrrä")
+        prod_init = initial_info.get("product", "")
+        price_init = initial_info.get("price", "")
+        store_init = initial_info.get("store", "") or "K-Supermarket Hyrrä"
 
-        active_base_url = page.url if "/kauppa/tuote/" in page.url else search_url
-
-        if initial_info.get("productName"):
-            p_low = initial_info["productName"].lower()
-            unit_val = parse_price_and_qty(initial_info.get("priceText", ""))
-            s_name = initial_info.get("storeName") or ""
-            s_key = normalize_store_key(s_name)
+        if prod_init:
+            p_low = prod_init.lower()
+            unit_val = parse_price_and_qty(price_init)
             if (
-                is_valid_store_name(s_name)
-                and unit_val is not None
+                unit_val is not None
                 and (not required_keywords or all(req in p_low for req in required_keywords))
                 and not any(ex in p_low for ex in exclude_keywords)
             ):
-                s_dist = get_distance(s_name)
+                s_key = canonical_store_id(store_init)
+                s_dist = get_distance(store_init)
                 checked_keys.add(s_key)
                 results.append({
-                    "store": s_name,
+                    "store": store_init,
                     "distance": s_dist,
-                    "product": initial_info["productName"],
+                    "product": prod_init,
                     "basePrice": unit_val,
                     "liters": liters,
                     "deposit": total_deposit,
                 })
-                print(f"[0/{target_store_count}] {s_name} ({s_dist:.0f} km): {unit_val:.2f} €")
+                print(f"[0/{target_store_count}] {store_init} ({s_dist:.0f} km): {unit_val:.2f} €")
 
-        initial_stores = get_other_store_rows(page, active_base_url)
+        initial_stores = get_other_stores(page, active_base)
         enqueue_stores(initial_stores)
-        print(f"Löytyi {len(stores_to_visit)} kauppaa kiertoon.")
+        print(f"Löytyi {len(queue)} kauppaa kiertoon.")
 
-        idx = 0
         checked_count = len(results)
 
-        while idx < len(stores_to_visit) and checked_count < target_store_count:
-            current_store = stores_to_visit[idx]
-            idx += 1
-
-            store_name = current_store["name"]
-            store_url = current_store["url"]
-            city_hint = current_store.get("city", "")
-            s_key = current_store.get("key") or normalize_store_key(
-                current_store.get("slug") or store_name
-            )
-
-            if not is_valid_store_name(store_name) or s_key in checked_keys:
+        while queue and checked_count < target_store_count:
+            cur = queue.pop(0)
+            s_key = cur["key"]
+            if s_key in checked_keys:
                 continue
 
             checked_keys.add(s_key)
-            dist = get_distance(store_name, city_hint)
+            store_name = cur["name"]
+            dist = get_distance(store_name)
+
             print(
                 f"[{checked_count+1}/{target_store_count}] {store_name}"
                 f" ({dist:.0f} km)",
@@ -681,23 +563,20 @@ def check_product_group(
             )
 
             try:
-                page.goto(store_url, wait_until="domcontentloaded", timeout=20000)
-                page.wait_for_timeout(650)
-                accept_cookies_if_present(page)
-
-                if is_access_denied(page):
-                    print("esto/pyyntö evätty.")
+                ok = goto_with_retry(page, cur["url"], attempts=2, wait_after_ms=300)
+                if not ok:
+                    print("estetty.")
                     continue
 
+                wait_for_product_dom(page, timeout_ms=4500)
                 info = extract_product_data(page, fallback_store_name=store_name)
-                actual_store = info.get("storeName") or store_name
-                actual_key = normalize_store_key(actual_store)
+                actual_store = info.get("store") or store_name
+                actual_key = canonical_store_id(actual_store)
                 if actual_key:
                     checked_keys.add(actual_key)
 
-                prod_name = info.get("productName") or ""
-                price_txt = info.get("priceText") or ""
-
+                prod_name = info.get("product", "")
+                price_txt = info.get("price", "")
                 unit_val = parse_price_and_qty(price_txt)
                 p_low = prod_name.lower()
 
@@ -707,17 +586,24 @@ def check_product_group(
                     and not any(ex in p_low for ex in exclude_keywords)
                 )
 
-                if valid_product and unit_val is not None and is_valid_store_name(actual_store):
+                if valid_product and unit_val is not None:
                     checked_count += 1
                     print(f"{unit_val:.2f} €", end="")
+                    results.append({
+                        "store": actual_store,
+                        "distance": dist,
+                        "product": prod_name,
+                        "basePrice": unit_val,
+                        "liters": liters,
+                        "deposit": total_deposit,
+                    })
                 else:
                     print("ei hintaa / ei osumaa.", end="")
 
-                # Tarkistetaan aina tämän kaupan "Saatavuus muissa kaupoissa" -lista ja lisätään uudet kaupat jonoon
                 if checked_count < target_store_count:
-                    more_stores = get_other_store_rows(page, active_base_url)
-                    added = enqueue_stores(more_stores)
-                    print(f" (+{added} uutta kauppaa, jonossa {len(stores_to_visit) - idx})")
+                    more = get_other_stores(page, active_base)
+                    added = enqueue_stores(more)
+                    print(f" (+{added} uutta kauppaa, jonossa {len(queue)})")
                 else:
                     print()
 
@@ -728,7 +614,9 @@ def check_product_group(
         print(f"\n⚠️ Kategoria {group_label} epäonnistui: {e}")
 
     if not results and fallback_items:
-        print(f"↩️ Ei uusia tuloksia kategoriassa {group_label}, säilytetään aiemmat {len(fallback_items)} riviä.")
+        print(
+            f"↩️ Ei uusia tuloksia kategoriassa {group_label}, säilytetään aiemmat {len(fallback_items)} riviä."
+        )
         return fallback_items
 
     return results
@@ -747,6 +635,7 @@ def git_push_updates():
             ],
             check=True,
         )
+        subprocess.run(["git", "pull", "--rebase"], check=True)
         subprocess.run(["git", "push"], check=True)
         print("🚀 Päivitys työnnetty GitHubiin!")
     except subprocess.CalledProcessError:
@@ -793,7 +682,10 @@ if __name__ == "__main__":
             "Object.defineProperty(navigator, 'webdriver', {get: () => undefined})"
         )
 
-        init_home_store(page)
+        print(f"1a) Avataan aloitussivu (1/2): {HOME_STORE_URL}")
+        goto_with_retry(page, HOME_STORE_URL, attempts=2, wait_after_ms=900)
+        print(f"1b) Avataan aloitussivu (2/2): {HOME_STORE_URL}")
+        goto_with_retry(page, HOME_STORE_URL, attempts=2, wait_after_ms=900)
 
         res_limut = check_product_group(
             page=page,
@@ -1117,7 +1009,11 @@ if __name__ == "__main__":
         },
         "6-pack": {"name": "6-packit", "buyQuantity": 4, "items": res_6pack},
         "7up": {"name": "7up 6-packit", "buyQuantity": 4, "items": res_7up},
-        "mountaindew": {"name": "Mountain Dew 6-packit", "buyQuantity": 4, "items": res_mountaindew},
+        "mountaindew": {
+            "name": "Mountain Dew 6-packit",
+            "buyQuantity": 4,
+            "items": res_mountaindew,
+        },
         "muumilimu": {
             "name": "Muumilimu (0.5L)",
             "buyQuantity": 4,
