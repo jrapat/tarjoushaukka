@@ -4,7 +4,7 @@ import re
 import subprocess
 import sys
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 # Tarkistetaan automaattisesti, ajetaanko skriptiä GitHub Actionsissa (CI) vai omalla koneella
 is_ci = os.getenv("CI") is not None
@@ -395,8 +395,27 @@ def get_other_stores(page, base_url: str):
 
 
 def extract_product_data(page, fallback_store_name: str = ""):
+    try:
+        page.wait_for_function(
+            """() => {
+                const details = document.querySelector('[data-testid="product-details"]')
+                    || document.querySelector('[data-testid="product-details-sidebar"]')
+                    || document;
+                const price = details.querySelector('[data-testid="product-price"]');
+                const priceGrid = details.querySelector('[data-testid="product-main-price-grid"]');
+                return Boolean(
+                    (price && price.textContent.trim())
+                    || (priceGrid && priceGrid.textContent.trim())
+                );
+            }""",
+            timeout=1800,
+        )
+    except PlaywrightTimeoutError:
+        print(f"Hinnan latausta ei havaittu: {page.url}")
+
     data = page.evaluate("""
         () => {
+<<<<<<< HEAD
             const scope = document.querySelector('[role="dialog"]') || document;
             const infoLink = document.querySelector('a[href^="/kauppa/k-"]');
             const storeHref = infoLink ? (infoLink.getAttribute('href') || '') : '';
@@ -418,6 +437,54 @@ def extract_product_data(page, fallback_store_name: str = ""):
             } else {
                 const fp = document.querySelector('[data-testid="product-price"]');
                 if (fp) price = fp.innerText.trim().replace(/\\s+/g, ' ');
+=======
+            const dialog = document.querySelector('[role="dialog"]');
+            const scope = dialog || document;
+            const productScope = document.querySelector('[data-testid="product-details"]')
+                || document.querySelector('[data-testid="product-details-sidebar"]')
+                || scope;
+
+            const storeNameEl = document.querySelector('[data-testid="store-selector-store-name"]');
+            const chainTitleEl = document.querySelector('button[aria-label*="Vaihda kauppaa"] svg title')
+                || document.querySelector('a[href*="/kauppa/k-"] svg title');
+            let storeName = '';
+            if (storeNameEl) {
+                const chain = chainTitleEl ? chainTitleEl.textContent.trim() : '';
+                const sName = storeNameEl.innerText.trim();
+                storeName = chain && !sName.toLowerCase().startsWith(chain.toLowerCase())
+                    ? `${chain} ${sName}`
+                    : sName;
+            }
+
+            const nameEl = productScope.querySelector('[data-testid="product-name"]')
+                || productScope.querySelector('h1')
+                || document.querySelector('[data-testid="product-name"]')
+                || document.querySelector('h1');
+            const productName = nameEl ? nameEl.innerText.trim().replace(/\\s+/g, ' ') : '';
+
+            const productPrice = productScope.querySelector('[data-testid="product-price"]');
+            let priceText = productPrice ? productPrice.innerText.trim().replace(/\\s+/g, ' ') : '';
+
+            const priceContainer = productScope.querySelector('[class*="ProductPrice__Container"]')
+                || document.querySelector('[class*="ProductPrice__Container"]');
+            if (!priceText && priceContainer) {
+                const intPart = priceContainer.querySelector('[class*="IntegerPart"]');
+                const decPart = priceContainer.querySelector('[class*="DecimalPart"]');
+                const srPrice = priceContainer.querySelector('[data-testid="product-price"]');
+                if (intPart && decPart) {
+                    priceText = `${intPart.innerText.trim()},${decPart.innerText.trim()} €`;
+                } else if (srPrice) {
+                    priceText = srPrice.innerText.trim().replace(/\\s+/g, ' ');
+                } else {
+                    priceText = priceContainer.innerText.trim().replace(/\\s+/g, ' ');
+                }
+            } else if (!priceText) {
+                const fallbackPrice = productScope.querySelector('[data-testid="product-price"]')
+                    || document.querySelector('[data-testid="product-price"]');
+                if (fallbackPrice) {
+                    priceText = fallbackPrice.innerText.trim().replace(/\\s+/g, ' ');
+                }
+>>>>>>> 06d240540114a3b93433d722c79ace7481bc59ae
             }
             return { storeHref, product, price };
         }
