@@ -12,8 +12,352 @@
                 "deposit": 2.4
             },
             {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 18.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 14.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 22.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket martinlaakson Ostari",
+                "distance": 21.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 8.99,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 8.99,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.15,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket martinlaakson Ostari",
+                "distance": 21.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 21.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 28.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 25.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 25.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket leppavaara",
+                "distance": 26.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 15.2,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket leppavaara",
+                "distance": 28.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 15.2,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
                 "store": "K Supermarket hyrra",
                 "distance": 120.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.65,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.9,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.65,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.5,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.15,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 18.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.8,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 14.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.8,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 22.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.8,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket martinlaakson Ostari",
+                "distance": 21.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.65,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 21.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.65,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 28.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.65,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 25.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.65,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 25.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.65,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket redi",
+                "distance": 27.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.8,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket tripla",
+                "distance": 27.0,
                 "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
                 "basePrice": 13.65,
                 "liters": 5.94,
@@ -28,6 +372,118 @@
                 "deposit": 0.9
             },
             {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.19,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.19,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
                 "store": "K Supermarket hyrra",
                 "distance": 120.0,
                 "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
@@ -36,8 +492,232 @@
                 "deposit": 0.9
             },
             {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.45,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.19,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.29,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.15,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.15,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.15,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.35,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.35,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.29,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.29,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.29,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.29,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.59,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.55,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
                 "store": "K Supermarket hyrra",
                 "distance": 120.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.59,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.95,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.59,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.59,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.49,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.55,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.35,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.69,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 7.15,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 18.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.69,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 14.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.69,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 22.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.69,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket martinlaakson Ostari",
+                "distance": 21.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.59,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 21.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.59,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 28.0,
                 "product": "Mountain Dew No Sugar 0,33l 6-pack",
                 "basePrice": 6.59,
                 "liters": 1.98,
@@ -52,10 +732,234 @@
                 "deposit": 0.2
             },
             {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.75,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.59,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.55,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.45,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.49,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.45,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.59,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.59,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.55,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.55,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.55,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.55,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.79,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.79,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
                 "store": "K Supermarket hyrra",
                 "distance": 120.0,
                 "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
                 "basePrice": 3.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 7.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 8.25,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
                 "liters": 1.98,
                 "deposit": 0.9
             },
@@ -68,11 +972,259 @@
                 "deposit": 0.9
             },
             {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 4.49,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 4.49,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 6.19,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 6.19,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.79,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 6.15,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 6.15,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 4.49,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 4.49,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
                 "store": "K Supermarket hyrra",
                 "distance": 120.0,
                 "product": "Nocco Julmust energiajuoma 0,33l",
                 "basePrice": 7.0,
                 "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 7.0,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 2.99,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 2.95,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 7.0,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 2.89,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 2.99,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 7.0,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 7.0,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 7.0,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 7.0,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 2.99,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 2.99,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 18.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 4.0,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 14.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 4.0,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket kamppi",
+                "distance": 120.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 2.98,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket kamppi",
+                "distance": 34.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 2.98,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket lippulaiva",
+                "distance": 120.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 2.99,
+                "liters": 0.5,
                 "deposit": 0.15
             },
             {
@@ -84,10 +1236,234 @@
                 "deposit": 0.15
             },
             {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.39,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.39,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
                 "store": "K Supermarket hyrra",
                 "distance": 120.0,
                 "product": "Koff Long Drink Vibe 5,5 % 0,33l",
                 "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.89,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.75,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.85,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.85,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.85,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.85,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.85,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.89,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.89,
                 "liters": 0.33,
                 "deposit": 0.15
             }
@@ -100,6 +1476,118 @@
             {
                 "store": "K Supermarket hyrra",
                 "distance": 120.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 18.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 14.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 22.0,
+                "product": "Coca-Cola Zero 0,33l 24-pack",
+                "basePrice": 7.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket martinlaakson Ostari",
+                "distance": 21.0,
                 "product": "Coca-Cola Zero 0,33l 24-pack",
                 "basePrice": 7.99,
                 "liters": 7.92,
@@ -118,13 +1606,246 @@
                 "basePrice": 11.99,
                 "liters": 7.92,
                 "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Hartwall Novelle kivennäisvesi 0,33l 24-pack",
+                "basePrice": 11.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Hartwall Novelle kivennäisvesi 0,33l 24-pack",
+                "basePrice": 10.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Hartwall Novelle kivennäisvesi 0,33l 24-pack",
+                "basePrice": 11.29,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Hartwall Novelle kivennäisvesi 0,33l 24-pack",
+                "basePrice": 11.59,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Hartwall Novelle kivennäisvesi 0,33l 24-pack",
+                "basePrice": 12.29,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 18.0,
+                "product": "Hartwall Novelle kivennäisvesi 0,33l 24-pack",
+                "basePrice": 12.29,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 14.0,
+                "product": "Hartwall Novelle kivennäisvesi 0,33l 24-pack",
+                "basePrice": 12.29,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 22.0,
+                "product": "Hartwall Novelle kivennäisvesi 0,33l 24-pack",
+                "basePrice": 12.29,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket martinlaakson Ostari",
+                "distance": 21.0,
+                "product": "Hartwall Novelle kivennäisvesi 0,33l 24-pack",
+                "basePrice": 11.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket redi",
+                "distance": 27.0,
+                "product": "Hartwall Novelle kivennäisvesi 0,33l 24-pack",
+                "basePrice": 12.29,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket tripla",
+                "distance": 27.0,
+                "product": "Hartwall Novelle kivennäisvesi 0,33l 24-pack",
+                "basePrice": 11.99,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket kamppi",
+                "distance": 120.0,
+                "product": "Hartwall Novelle kivennäisvesi 0,33l 24-pack",
+                "basePrice": 12.29,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket kamppi",
+                "distance": 34.0,
+                "product": "Hartwall Novelle kivennäisvesi 0,33l 24-pack",
+                "basePrice": 12.29,
+                "liters": 7.92,
+                "deposit": 2.4
+            },
+            {
+                "store": "K Supermarket leppavaara",
+                "distance": 26.0,
+                "product": "Hartwall Novelle kivennäisvesi 0,33l 24-pack",
+                "basePrice": 12.29,
+                "liters": 7.92,
+                "deposit": 2.4
             }
         ]
     },
     "18-pack": {
         "name": "18-packit",
         "buyQuantity": 2,
-        "items": []
+        "items": [
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 8.99,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 8.99,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.15,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket martinlaakson Ostari",
+                "distance": 21.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 21.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 28.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 25.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 25.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.95,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket leppavaara",
+                "distance": 26.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 15.2,
+                "liters": 5.94,
+                "deposit": 1.8
+            },
+            {
+                "store": "K Supermarket leppavaara",
+                "distance": 28.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 15.2,
+                "liters": 5.94,
+                "deposit": 1.8
+            }
+        ]
     },
     "18-pack-tulkki": {
         "name": "18-packit (Tölkki)",
@@ -133,6 +1854,118 @@
             {
                 "store": "K Supermarket hyrra",
                 "distance": 120.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.65,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 14.9,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.65,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.5,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.15,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 18.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.8,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 14.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.8,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 22.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.8,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket martinlaakson Ostari",
+                "distance": 21.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.65,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 21.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.65,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 28.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.65,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 25.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.65,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 25.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.65,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket redi",
+                "distance": 27.0,
+                "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
+                "basePrice": 13.8,
+                "liters": 5.94,
+                "deposit": 2.7
+            },
+            {
+                "store": "K Supermarket tripla",
+                "distance": 27.0,
                 "product": "Pepsi Max virvoitusjuoma 0,33l 18-pack",
                 "basePrice": 13.65,
                 "liters": 5.94,
@@ -151,6 +1984,118 @@
                 "basePrice": 5.39,
                 "liters": 1.98,
                 "deposit": 0.9
+            },
+            {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.19,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.19,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Pepsi Max 0,33L tlk 6-pack",
+                "basePrice": 5.39,
+                "liters": 1.98,
+                "deposit": 0.9
             }
         ]
     },
@@ -165,6 +2110,118 @@
                 "basePrice": 5.29,
                 "liters": 1.98,
                 "deposit": 0.9
+            },
+            {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.45,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.19,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.29,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.15,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.15,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.15,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.35,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.35,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.29,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.29,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.29,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.29,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.59,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "7UP Zero Sugar virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.55,
+                "liters": 1.98,
+                "deposit": 0.9
             }
         ]
     },
@@ -175,6 +2232,118 @@
             {
                 "store": "K Supermarket hyrra",
                 "distance": 120.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.59,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.95,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.59,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.59,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.49,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.55,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.35,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.69,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 7.15,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 18.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.69,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 14.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.69,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 22.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.69,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket martinlaakson Ostari",
+                "distance": 21.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.59,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 21.0,
+                "product": "Mountain Dew No Sugar 0,33l 6-pack",
+                "basePrice": 6.59,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket martsari",
+                "distance": 28.0,
                 "product": "Mountain Dew No Sugar 0,33l 6-pack",
                 "basePrice": 6.59,
                 "liters": 1.98,
@@ -193,6 +2362,118 @@
                 "basePrice": 2.55,
                 "liters": 0.5,
                 "deposit": 0.2
+            },
+            {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.75,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.59,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.55,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.45,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.49,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.45,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.59,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.59,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.55,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.55,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.55,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.55,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.79,
+                "liters": 0.5,
+                "deposit": 0.2
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka sokeriton virvoitusjuoma 0,5l",
+                "basePrice": 2.79,
+                "liters": 0.5,
+                "deposit": 0.2
             }
         ]
     },
@@ -205,6 +2486,118 @@
                 "distance": 120.0,
                 "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
                 "basePrice": 3.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 7.39,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 8.25,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Muumi Metsämansikka virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
                 "liters": 1.98,
                 "deposit": 0.9
             }
@@ -221,6 +2614,118 @@
                 "basePrice": 5.99,
                 "liters": 1.98,
                 "deposit": 0.9
+            },
+            {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 4.49,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 4.49,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 6.19,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 6.19,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.79,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 6.15,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 6.15,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 5.99,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 4.49,
+                "liters": 1.98,
+                "deposit": 0.9
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Dr Pepper Original virvoitusjuoma 0,33l 6-pack",
+                "basePrice": 4.49,
+                "liters": 1.98,
+                "deposit": 0.9
             }
         ]
     },
@@ -235,13 +2740,150 @@
                 "basePrice": 7.0,
                 "liters": 0.33,
                 "deposit": 0.15
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 7.0,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 2.99,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 2.95,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 7.0,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 2.89,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 2.99,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 7.0,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 7.0,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 7.0,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 7.0,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 2.99,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 2.99,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 18.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 4.0,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 14.0,
+                "product": "Nocco Julmust energiajuoma 0,33l",
+                "basePrice": 4.0,
+                "liters": 0.33,
+                "deposit": 0.15
             }
         ]
     },
     "volt-cola": {
         "name": "Volt Cola (0.5L)",
         "buyQuantity": 4,
-        "items": []
+        "items": [
+            {
+                "store": "K Supermarket kamppi",
+                "distance": 120.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 2.98,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket kamppi",
+                "distance": 34.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 2.98,
+                "liters": 0.5,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket lippulaiva",
+                "distance": 120.0,
+                "product": "Volt Cola 0,5L",
+                "basePrice": 2.99,
+                "liters": 0.5,
+                "deposit": 0.15
+            }
+        ]
     },
     "olvi-hard-seltzer-cherry-pop": {
         "name": "Olvi Hard Seltzer Cherry Pop",
@@ -252,6 +2894,118 @@
                 "distance": 120.0,
                 "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
                 "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.39,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.39,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.45,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Olvi Hard Seltzer Cherry Pop 4,5% 0,33l , pysyvästi edullinen",
+                "basePrice": 2.55,
                 "liters": 0.33,
                 "deposit": 0.15
             }
@@ -268,6 +3022,118 @@
                 "basePrice": 2.66,
                 "liters": 0.33,
                 "deposit": 0.15
+            },
+            {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.89,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket karuselli",
+                "distance": 12.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.75,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.66,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket nikinmaki",
+                "distance": 15.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.85,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.85,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.85,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.85,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.85,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market dixi",
+                "distance": 18.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.89,
+                "liters": 0.33,
+                "deposit": 0.15
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Koff Long Drink Vibe 5,5 % 0,33l",
+                "basePrice": 2.89,
+                "liters": 0.33,
+                "deposit": 0.15
             }
         ]
     },
@@ -282,13 +3148,190 @@
                 "basePrice": 20.36,
                 "liters": 0.85,
                 "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Pirkka lohifilee C-leikattu n. 850g ASC vakuumipakattu",
+                "basePrice": 20.36,
+                "liters": 0.85,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket redi",
+                "distance": 27.0,
+                "product": "Pirkka lohifilee C-leikattu n. 850g ASC vakuumipakattu",
+                "basePrice": 20.36,
+                "liters": 0.85,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket kamppi",
+                "distance": 120.0,
+                "product": "Pirkka lohifilee C-leikattu n. 850g ASC vakuumipakattu",
+                "basePrice": 20.36,
+                "liters": 0.85,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket kamppi",
+                "distance": 34.0,
+                "product": "Pirkka lohifilee C-leikattu n. 850g ASC vakuumipakattu",
+                "basePrice": 20.36,
+                "liters": 0.85,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket lippulaiva",
+                "distance": 120.0,
+                "product": "Pirkka lohifilee C-leikattu n. 850g ASC vakuumipakattu",
+                "basePrice": 20.36,
+                "liters": 0.85,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket hyvinkaa",
+                "distance": 20.0,
+                "product": "Pirkka lohifilee C-leikattu n. 850g ASC vakuumipakattu",
+                "basePrice": 20.36,
+                "liters": 0.85,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket klaukkala",
+                "distance": 22.0,
+                "product": "Pirkka lohifilee C-leikattu n. 850g ASC vakuumipakattu",
+                "basePrice": 20.36,
+                "liters": 0.85,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket mantsala",
+                "distance": 32.0,
+                "product": "Pirkka lohifilee C-leikattu n. 850g ASC vakuumipakattu",
+                "basePrice": 20.36,
+                "liters": 0.85,
+                "deposit": 0.0
             }
         ]
     },
     "nocco-joulukalenteri-2026": {
         "name": "NOCCO Joulukalenteri 2026",
         "buyQuantity": 1,
-        "items": []
+        "items": [
+            {
+                "store": "K Market parila",
+                "distance": 5.0,
+                "product": "Nocco Joulukalenteri 2026 23 tlk energiajuoma 0,33l",
+                "basePrice": 59.99,
+                "liters": 7.59,
+                "deposit": 3.45
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Nocco Joulukalenteri 2026 23 tlk energiajuoma 0,33l",
+                "basePrice": 49.99,
+                "liters": 7.59,
+                "deposit": 3.45
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Nocco Joulukalenteri 2026 23 tlk energiajuoma 0,33l",
+                "basePrice": 49.99,
+                "liters": 7.59,
+                "deposit": 3.45
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Nocco Joulukalenteri 2026 23 tlk energiajuoma 0,33l",
+                "basePrice": 49.99,
+                "liters": 7.59,
+                "deposit": 3.45
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Nocco Joulukalenteri 2026 23 tlk energiajuoma 0,33l",
+                "basePrice": 49.99,
+                "liters": 7.59,
+                "deposit": 3.45
+            },
+            {
+                "store": "K Market tikkuri",
+                "distance": 18.0,
+                "product": "Nocco Joulukalenteri 2026 23 tlk energiajuoma 0,33l",
+                "basePrice": 59.99,
+                "liters": 7.59,
+                "deposit": 3.45
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 18.0,
+                "product": "Nocco Joulukalenteri 2026 23 tlk energiajuoma 0,33l",
+                "basePrice": 59.95,
+                "liters": 7.59,
+                "deposit": 3.45
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 14.0,
+                "product": "Nocco Joulukalenteri 2026 23 tlk energiajuoma 0,33l",
+                "basePrice": 59.95,
+                "liters": 7.59,
+                "deposit": 3.45
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 22.0,
+                "product": "Nocco Joulukalenteri 2026 23 tlk energiajuoma 0,33l",
+                "basePrice": 59.95,
+                "liters": 7.59,
+                "deposit": 3.45
+            },
+            {
+                "store": "K Supermarket leppavaara",
+                "distance": 26.0,
+                "product": "Nocco Joulukalenteri 2026 23 tlk energiajuoma 0,33l",
+                "basePrice": 59.99,
+                "liters": 7.59,
+                "deposit": 3.45
+            },
+            {
+                "store": "K Supermarket leppavaara",
+                "distance": 28.0,
+                "product": "Nocco Joulukalenteri 2026 23 tlk energiajuoma 0,33l",
+                "basePrice": 59.99,
+                "liters": 7.59,
+                "deposit": 3.45
+            },
+            {
+                "store": "K Supermarket leppavaara",
+                "distance": 33.0,
+                "product": "Nocco Joulukalenteri 2026 23 tlk energiajuoma 0,33l",
+                "basePrice": 59.99,
+                "liters": 7.59,
+                "deposit": 3.45
+            },
+            {
+                "store": "K Supermarket lippulaiva",
+                "distance": 120.0,
+                "product": "Nocco Joulukalenteri 2026 23 tlk energiajuoma 0,33l",
+                "basePrice": 49.99,
+                "liters": 7.59,
+                "deposit": 3.45
+            },
+            {
+                "store": "K Citymarket hyvinkaa",
+                "distance": 20.0,
+                "product": "Nocco Joulukalenteri 2026 23 tlk energiajuoma 0,33l",
+                "basePrice": 59.99,
+                "liters": 7.59,
+                "deposit": 3.45
+            }
+        ]
     },
     "redbull-joulukalenteri": {
         "name": "Red Bull Joulukalenteri",
@@ -301,13 +3344,158 @@
                 "basePrice": 49.99,
                 "liters": 6.0,
                 "deposit": 3.6
+            },
+            {
+                "store": "K Market lahela",
+                "distance": 3.0,
+                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
+                "basePrice": 49.99,
+                "liters": 6.0,
+                "deposit": 3.6
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
+                "basePrice": 54.96,
+                "liters": 6.0,
+                "deposit": 3.6
+            },
+            {
+                "store": "K Supermarket pajala",
+                "distance": 11.0,
+                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
+                "basePrice": 49.99,
+                "liters": 6.0,
+                "deposit": 3.6
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
+                "basePrice": 39.99,
+                "liters": 6.0,
+                "deposit": 3.6
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 17.0,
+                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
+                "basePrice": 39.99,
+                "liters": 6.0,
+                "deposit": 3.6
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
+                "basePrice": 39.99,
+                "liters": 6.0,
+                "deposit": 3.6
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 18.0,
+                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
+                "basePrice": 39.99,
+                "liters": 6.0,
+                "deposit": 3.6
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 18.0,
+                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
+                "basePrice": 49.99,
+                "liters": 6.0,
+                "deposit": 3.6
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 14.0,
+                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
+                "basePrice": 49.99,
+                "liters": 6.0,
+                "deposit": 3.6
+            },
+            {
+                "store": "K Supermarket yliveto",
+                "distance": 22.0,
+                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
+                "basePrice": 49.99,
+                "liters": 6.0,
+                "deposit": 3.6
+            },
+            {
+                "store": "K Supermarket martinlaakson Ostari",
+                "distance": 21.0,
+                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
+                "basePrice": 49.99,
+                "liters": 6.0,
+                "deposit": 3.6
+            },
+            {
+                "store": "K Supermarket redi",
+                "distance": 27.0,
+                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
+                "basePrice": 49.99,
+                "liters": 6.0,
+                "deposit": 3.6
+            },
+            {
+                "store": "K Supermarket lippulaiva",
+                "distance": 120.0,
+                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
+                "basePrice": 49.99,
+                "liters": 6.0,
+                "deposit": 3.6
+            },
+            {
+                "store": "K Citymarket klaukkala",
+                "distance": 22.0,
+                "product": "Red Bull Joulukalenteri 2026 24 tlk energiajuoma 0,25l",
+                "basePrice": 59.5,
+                "liters": 6.0,
+                "deposit": 3.6
             }
         ]
     },
     "pringles-joulukalenteri": {
         "name": "Pringles Joulukalenteri",
         "buyQuantity": 1,
-        "items": []
+        "items": [
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Pringles Joulukalenteri 990g",
+                "basePrice": 31.9,
+                "liters": 0.99,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket hyvinkaa",
+                "distance": 20.0,
+                "product": "Pringles Joulukalenteri 990g",
+                "basePrice": 29.9,
+                "liters": 0.99,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket riihimaki",
+                "distance": 48.0,
+                "product": "Pringles Joulukalenteri 990g",
+                "basePrice": 29.9,
+                "liters": 0.99,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket riihimaki",
+                "distance": 30.0,
+                "product": "Pringles Joulukalenteri 990g",
+                "basePrice": 29.9,
+                "liters": 0.99,
+                "deposit": 0.0
+            }
+        ]
     },
     "twinings-teejoulukalenteri": {
         "name": "Twinings Teejoulukalenteri",
