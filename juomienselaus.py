@@ -11,9 +11,9 @@ is_ci = os.getenv("CI") is not None
 
 HOME_STORE_URL = "https://www.k-ruoka.fi/kauppa/k-supermarket-hyrra"
 HOME_STORE_SLUG = "k-supermarket-hyrra"
+DISCOVERED_STORES_FILE = "discovered_stores.json"
 
 # Oletuskauppamäärät (0 = ohita kategoria kokonaan)
-# Komentoriviltä voi halutessaan antaa: python juomienselaus.py <oletus_kaupat> <lonkero_ja_seltzer_kaupat>
 DEFAULT_STORE_COUNT = int(sys.argv[1]) if len(sys.argv) > 1 else 50
 DRINK_STORE_COUNT = int(sys.argv[2]) if len(sys.argv) > 2 else 50
 
@@ -202,6 +202,59 @@ TUUSULA_DISTANCES = {
     "Jämsä": 205,
 }
 
+# Vakiokauppalista (slug + nimi), painottaen lähikauppoja ja K-Marketeja
+SEED_STORE_SLUGS = [
+    ("k-supermarket-hyrra", "K-Supermarket Hyrrä"),
+    ("k-market-parila", "K-Market Parila"),
+    ("k-market-lahela", "K-Market Lahela"),
+    ("k-supermarket-karuselli", "K-Supermarket Karuselli"),
+    ("k-citymarket-kerava", "K-Citymarket Kerava"),
+    ("k-citymarket-jarvenpaa", "K-Citymarket Järvenpää"),
+    ("k-supermarket-pajala", "K-Supermarket Pajala"),
+    ("k-supermarket-korso", "K-Supermarket Korso"),
+    ("k-supermarket-nikinmaki", "K-Supermarket Nikinmäki"),
+    ("k-supermarket-hakunila", "K-Supermarket Hakunila"),
+    ("k-citymarket-koivukyla", "K-Citymarket Koivukylä"),
+    ("k-citymarket-jumbo", "K-Citymarket Jumbo"),
+    ("k-citymarket-tammisto", "K-Citymarket Tammisto"),
+    ("k-supermarket-yliveto", "K-Supermarket Yliveto"),
+    ("k-citymarket-kivisto", "K-Citymarket Kivistö"),
+    ("k-market-dixi", "K-Market Dixi"),
+    ("k-market-tikkuri", "K-Market Tikkuri"),
+    ("k-citymarket-myyrmaki", "K-Citymarket Myyrmäki"),
+    ("k-supermarket-martinlaakson-ostari", "K-Supermarket Martinlaakson Ostari"),
+    ("k-supermarket-martsari", "K-Supermarket Martsari"),
+    ("k-citymarket-malmi", "K-Citymarket Malmi"),
+    ("k-citymarket-easton", "K-Citymarket Easton"),
+    ("k-citymarket-columbus", "K-Citymarket Columbus"),
+    ("k-supermarket-redi", "K-Supermarket Redi"),
+    ("k-supermarket-tripla", "K-Supermarket Tripla"),
+    ("k-supermarket-kamppi", "K-Supermarket Kamppi"),
+    ("k-citymarket-ruoholahti", "K-Citymarket Ruoholahti"),
+    ("k-supermarket-leppavaara", "K-Supermarket Leppävaara"),
+    ("k-citymarket-sello", "K-Citymarket Sello"),
+    ("k-citymarket-iso-omena", "K-Citymarket Iso Omena"),
+    ("k-supermarket-lippulaiva", "K-Supermarket Lippulaiva"),
+    ("k-citymarket-hyvinkaa", "K-Citymarket Hyvinkää"),
+    ("k-citymarket-klaukkala", "K-Citymarket Klaukkala"),
+    ("k-supermarket-nurmijarvi", "K-Supermarket Nurmijärvi"),
+    ("k-citymarket-mantsala", "K-Citymarket Mäntsälä"),
+    ("k-citymarket-riihimaki", "K-Citymarket Riihimäki"),
+    ("k-citymarket-hameensaari", "K-Citymarket Hämeensaari"),
+    ("k-supermarket-honkatori", "K-Supermarket Honkatori"),
+    ("k-supermarket-konala", "K-Supermarket Konala"),
+    ("k-supermarket-arabia", "K-Supermarket Arabia"),
+    ("k-supermarket-haaga", "K-Supermarket Haaga"),
+    ("k-supermarket-munkki", "K-Supermarket Munkki"),
+    ("k-supermarket-viikki", "K-Supermarket Viikki"),
+    ("k-supermarket-myllypuro", "K-Supermarket Myllypuro"),
+    ("k-supermarket-oregano", "K-Supermarket Oregano"),
+    ("k-supermarket-lahde", "K-Supermarket Lähde"),
+    ("k-supermarket-lahderanta", "K-Supermarket Lähderanta"),
+    ("k-supermarket-aurora", "K-Supermarket Aurora"),
+    ("k-supermarket-kasarmi", "K-Supermarket Kasarmi"),
+]
+
 
 def canonical_store_id(name_or_slug: str) -> str:
     """Yhdistää kaupan nimen ja slug-muodot samaan vertailuavaimeen."""
@@ -228,6 +281,43 @@ def slug_to_store_name(slug: str) -> str:
     ).strip()
 
 
+def load_discovered_stores(filepath: str = DISCOVERED_STORES_FILE) -> dict:
+    """Lataa aiemmin löydetyt ja toimiviksi havaitut kaupat levyltä."""
+    if not os.path.exists(filepath):
+        return {}
+    try:
+        with open(filepath, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict):
+            return {
+                str(slug): str(name or slug_to_store_name(slug))
+                for slug, name in data.items()
+                if slug
+            }
+    except Exception as e:
+        print(f"⚠️ Virhe luettaessa {filepath}: {e}")
+    return {}
+
+
+def save_discovered_stores(discovered_registry: dict, filepath: str = DISCOVERED_STORES_FILE):
+    """Tallentaa löydetyt kaupat levylle myöhempää käyttöä varten."""
+    if not discovered_registry:
+        return
+    try:
+        existing = load_discovered_stores(filepath)
+        merged = dict(existing)
+        for slug, name in discovered_registry.items():
+            if slug:
+                merged[str(slug)] = str(name or slug_to_store_name(slug))
+        with open(filepath, "w", encoding="utf-8") as f:
+            json.dump(merged, f, ensure_ascii=False, indent=4)
+        print(
+            f"💾 Tallennettu {len(merged)} kauppaa tiedostoon {filepath} (uusia tässä ajossa: {len(discovered_registry)})."
+        )
+    except Exception as e:
+        print(f"⚠️ Virhe tallennettaessa {filepath}: {e}")
+
+
 def build_store_target_url(base_url: str, store_slug: str = "") -> str:
     if not store_slug:
         return base_url
@@ -241,11 +331,14 @@ def get_distance(store_name: str, city_hint: str = "") -> float:
     combined = (
         f"{canonical_store_id(store_name)} {canonical_store_id(city_hint)}".replace("-", " ")
     )
+    if any(x in combined for x in ["hyrra", "hyrylä"]):
+        return 1.0
+
     for key, dist in TUUSULA_DISTANCES.items():
         if key.lower() in combined:
             return float(dist)
 
-    if any(x in combined for x in ["tuusula", "hyrylä"]):
+    if any(x in combined for x in ["tuusula"]):
         return 1.0
     if any(x in combined for x in ["järvenpää"]):
         return 10.0
@@ -282,8 +375,8 @@ def accept_cookies(page):
             '#onetrust-accept-btn-handler, button:has-text("Hyväksy kaikki")'
         )
         if btn.count() > 0 and btn.first.is_visible():
-            btn.first.click(force=True, timeout=1500)
-            page.wait_for_timeout(200)
+            btn.first.click(force=True, timeout=1000)
+            page.wait_for_timeout(120)
     except Exception:
         pass
 
@@ -304,7 +397,7 @@ def is_blocked(page) -> bool:
         return False
 
 
-def goto_with_retry(page, url: str, attempts: int = 2, wait_after_ms: int = 400) -> bool:
+def goto_with_retry(page, url: str, attempts: int = 2, wait_after_ms: int = 200) -> bool:
     for attempt in range(1, attempts + 1):
         page.goto(url, wait_until="domcontentloaded", timeout=30000)
         if wait_after_ms > 0:
@@ -318,32 +411,45 @@ def goto_with_retry(page, url: str, attempts: int = 2, wait_after_ms: int = 400)
                 end=" ",
                 flush=True,
             )
-            page.wait_for_timeout(1200)
+            page.wait_for_timeout(900)
     return not is_blocked(page)
 
 
-def reset_to_hyrra(page, ensure_twice: bool = False):
-    """Palaa K-Supermarket Hyrrä -kauppasivulle ennen uuden tuotteen hakua."""
-    goto_with_retry(page, HOME_STORE_URL, attempts=2, wait_after_ms=600)
-    if ensure_twice:
-        goto_with_retry(page, HOME_STORE_URL, attempts=2, wait_after_ms=600)
+def reset_to_hyrra(page):
+    """Palaa K-Supermarket Hyrrä -kauppasivulle nopeasti."""
+    goto_with_retry(page, HOME_STORE_URL, attempts=2, wait_after_ms=300)
 
 
-def wait_for_product_dom(page, timeout_ms: int = 6000) -> bool:
+def wait_for_product_dom(page, timeout_ms: int = 5500) -> bool:
     try:
         page.wait_for_selector(
             '[data-testid="product-name"], [data-testid="product-price"]',
             state="attached",
             timeout=timeout_ms,
         )
-        page.wait_for_timeout(150)
+        page.wait_for_timeout(120)
         return True
     except Exception:
         return False
 
 
-def get_other_stores(page, base_url: str):
+def is_availability_limited(page) -> bool:
+    try:
+        txt = (page.inner_text("body") or "").lower()
+        return (
+            "emme voi näyttää saatavuutta" in txt
+            or "yritä myöhemmin uudelleen" in txt
+        )
+    except Exception:
+        return False
+
+
+def get_other_stores(page, base_url: str, availability_blocked_flag: list):
     """Avaa 'Saatavuus muissa kaupoissa' ja palauttaa kaupat a[href*='?kauppa=']-linkeistä."""
+    if availability_blocked_flag and availability_blocked_flag[0]:
+        return []
+
+    raw = []
     try:
         avail = page.locator(
             'button:has-text("Saatavuus"), a:has-text("Saatavuus"), [role="button"]:has-text("Saatavuus"), summary:has-text("Saatavuus")'
@@ -351,24 +457,32 @@ def get_other_stores(page, base_url: str):
         if avail.count() > 0:
             btn = avail.first
             if btn.get_attribute("aria-expanded") != "true":
-                btn.scroll_into_view_if_needed(timeout=1200)
-                btn.click(force=True, timeout=1500)
+                btn.scroll_into_view_if_needed(timeout=900)
+                btn.click(force=True, timeout=1100)
                 try:
-                    page.wait_for_selector('a[href*="?kauppa="]', timeout=1500)
+                    page.wait_for_selector('a[href*="?kauppa="]', timeout=1200)
                 except Exception:
                     pass
     except Exception:
         pass
 
-    raw = page.evaluate("""
-        () => {
-            const links = Array.from(document.querySelectorAll('a[href*="?kauppa="]'));
-            return links.map(a => ({
-                name: (a.innerText || '').trim().replace(/\\s+/g, ' '),
-                href: a.getAttribute('href') || ''
-            })).filter(x => x.name.length > 0 && x.href.length > 0);
-        }
-    """)
+    if is_availability_limited(page):
+        if availability_blocked_flag is not None and len(availability_blocked_flag) > 0:
+            availability_blocked_flag[0] = True
+        return []
+
+    try:
+        raw = page.evaluate("""
+            () => {
+                const links = Array.from(document.querySelectorAll('a[href*="?kauppa="]'));
+                return links.map(a => ({
+                    name: (a.innerText || '').trim().replace(/\\s+/g, ' '),
+                    href: a.getAttribute('href') || ''
+                })).filter(x => x.name.length > 0 && x.href.length > 0);
+            }
+        """)
+    except Exception:
+        raw = []
 
     stores = []
     seen = set()
@@ -394,6 +508,35 @@ def get_other_stores(page, base_url: str):
     return stores
 
 
+def build_seed_stores(base_url: str, discovered_registry: dict, persisted_stores: dict):
+    """Koostaa varakauppoja tuoreimmista löydetyistä, aiemmin tallennetuista ja vakiokaupoista."""
+    combined = []
+    for slug, name in discovered_registry.items():
+        combined.append((slug, name))
+    for slug, name in persisted_stores.items():
+        combined.append((slug, name))
+    for slug, name in SEED_STORE_SLUGS:
+        combined.append((slug, name))
+
+    out = []
+    seen = set()
+    for slug, name in combined:
+        key = canonical_store_id(slug or name)
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        store_label = name or slug_to_store_name(slug)
+        out.append({
+            "key": key,
+            "name": store_label,
+            "slug": slug,
+            "url": build_store_target_url(base_url, slug),
+        })
+
+    out.sort(key=lambda s: get_distance(s.get("name", ""), s.get("slug", "")))
+    return out
+
+
 def extract_product_data(page, fallback_store_name: str = ""):
     data = page.evaluate("""
         () => {
@@ -411,10 +554,17 @@ def extract_product_data(page, fallback_store_name: str = ""):
             if (pc) {
                 const ip = pc.querySelector('[class*="IntegerPart"]');
                 const dp = pc.querySelector('[class*="DecimalPart"]');
+                const extra = pc.querySelector('[class*="ProductPrice__Extra"]');
                 const sr = pc.querySelector('[data-testid="product-price"]');
-                if (ip && dp) price = `${ip.innerText.trim()},${dp.innerText.trim()} €`;
-                else if (sr) price = sr.innerText.trim().replace(/\\s+/g, ' ');
-                else price = pc.innerText.trim().replace(/\\s+/g, ' ');
+
+                if (ip && dp) {
+                    const extraTxt = extra ? extra.innerText.trim().replace(/\\s+/g, ' ') : '';
+                    price = `${ip.innerText.trim()},${dp.innerText.trim()} €` + (extraTxt ? ` ${extraTxt}` : '');
+                } else if (sr) {
+                    price = sr.innerText.trim().replace(/\\s+/g, ' ');
+                } else {
+                    price = pc.innerText.trim().replace(/\\s+/g, ' ');
+                }
             } else {
                 const fp = document.querySelector('[data-testid="product-price"]');
                 if (fp) price = fp.innerText.trim().replace(/\\s+/g, ' ');
@@ -439,7 +589,7 @@ def extract_product_data(page, fallback_store_name: str = ""):
 
 
 def parse_price_and_qty(price_text: str):
-    """Poimii hinnan ja mahdollisen monipakkausmäärän (esim. '7 kpl / 10,00 €')."""
+    """Poimii hinnan ja mahdollisen monipakkausmäärän (esim. '7,00 € /3 kpl' -> 7.00 / 3)."""
     if not price_text:
         return None
 
@@ -452,7 +602,7 @@ def parse_price_and_qty(price_text: str):
     total_val = float(match.group(1).replace(",", "."))
 
     qty = 1
-    qty_match = re.search(r"(?:^|\s|/)(\d{1,2})\s*kpl\b", price_text, re.IGNORECASE)
+    qty_match = re.search(r"/\s*(\d{1,2})\s*kpl\b", price_text, re.IGNORECASE)
     if qty_match:
         parsed_qty = int(qty_match.group(1))
         if 2 <= parsed_qty <= 24:
@@ -470,13 +620,14 @@ def check_product_group(
     exclude_keywords: list = None,
     liters: float = 7.92,
     total_deposit: float = 0.0,
-    fallback_items: list = None,
+    discovered_registry: dict = None,
+    persisted_stores: dict = None,
 ):
     if target_store_count <= 0:
         print(
             f"\n⏭️ OHITETAAN KATEGORIA: {group_label.upper()} (target_store_count={target_store_count})"
         )
-        return fallback_items if fallback_items else []
+        return []
 
     print(f"\n🥤 HAETAAN KATEGORIA: {group_label.upper()} (kauppoja: {target_store_count})")
 
@@ -484,11 +635,16 @@ def check_product_group(
         required_keywords = []
     if exclude_keywords is None:
         exclude_keywords = []
+    if discovered_registry is None:
+        discovered_registry = {}
+    if persisted_stores is None:
+        persisted_stores = {}
 
     results = []
     checked_keys = set()
     queued_keys = set()
     queue = []
+    availability_blocked = [False]
 
     def enqueue_stores(new_list):
         added = 0
@@ -498,19 +654,22 @@ def check_product_group(
                 continue
             queued_keys.add(k)
             s["key"] = k
+            if s.get("slug"):
+                discovered_registry[s["slug"]] = s.get("name") or slug_to_store_name(s["slug"])
             queue.append(s)
             added += 1
+        if added > 0:
+            queue.sort(key=lambda s: get_distance(s.get("name", ""), s.get("slug", "")))
         return added
 
     try:
-        # Palataan aina ensin Hyrrään, jotta aloitussivu ja aktiivinen kauppa lähtevät puhtaasti liikkeelle
-        reset_to_hyrra(page, ensure_twice=False)
+        reset_to_hyrra(page)
 
         start_url = build_store_target_url(search_url, HOME_STORE_SLUG)
-        ok = goto_with_retry(page, start_url, attempts=2, wait_after_ms=500)
+        ok = goto_with_retry(page, start_url, attempts=2, wait_after_ms=300)
         if not ok:
             print("⚠️ Sivu estettiin myös uusintayrityksellä.")
-        wait_for_product_dom(page, timeout_ms=7000)
+        wait_for_product_dom(page, timeout_ms=6000)
 
         active_base = page.url
         initial_info = extract_product_data(page, fallback_store_name="K-Supermarket Hyrrä")
@@ -527,8 +686,9 @@ def check_product_group(
                 and not any(ex in p_low for ex in exclude_keywords)
             ):
                 s_key = canonical_store_id(store_init)
-                s_dist = get_distance(store_init)
+                s_dist = get_distance(store_init, HOME_STORE_SLUG)
                 checked_keys.add(s_key)
+                discovered_registry[HOME_STORE_SLUG] = store_init
                 results.append({
                     "store": store_init,
                     "distance": s_dist,
@@ -539,9 +699,21 @@ def check_product_group(
                 })
                 print(f"[0/{target_store_count}] {store_init} ({s_dist:.0f} km): {unit_val:.2f} €")
 
-        initial_stores = get_other_stores(page, active_base)
+        initial_stores = get_other_stores(page, active_base, availability_blocked)
         enqueue_stores(initial_stores)
-        print(f"Löytyi {len(queue)} kauppaa kiertoon.")
+
+        if len(queue) == 0 and len(results) < target_store_count:
+            added_seed = enqueue_stores(
+                build_seed_stores(active_base, discovered_registry, persisted_stores)
+            )
+            if availability_blocked[0]:
+                print(
+                    f"Saatavuus muissa kaupoissa rajoitettu -> lisättiin {added_seed} varakauppaa suoraan hakuun."
+                )
+            else:
+                print(f"Löytyi 0 uutta linkkiä -> lisättiin {added_seed} kauppaa kiertoon.")
+        else:
+            print(f"Löytyi {len(queue)} kauppaa kiertoon.")
 
         checked_count = len(results)
 
@@ -553,7 +725,7 @@ def check_product_group(
 
             checked_keys.add(s_key)
             store_name = cur["name"]
-            dist = get_distance(store_name)
+            dist = get_distance(store_name, cur.get("slug", ""))
 
             print(
                 f"[{checked_count+1}/{target_store_count}] {store_name}"
@@ -563,7 +735,7 @@ def check_product_group(
             )
 
             try:
-                ok = goto_with_retry(page, cur["url"], attempts=2, wait_after_ms=300)
+                ok = goto_with_retry(page, cur["url"], attempts=2, wait_after_ms=180)
                 if not ok:
                     print("estetty.")
                     continue
@@ -601,8 +773,14 @@ def check_product_group(
                     print("ei hintaa / ei osumaa.", end="")
 
                 if checked_count < target_store_count:
-                    more = get_other_stores(page, active_base)
-                    added = enqueue_stores(more)
+                    added = 0
+                    if not availability_blocked[0] and len(queue) < 15:
+                        more = get_other_stores(page, active_base, availability_blocked)
+                        added = enqueue_stores(more)
+                    if len(queue) == 0:
+                        added += enqueue_stores(
+                            build_seed_stores(active_base, discovered_registry, persisted_stores)
+                        )
                     print(f" (+{added} uutta kauppaa, jonossa {len(queue)})")
                 else:
                     print()
@@ -613,19 +791,18 @@ def check_product_group(
     except Exception as e:
         print(f"\n⚠️ Kategoria {group_label} epäonnistui: {e}")
 
-    if not results and fallback_items:
-        print(
-            f"↩️ Ei uusia tuloksia kategoriassa {group_label}, säilytetään aiemmat {len(fallback_items)} riviä."
-        )
-        return fallback_items
-
     return results
 
 
 def git_push_updates():
     print("\n🔄 Päivitetään data.json GitHub-repositorioosi...")
     try:
-        subprocess.run(["git", "add", "data.json"], check=True)
+        files_to_add = ["data.json"]
+        if os.path.exists(DISCOVERED_STORES_FILE):
+            files_to_add.append(DISCOVERED_STORES_FILE)
+
+        subprocess.run(["git", "pull", "--rebase", "--autostash"], check=True)
+        subprocess.run(["git", "add"] + files_to_add, check=True)
         subprocess.run(
             [
                 "git",
@@ -635,7 +812,6 @@ def git_push_updates():
             ],
             check=True,
         )
-        subprocess.run(["git", "pull", "--rebase"], check=True)
         subprocess.run(["git", "push"], check=True)
         print("🚀 Päivitys työnnetty GitHubiin!")
     except subprocess.CalledProcessError:
@@ -643,19 +819,11 @@ def git_push_updates():
 
 
 if __name__ == "__main__":
-    existing_data = {}
-    if os.path.exists("data.json"):
-        try:
-            with open("data.json", "r", encoding="utf-8") as f:
-                existing_data = json.load(f)
-        except Exception:
-            existing_data = {}
+    persisted_stores = load_discovered_stores()
+    discovered_registry = {}
 
-    def get_fallback(key: str):
-        cat_obj = existing_data.get(key)
-        if isinstance(cat_obj, dict) and isinstance(cat_obj.get("items"), list):
-            return cat_obj["items"]
-        return []
+    if persisted_stores:
+        print(f"📂 Ladattiin {len(persisted_stores)} aiemmin tallennettua kauppaa tiedostosta {DISCOVERED_STORES_FILE}.")
 
     with sync_playwright() as p:
         browser = p.chromium.launch(
@@ -683,9 +851,28 @@ if __name__ == "__main__":
         )
 
         print(f"1a) Avataan aloitussivu (1/2): {HOME_STORE_URL}")
-        goto_with_retry(page, HOME_STORE_URL, attempts=2, wait_after_ms=900)
+        goto_with_retry(page, HOME_STORE_URL, attempts=2, wait_after_ms=600)
         print(f"1b) Avataan aloitussivu (2/2): {HOME_STORE_URL}")
-        goto_with_retry(page, HOME_STORE_URL, attempts=2, wait_after_ms=900)
+        goto_with_retry(page, HOME_STORE_URL, attempts=2, wait_after_ms=600)
+
+        common_kwargs = {
+            "discovered_registry": discovered_registry,
+            "persisted_stores": persisted_stores,
+        }
+
+        res_6pack = check_product_group(
+            page=page,
+            search_url=(
+                "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=Pepsi%20max&tuote=pepsi-max-033l-tlk-6-pack-6413605015555"
+            ),
+            group_label="6-packit",
+            target_store_count=DEFAULT_STORE_COUNT,
+            required_keywords=["6"],
+            exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
+            liters=1.98,
+            total_deposit=0.90,
+            **common_kwargs,
+        )
 
         res_limut = check_product_group(
             page=page,
@@ -698,7 +885,7 @@ if __name__ == "__main__":
             exclude_keywords=["novelle", "kivennäisvesi", "vichy"],
             liters=7.92,
             total_deposit=2.40,
-            fallback_items=get_fallback("24-pack-limut"),
+            **common_kwargs,
         )
 
         res_novelle = check_product_group(
@@ -712,7 +899,7 @@ if __name__ == "__main__":
             exclude_keywords=[],
             liters=7.92,
             total_deposit=2.40,
-            fallback_items=get_fallback("novelle"),
+            **common_kwargs,
         )
 
         res_18pack = check_product_group(
@@ -726,7 +913,7 @@ if __name__ == "__main__":
             exclude_keywords=["novelle", "kivennäisvesi"],
             liters=5.94,
             total_deposit=1.80,
-            fallback_items=get_fallback("18-pack"),
+            **common_kwargs,
         )
 
         res_18pack_tulkki = check_product_group(
@@ -740,21 +927,7 @@ if __name__ == "__main__":
             exclude_keywords=["novelle", "kivennäisvesi"],
             liters=5.94,
             total_deposit=2.70,
-            fallback_items=get_fallback("18-pack-tulkki"),
-        )
-
-        res_6pack = check_product_group(
-            page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=Pepsi%20max&tuote=pepsi-max-033l-tlk-6-pack-6413605015555"
-            ),
-            group_label="6-packit",
-            target_store_count=DEFAULT_STORE_COUNT,
-            required_keywords=["6"],
-            exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
-            liters=1.98,
-            total_deposit=0.90,
-            fallback_items=get_fallback("6-pack"),
+            **common_kwargs,
         )
 
         res_7up = check_product_group(
@@ -768,7 +941,7 @@ if __name__ == "__main__":
             exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
             liters=1.98,
             total_deposit=0.90,
-            fallback_items=get_fallback("7up"),
+            **common_kwargs,
         )
 
         res_mountaindew = check_product_group(
@@ -782,7 +955,7 @@ if __name__ == "__main__":
             exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
             liters=1.98,
             total_deposit=0.90,
-            fallback_items=get_fallback("mountaindew"),
+            **common_kwargs,
         )
 
         res_muumilimu = check_product_group(
@@ -796,7 +969,7 @@ if __name__ == "__main__":
             exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
             liters=0.5,
             total_deposit=0.20,
-            fallback_items=get_fallback("muumilimu"),
+            **common_kwargs,
         )
 
         res_muumilimu_6pack = check_product_group(
@@ -810,7 +983,7 @@ if __name__ == "__main__":
             exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
             liters=1.98,
             total_deposit=0.90,
-            fallback_items=get_fallback("muumilimu-6pack"),
+            **common_kwargs,
         )
 
         res_drpepper = check_product_group(
@@ -824,7 +997,7 @@ if __name__ == "__main__":
             exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
             liters=1.98,
             total_deposit=0.90,
-            fallback_items=get_fallback("dr-pepper"),
+            **common_kwargs,
         )
 
         res_julmust = check_product_group(
@@ -838,7 +1011,7 @@ if __name__ == "__main__":
             exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
             liters=0.33,
             total_deposit=0.15,
-            fallback_items=get_fallback("julmust"),
+            **common_kwargs,
         )
 
         res_voltcola = check_product_group(
@@ -852,7 +1025,7 @@ if __name__ == "__main__":
             exclude_keywords=["dippi", "taffel", "mauste", "kastike", "chip"],
             liters=0.5,
             total_deposit=0.15,
-            fallback_items=get_fallback("volt-cola"),
+            **common_kwargs,
         )
 
         res_hard_seltzer_cherry = check_product_group(
@@ -866,7 +1039,7 @@ if __name__ == "__main__":
             exclude_keywords=[],
             liters=0.33,
             total_deposit=0.15,
-            fallback_items=get_fallback("olvi-hard-seltzer-cherry-pop"),
+            **common_kwargs,
         )
 
         res_koff_ld_cherry = check_product_group(
@@ -880,7 +1053,7 @@ if __name__ == "__main__":
             exclude_keywords=[],
             liters=0.33,
             total_deposit=0.15,
-            fallback_items=get_fallback("koff-ld-vibe-cherry"),
+            **common_kwargs,
         )
 
         res_pirkka_lohifile = check_product_group(
@@ -894,7 +1067,7 @@ if __name__ == "__main__":
             exclude_keywords=[],
             liters=0.85,
             total_deposit=0.0,
-            fallback_items=get_fallback("pirkka-lohifile"),
+            **common_kwargs,
         )
 
         res_nocco_joulukalenteri_2026 = check_product_group(
@@ -908,7 +1081,7 @@ if __name__ == "__main__":
             exclude_keywords=[],
             liters=7.59,
             total_deposit=3.45,
-            fallback_items=get_fallback("nocco-joulukalenteri-2026"),
+            **common_kwargs,
         )
 
         res_redbull_joulukalenteri = check_product_group(
@@ -922,58 +1095,18 @@ if __name__ == "__main__":
             exclude_keywords=[],
             liters=6.0,
             total_deposit=3.60,
-            fallback_items=get_fallback("redbull-joulukalenteri"),
-        )
-
-        res_pringles_joulukalenteri = check_product_group(
-            page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/haku?q=Joulukalenteri%20pringles&tuote=pringles-joulukalenteri-990g-5053990195275"
-            ),
-            group_label="Pringles Joulukalenteri",
-            target_store_count=DEFAULT_STORE_COUNT,
-            required_keywords=["pringles", "joulukalenteri"],
-            exclude_keywords=[],
-            liters=0.99,
-            total_deposit=0.0,
-            fallback_items=get_fallback("pringles-joulukalenteri"),
-        )
-
-        res_twinings_teejoulukalenteri = check_product_group(
-            page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/haku?q=teejoulukalenteri&tuote=twinings-teejoulukalenteri-24pss-lajitel-0070177235734"
-            ),
-            group_label="Twinings Teejoulukalenteri",
-            target_store_count=DEFAULT_STORE_COUNT,
-            required_keywords=["twinings", "teejoulukalenteri"],
-            exclude_keywords=[],
-            liters=4.8,
-            total_deposit=0.0,
-            fallback_items=get_fallback("twinings-teejoulukalenteri"),
-        )
-
-        res_ets_teejoulukalenteri = check_product_group(
-            page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/haku?q=teejoulukalenteri&tuote=ets-teejoulukalenteri-pyr-50g-pun-luomu-0680275064589"
-            ),
-            group_label="ETS Teejoulukalenteri",
-            target_store_count=DEFAULT_STORE_COUNT,
-            required_keywords=["teejoulukalenteri"],
-            exclude_keywords=["twinings"],
-            liters=4.8,
-            total_deposit=0.0,
-            fallback_items=get_fallback("ets-teejoulukalenteri"),
+            **common_kwargs,
         )
 
         browser.close()
 
+    save_discovered_stores(discovered_registry)
+
     res_kokonais = (
-        res_limut
+        res_6pack
+        + res_limut
         + res_18pack
         + res_18pack_tulkki
-        + res_6pack
         + res_7up
         + res_mountaindew
         + res_muumilimu
@@ -991,6 +1124,7 @@ if __name__ == "__main__":
             "buyQuantity": 1,
             "items": res_kokonais,
         },
+        "6-pack": {"name": "6-packit", "buyQuantity": 4, "items": res_6pack},
         "24-pack-limut": {
             "name": "24-packit (Limut)",
             "buyQuantity": 2,
@@ -1007,7 +1141,6 @@ if __name__ == "__main__":
             "buyQuantity": 2,
             "items": res_18pack_tulkki,
         },
-        "6-pack": {"name": "6-packit", "buyQuantity": 4, "items": res_6pack},
         "7up": {"name": "7up 6-packit", "buyQuantity": 4, "items": res_7up},
         "mountaindew": {
             "name": "Mountain Dew 6-packit",
@@ -1052,21 +1185,6 @@ if __name__ == "__main__":
             "buyQuantity": 1,
             "items": res_redbull_joulukalenteri,
         },
-        "pringles-joulukalenteri": {
-            "name": "Pringles Joulukalenteri",
-            "buyQuantity": 1,
-            "items": res_pringles_joulukalenteri,
-        },
-        "twinings-teejoulukalenteri": {
-            "name": "Twinings Teejoulukalenteri",
-            "buyQuantity": 1,
-            "items": res_twinings_teejoulukalenteri,
-        },
-        "ets-teejoulukalenteri": {
-            "name": "ETS Teejoulukalenteri",
-            "buyQuantity": 1,
-            "items": res_ets_teejoulukalenteri,
-        },
     }
 
     with open("data.json", "w", encoding="utf-8") as f:
@@ -1074,3 +1192,4 @@ if __name__ == "__main__":
 
     print("\n✅ Kaikki tiedot tallennettu onnistuneesti tiedostoon data.json!")
     git_push_updates()
+
