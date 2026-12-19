@@ -36210,5 +36210,483 @@
                 "deposit": 3.6
             }
         ]
+    },
+    "koivu-klapilaatikko-24l": {
+        "name": "Koivu Klapilaatikko 24 L",
+        "buyQuantity": 1,
+        "items": [
+            {
+                "store": "K Supermarket hyrra",
+                "distance": 1.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket jarvenpaa",
+                "distance": 10.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 7.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket kerava",
+                "distance": 12.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 7.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket vantaa Kivisto",
+                "distance": 14.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 7.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket korso",
+                "distance": 15.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market ilola",
+                "distance": 15.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket hakunila",
+                "distance": 15.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market rekola",
+                "distance": 16.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market tapuli",
+                "distance": 20.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket lahde",
+                "distance": 22.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket lahde",
+                "distance": 22.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market karppala",
+                "distance": 25.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market mellunmaki",
+                "distance": 26.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 5.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket munkki",
+                "distance": 28.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 1.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket mantsala",
+                "distance": 33.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 1.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket lohja",
+                "distance": 45.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 7.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket heinola",
+                "distance": 105.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 7.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market toolontori",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market linnatuuli",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 4.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market katajanokka",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market karhitie",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 4.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market pietari",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket grani",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket kankaro",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket lempola",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 1.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket torikeskus",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 1.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket mylly",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 1.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket mikkola",
+                "distance": 16.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 7.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket eurajoen Portti",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket arena",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket turku Lansikeskus",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 7.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket turku Ravattula",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 7.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket fori",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket turku Kupittaa",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 7.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket turku Skanssi",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 7.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market deli",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket ekenas Tammisaari",
+                "distance": 30.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 7.95,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket piikkio",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market kuusisto",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market kompis",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 10.0,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market taika",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market pasaati",
+                "distance": 130.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 1.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket kotka",
+                "distance": 130.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 1.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market karhula",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 5.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market itavayla",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 7.9,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market kuninkaanherkku",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market marski",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market sara",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 5.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market niiva",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market puumala",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market karpalo",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market perala",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket jyvaskyla Keljo",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 7.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket laukaa",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 9.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market tikkari",
+                "distance": 120.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 7.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Market aitolahti",
+                "distance": 65.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 10.0,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Supermarket herkkuduo",
+                "distance": 145.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 1.5,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket tampere Linnainmaa",
+                "distance": 145.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 1.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            },
+            {
+                "store": "K Citymarket nokia",
+                "distance": 150.0,
+                "product": "Koivu klapilaatikko 24L",
+                "basePrice": 1.99,
+                "liters": 24.0,
+                "deposit": 0.0
+            }
+        ]
     }
 }
