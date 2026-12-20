@@ -1,8 +1,10 @@
+import argparse
 import json
 import os
 import re
 import subprocess
 import sys
+import time
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 from playwright.sync_api import sync_playwright
 
@@ -12,10 +14,39 @@ is_ci = os.getenv("CI") is not None
 HOME_STORE_URL = "https://www.k-ruoka.fi/kauppa/k-supermarket-hyrra"
 HOME_STORE_SLUG = "k-supermarket-hyrra"
 DISCOVERED_STORES_FILE = "discovered_stores.json"
+MISS_CACHE_FILE = "drink_miss_cache.json"
+
+MAX_DISTANCE_KM = 200.0
+COOLDOWN_SECONDS = 48 * 3600
+MISS_THRESHOLD = 3
 
 # Oletuskauppamäärät (0 = ohita kategoria kokonaan)
-DEFAULT_STORE_COUNT = int(sys.argv[1]) if len(sys.argv) > 1 else 50
-DRINK_STORE_COUNT = int(sys.argv[2]) if len(sys.argv) > 2 else 50
+CLI_DEFAULT_STORE_COUNT = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else None
+CLI_DRINK_STORE_COUNT = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else None
+
+DEFAULT_STORE_COUNT = CLI_DEFAULT_STORE_COUNT if CLI_DEFAULT_STORE_COUNT is not None else 50
+DRINK_STORE_COUNT = CLI_DRINK_STORE_COUNT if CLI_DRINK_STORE_COUNT is not None else 50
+
+# Kategoriakohtaiset rajat (käytetään kun CLI-argumenttia ei ole pakotettu tai ylärajana isoille packeille)
+CATEGORY_CONFIG = {
+    "6-packit": {"max_stores": 150, "chains": {"k-citymarket", "k-supermarket", "k-market"}},
+    "24-packit (Limut)": {"max_stores": 100, "chains": {"k-citymarket", "k-supermarket"}},
+    "24-packit (Novelle)": {"max_stores": 100, "chains": {"k-citymarket", "k-supermarket"}},
+    "18-packit": {"max_stores": 75, "chains": {"k-citymarket", "k-supermarket"}},
+    "18-packit (Tölkki)": {"max_stores": 75, "chains": {"k-citymarket", "k-supermarket"}},
+    "7up 6-packit": {"max_stores": 150, "chains": {"k-citymarket", "k-supermarket", "k-market"}},
+    "Mountain Dew 6-packit": {"max_stores": 150, "chains": {"k-citymarket", "k-supermarket", "k-market"}},
+    "Muumilimu (0.5L)": {"max_stores": 150, "chains": {"k-citymarket", "k-supermarket", "k-market"}},
+    "Muumilimu 6-pack (Tölkki)": {"max_stores": 150, "chains": {"k-citymarket", "k-supermarket", "k-market"}},
+    "Dr. Pepper": {"max_stores": 150, "chains": {"k-citymarket", "k-supermarket", "k-market"}},
+    "Nocco Julmust": {"max_stores": 100, "chains": {"k-citymarket", "k-supermarket", "k-market"}},
+    "Volt Cola": {"max_stores": 100, "chains": {"k-citymarket", "k-supermarket", "k-market"}},
+    "Olvi Hard Seltzer Cherry Pop": {"max_stores": 100, "chains": {"k-citymarket", "k-supermarket"}},
+    "Koff Long Drink Vibe Cherry": {"max_stores": 100, "chains": {"k-citymarket", "k-supermarket"}},
+    "Pirkka Lohifilee (n. 850 g)": {"max_stores": 100, "chains": {"k-citymarket", "k-supermarket"}},
+    "NOCCO Joulukalenteri 2026": {"max_stores": 75, "chains": {"k-citymarket", "k-supermarket"}},
+    "Red Bull Joulukalenteri": {"max_stores": 75, "chains": {"k-citymarket", "k-supermarket"}},
+}
 
 # Täydennetty etäisyyssanakirja Tuusulasta (km yhdensuuntaisesti)
 TUUSULA_DISTANCES = {
@@ -256,6 +287,17 @@ SEED_STORE_SLUGS = [
 ]
 
 
+def parse_cli_flags():
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("store_count", nargs="?")
+    parser.add_argument("drink_store_count", nargs="?")
+    parser.add_argument("--max-km", type=float, default=MAX_DISTANCE_KM)
+    parser.add_argument("--include-kmarket", action="store_true")
+    parser.add_argument("--refresh-misses", action="store_true")
+    args, _ = parser.parse_known_args()
+    return args
+
+
 def canonical_store_id(name_or_slug: str) -> str:
     """Yhdistää kaupan nimen ja slug-muodot samaan vertailuavaimeen."""
     s = (
@@ -266,6 +308,17 @@ def canonical_store_id(name_or_slug: str) -> str:
         .replace("\u00a0", " ")
     )
     return re.sub(r"[^a-z0-9äöå]+", "-", s).strip("-")
+
+
+def get_store_chain(name_or_slug: str) -> str:
+    s = canonical_store_id(name_or_slug)
+    if s.startswith("k-citymarket") or "citymarket" in s:
+        return "k-citymarket"
+    if s.startswith("k-supermarket") or "supermarket" in s:
+        return "k-supermarket"
+    if s.startswith("k-market") or "market" in s:
+        return "k-market"
+    return "other"
 
 
 def slug_to_store_name(slug: str) -> str:
@@ -281,41 +334,68 @@ def slug_to_store_name(slug: str) -> str:
     ).strip()
 
 
-def load_discovered_stores(filepath: str = DISCOVERED_STORES_FILE) -> dict:
-    """Lataa aiemmin löydetyt ja toimiviksi havaitut kaupat levyltä."""
+def load_json_dict(filepath: str) -> dict:
     if not os.path.exists(filepath):
         return {}
     try:
         with open(filepath, "r", encoding="utf-8") as f:
             data = json.load(f)
-        if isinstance(data, dict):
-            return {
-                str(slug): str(name or slug_to_store_name(slug))
-                for slug, name in data.items()
-                if slug
-            }
+        return data if isinstance(data, dict) else {}
     except Exception as e:
         print(f"⚠️ Virhe luettaessa {filepath}: {e}")
-    return {}
+        return {}
+
+
+def save_json_dict(filepath: str, data: dict):
+    try:
+        with open(filepath, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+    except Exception as e:
+        print(f"⚠️ Virhe tallennettaessa {filepath}: {e}")
+
+
+def load_discovered_stores(filepath: str = DISCOVERED_STORES_FILE) -> dict:
+    data = load_json_dict(filepath)
+    return {
+        str(slug): str(name or slug_to_store_name(slug))
+        for slug, name in data.items()
+        if slug
+    }
 
 
 def save_discovered_stores(discovered_registry: dict, filepath: str = DISCOVERED_STORES_FILE):
-    """Tallentaa löydetyt kaupat levylle myöhempää käyttöä varten."""
     if not discovered_registry:
         return
-    try:
-        existing = load_discovered_stores(filepath)
-        merged = dict(existing)
-        for slug, name in discovered_registry.items():
-            if slug:
-                merged[str(slug)] = str(name or slug_to_store_name(slug))
-        with open(filepath, "w", encoding="utf-8") as f:
-            json.dump(merged, f, ensure_ascii=False, indent=4)
-        print(
-            f"💾 Tallennettu {len(merged)} kauppaa tiedostoon {filepath} (uusia tässä ajossa: {len(discovered_registry)})."
-        )
-    except Exception as e:
-        print(f"⚠️ Virhe tallennettaessa {filepath}: {e}")
+    existing = load_discovered_stores(filepath)
+    merged = dict(existing)
+    for slug, name in discovered_registry.items():
+        if slug:
+            merged[str(slug)] = str(name or slug_to_store_name(slug))
+    save_json_dict(filepath, merged)
+    print(
+        f"💾 Tallennettu {len(merged)} kauppaa tiedostoon {filepath} (uusia tässä ajossa: {len(discovered_registry)})."
+    )
+
+
+def should_skip_by_cache(cache: dict, store_key: str, category: str, now: float, refresh_misses: bool) -> bool:
+    if refresh_misses:
+        return False
+    entry = cache.get(category, {}).get(store_key)
+    if not entry:
+        return False
+    return entry.get("misses", 0) >= MISS_THRESHOLD and now < entry.get("skip_until", 0)
+
+
+def record_cache_result(cache: dict, store_key: str, category: str, found: bool, now: float):
+    cat_map = cache.setdefault(category, {})
+    if found:
+        cat_map.pop(store_key, None)
+        return
+    entry = cat_map.get(store_key, {"misses": 0, "skip_until": 0})
+    entry["misses"] = int(entry.get("misses", 0)) + 1
+    if entry["misses"] >= MISS_THRESHOLD:
+        entry["skip_until"] = now + COOLDOWN_SECONDS
+    cat_map[store_key] = entry
 
 
 def build_store_target_url(base_url: str, store_slug: str = "") -> str:
@@ -416,7 +496,6 @@ def goto_with_retry(page, url: str, attempts: int = 2, wait_after_ms: int = 200)
 
 
 def reset_to_hyrra(page):
-    """Palaa K-Supermarket Hyrrä -kauppasivulle nopeasti."""
     goto_with_retry(page, HOME_STORE_URL, attempts=2, wait_after_ms=300)
 
 
@@ -445,7 +524,6 @@ def is_availability_limited(page) -> bool:
 
 
 def get_other_stores(page, base_url: str, availability_blocked_flag: list):
-    """Avaa 'Saatavuus muissa kaupoissa' ja palauttaa kaupat a[href*='?kauppa=']-linkeistä."""
     if availability_blocked_flag and availability_blocked_flag[0]:
         return []
 
@@ -467,7 +545,7 @@ def get_other_stores(page, base_url: str, availability_blocked_flag: list):
         pass
 
     if is_availability_limited(page):
-        if availability_blocked_flag is not None and len(availability_blocked_flag) > 0:
+        if availability_blocked_flag:
             availability_blocked_flag[0] = True
         return []
 
@@ -508,8 +586,7 @@ def get_other_stores(page, base_url: str, availability_blocked_flag: list):
     return stores
 
 
-def build_seed_stores(base_url: str, discovered_registry: dict, persisted_stores: dict):
-    """Koostaa varakauppoja tuoreimmista löydetyistä, aiemmin tallennetuista ja vakiokaupoista."""
+def build_seed_stores(base_url: str, discovered_registry: dict, persisted_stores: dict, max_km: float):
     combined = []
     for slug, name in discovered_registry.items():
         combined.append((slug, name))
@@ -526,6 +603,9 @@ def build_seed_stores(base_url: str, discovered_registry: dict, persisted_stores
             continue
         seen.add(key)
         store_label = name or slug_to_store_name(slug)
+        dist = get_distance(store_label, slug)
+        if dist > max_km:
+            continue
         out.append({
             "key": key,
             "name": store_label,
@@ -589,7 +669,6 @@ def extract_product_data(page, fallback_store_name: str = ""):
 
 
 def parse_price_and_qty(price_text: str):
-    """Poimii hinnan ja mahdollisen monipakkausmäärän (esim. '7,00 € /3 kpl' -> 7.00 / 3)."""
     if not price_text:
         return None
 
@@ -622,35 +701,55 @@ def check_product_group(
     total_deposit: float = 0.0,
     discovered_registry: dict = None,
     persisted_stores: dict = None,
+    miss_cache: dict = None,
+    max_km: float = MAX_DISTANCE_KM,
+    include_kmarket: bool = False,
+    refresh_misses: bool = False,
 ):
-    if target_store_count <= 0:
-        print(
-            f"\n⏭️ OHITETAAN KATEGORIA: {group_label.upper()} (target_store_count={target_store_count})"
-        )
+    cfg = CATEGORY_CONFIG.get(group_label, {})
+    cat_max_stores = cfg.get("max_stores", target_store_count)
+    effective_target = min(target_store_count, cat_max_stores) if CLI_DEFAULT_STORE_COUNT is None else target_store_count
+
+    if effective_target <= 0:
+        print(f"\n⏭️ OHITETAAN KATEGORIA: {group_label.upper()} (target_store_count={effective_target})")
         return []
 
-    print(f"\n🥤 HAETAAN KATEGORIA: {group_label.upper()} (kauppoja: {target_store_count})")
+    allowed_chains = set(cfg.get("chains", {"k-citymarket", "k-supermarket", "k-market"}))
+    if include_kmarket:
+        allowed_chains.add("k-market")
 
-    if required_keywords is None:
-        required_keywords = []
-    if exclude_keywords is None:
-        exclude_keywords = []
-    if discovered_registry is None:
-        discovered_registry = {}
-    if persisted_stores is None:
-        persisted_stores = {}
+    print(
+        f"\n🥤 HAETAAN KATEGORIA: {group_label.upper()} "
+        f"(kauppoja: {effective_target}, max {max_km:.0f} km, ketjut: {sorted(allowed_chains)})"
+    )
+
+    required_keywords = required_keywords or []
+    exclude_keywords = exclude_keywords or []
+    discovered_registry = discovered_registry if discovered_registry is not None else {}
+    persisted_stores = persisted_stores if persisted_stores is not None else {}
+    miss_cache = miss_cache if miss_cache is not None else {}
+    now = time.time()
 
     results = []
     checked_keys = set()
     queued_keys = set()
     queue = []
     availability_blocked = [False]
+    skipped_by_cache = 0
+
+    def is_allowed_store(s: dict) -> bool:
+        label = s.get("name") or s.get("slug", "")
+        chain = get_store_chain(s.get("slug") or label)
+        dist = get_distance(label, s.get("slug", ""))
+        return dist <= max_km and (chain in allowed_chains or chain == "other")
 
     def enqueue_stores(new_list):
         added = 0
         for s in new_list:
             k = s.get("key") or canonical_store_id(s.get("slug") or s.get("name", ""))
             if not k or k in checked_keys or k in queued_keys:
+                continue
+            if not is_allowed_store(s):
                 continue
             queued_keys.add(k)
             s["key"] = k
@@ -685,10 +784,11 @@ def check_product_group(
                 and (not required_keywords or all(req in p_low for req in required_keywords))
                 and not any(ex in p_low for ex in exclude_keywords)
             ):
-                s_key = canonical_store_id(store_init)
+                s_key = canonical_store_id(HOME_STORE_SLUG)
                 s_dist = get_distance(store_init, HOME_STORE_SLUG)
                 checked_keys.add(s_key)
                 discovered_registry[HOME_STORE_SLUG] = store_init
+                record_cache_result(miss_cache, s_key, group_label, True, now)
                 results.append({
                     "store": store_init,
                     "distance": s_dist,
@@ -697,14 +797,14 @@ def check_product_group(
                     "liters": liters,
                     "deposit": total_deposit,
                 })
-                print(f"[0/{target_store_count}] {store_init} ({s_dist:.0f} km): {unit_val:.2f} €")
+                print(f"[0/{effective_target}] {store_init} ({s_dist:.0f} km): {unit_val:.2f} €")
 
         initial_stores = get_other_stores(page, active_base, availability_blocked)
         enqueue_stores(initial_stores)
 
-        if len(queue) == 0 and len(results) < target_store_count:
+        if len(queue) == 0 and len(results) < effective_target:
             added_seed = enqueue_stores(
-                build_seed_stores(active_base, discovered_registry, persisted_stores)
+                build_seed_stores(active_base, discovered_registry, persisted_stores, max_km)
             )
             if availability_blocked[0]:
                 print(
@@ -717,10 +817,15 @@ def check_product_group(
 
         checked_count = len(results)
 
-        while queue and checked_count < target_store_count:
+        while queue and checked_count < effective_target:
             cur = queue.pop(0)
             s_key = cur["key"]
             if s_key in checked_keys:
+                continue
+
+            if should_skip_by_cache(miss_cache, s_key, group_label, now, refresh_misses):
+                checked_keys.add(s_key)
+                skipped_by_cache += 1
                 continue
 
             checked_keys.add(s_key)
@@ -728,7 +833,7 @@ def check_product_group(
             dist = get_distance(store_name, cur.get("slug", ""))
 
             print(
-                f"[{checked_count+1}/{target_store_count}] {store_name}"
+                f"[{checked_count+1}/{effective_target}] {store_name}"
                 f" ({dist:.0f} km)",
                 end=" -> ",
                 flush=True,
@@ -760,6 +865,7 @@ def check_product_group(
 
                 if valid_product and unit_val is not None:
                     checked_count += 1
+                    record_cache_result(miss_cache, s_key, group_label, True, now)
                     print(f"{unit_val:.2f} €", end="")
                     results.append({
                         "store": actual_store,
@@ -770,16 +876,17 @@ def check_product_group(
                         "deposit": total_deposit,
                     })
                 else:
+                    record_cache_result(miss_cache, s_key, group_label, False, now)
                     print("ei hintaa / ei osumaa.", end="")
 
-                if checked_count < target_store_count:
+                if checked_count < effective_target:
                     added = 0
                     if not availability_blocked[0] and len(queue) < 15:
                         more = get_other_stores(page, active_base, availability_blocked)
                         added = enqueue_stores(more)
                     if len(queue) == 0:
                         added += enqueue_stores(
-                            build_seed_stores(active_base, discovered_registry, persisted_stores)
+                            build_seed_stores(active_base, discovered_registry, persisted_stores, max_km)
                         )
                     print(f" (+{added} uutta kauppaa, jonossa {len(queue)})")
                 else:
@@ -787,6 +894,9 @@ def check_product_group(
 
             except Exception as e:
                 print(f"Virhe: {e}")
+
+        if skipped_by_cache:
+            print(f"ℹ️ Ohitettiin {skipped_by_cache} kauppaa välimuistin perusteella ({group_label}).")
 
     except Exception as e:
         print(f"\n⚠️ Kategoria {group_label} epäonnistui: {e}")
@@ -798,8 +908,9 @@ def git_push_updates():
     print("\n🔄 Päivitetään data.json GitHub-repositorioosi...")
     try:
         files_to_add = ["data.json"]
-        if os.path.exists(DISCOVERED_STORES_FILE):
-            files_to_add.append(DISCOVERED_STORES_FILE)
+        for extra in (DISCOVERED_STORES_FILE, MISS_CACHE_FILE):
+            if os.path.exists(extra):
+                files_to_add.append(extra)
 
         subprocess.run(["git", "pull", "--rebase", "--autostash"], check=True)
         subprocess.run(["git", "add"] + files_to_add, check=True)
@@ -819,7 +930,9 @@ def git_push_updates():
 
 
 if __name__ == "__main__":
+    cli = parse_cli_flags()
     persisted_stores = load_discovered_stores()
+    miss_cache = load_json_dict(MISS_CACHE_FILE)
     discovered_registry = {}
 
     if persisted_stores:
@@ -858,13 +971,15 @@ if __name__ == "__main__":
         common_kwargs = {
             "discovered_registry": discovered_registry,
             "persisted_stores": persisted_stores,
+            "miss_cache": miss_cache,
+            "max_km": cli.max_km,
+            "include_kmarket": cli.include_kmarket,
+            "refresh_misses": cli.refresh_misses,
         }
 
         res_6pack = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=Pepsi%20max&tuote=pepsi-max-033l-tlk-6-pack-6413605015555"
-            ),
+            search_url="https://www.k-ruoka.fi/kauppa/tuotehaku?haku=Pepsi%20max&tuote=pepsi-max-033l-tlk-6-pack-6413605015555",
             group_label="6-packit",
             target_store_count=DEFAULT_STORE_COUNT,
             required_keywords=["6"],
@@ -876,9 +991,7 @@ if __name__ == "__main__":
 
         res_limut = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/haku?q=24%20pack&tuote=coca-cola-zero-033l-kmp-24-pack-6415600550413"
-            ),
+            search_url="https://www.k-ruoka.fi/haku?q=24%20pack&tuote=coca-cola-zero-033l-kmp-24-pack-6415600550413",
             group_label="24-packit (Limut)",
             target_store_count=DEFAULT_STORE_COUNT,
             required_keywords=["24"],
@@ -890,9 +1003,7 @@ if __name__ == "__main__":
 
         res_novelle = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=novelle&tuote=novelle-kivennaisve-033l-kmp-24-pack-6413601003846"
-            ),
+            search_url="https://www.k-ruoka.fi/kauppa/tuotehaku?haku=novelle&tuote=novelle-kivennaisve-033l-kmp-24-pack-6413601003846",
             group_label="24-packit (Novelle)",
             target_store_count=DEFAULT_STORE_COUNT,
             required_keywords=["novelle"],
@@ -904,9 +1015,7 @@ if __name__ == "__main__":
 
         res_18pack = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat/cola-juomat?tuote=pepsi-max-033l-kmp-18-pack-6413605291584"
-            ),
+            search_url="https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat/cola-juomat?tuote=pepsi-max-033l-kmp-18-pack-6413605291584",
             group_label="18-packit",
             target_store_count=DEFAULT_STORE_COUNT,
             required_keywords=["18"],
@@ -918,9 +1027,7 @@ if __name__ == "__main__":
 
         res_18pack_tulkki = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/haku?q=24%20pack%20pepsi&tuote=pepsi-max-033l-tlk-18-pack-6413605203440"
-            ),
+            search_url="https://www.k-ruoka.fi/haku?q=24%20pack%20pepsi&tuote=pepsi-max-033l-tlk-18-pack-6413605203440",
             group_label="18-packit (Tölkki)",
             target_store_count=DEFAULT_STORE_COUNT,
             required_keywords=["18"],
@@ -932,9 +1039,7 @@ if __name__ == "__main__":
 
         res_7up = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=7up-zero-sugar-033l-tlk-6-pack-6413605254411"
-            ),
+            search_url="https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=7up-zero-sugar-033l-tlk-6-pack-6413605254411",
             group_label="7up 6-packit",
             target_store_count=DEFAULT_STORE_COUNT,
             required_keywords=["7up"],
@@ -946,9 +1051,7 @@ if __name__ == "__main__":
 
         res_mountaindew = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=mountain-dew-no-sugar-033l-tlk-6-pack-6413605191600"
-            ),
+            search_url="https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=mountain-dew-no-sugar-033l-tlk-6-pack-6413605191600",
             group_label="Mountain Dew 6-packit",
             target_store_count=DEFAULT_STORE_COUNT,
             required_keywords=["mountain", "dew"],
@@ -960,9 +1063,7 @@ if __name__ == "__main__":
 
         res_muumilimu = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=Muumi&tuote=muumi-metsamansikka-sokeriton-05l-kmp-6415600566667"
-            ),
+            search_url="https://www.k-ruoka.fi/kauppa/tuotehaku?haku=Muumi&tuote=muumi-metsamansikka-sokeriton-05l-kmp-6415600566667",
             group_label="Muumilimu (0.5L)",
             target_store_count=DEFAULT_STORE_COUNT,
             required_keywords=["0,5l"],
@@ -974,9 +1075,7 @@ if __name__ == "__main__":
 
         res_muumilimu_6pack = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=muumi-metsamansikka-033l-tlk-6-pack-6415600591737"
-            ),
+            search_url="https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=muumi-metsamansikka-033l-tlk-6-pack-6415600591737",
             group_label="Muumilimu 6-pack (Tölkki)",
             target_store_count=DEFAULT_STORE_COUNT,
             required_keywords=["muumi"],
@@ -988,9 +1087,7 @@ if __name__ == "__main__":
 
         res_drpepper = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=dr-pepper-original-033l-tlk-6-pack-6415600596589"
-            ),
+            search_url="https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=dr-pepper-original-033l-tlk-6-pack-6415600596589",
             group_label="Dr. Pepper",
             target_store_count=DEFAULT_STORE_COUNT,
             required_keywords=["dr", "pepper"],
@@ -1002,9 +1099,7 @@ if __name__ == "__main__":
 
         res_julmust = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=julmust&tuote=nocco-julmust-033l-tlk-7340131605853"
-            ),
+            search_url="https://www.k-ruoka.fi/kauppa/tuotehaku?haku=julmust&tuote=nocco-julmust-033l-tlk-7340131605853",
             group_label="Nocco Julmust",
             target_store_count=DEFAULT_STORE_COUNT,
             required_keywords=["julmust"],
@@ -1016,9 +1111,7 @@ if __name__ == "__main__":
 
         res_voltcola = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=volt%20cola&tuote=volt-cola-energy-05l-tlk-4027752000795"
-            ),
+            search_url="https://www.k-ruoka.fi/kauppa/tuotehaku?haku=volt%20cola&tuote=volt-cola-energy-05l-tlk-4027752000795",
             group_label="Volt Cola",
             target_store_count=DEFAULT_STORE_COUNT,
             required_keywords=["volt", "cola"],
@@ -1030,9 +1123,7 @@ if __name__ == "__main__":
 
         res_hard_seltzer_cherry = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/haku?q=Seltzer&tuote=olvi-hard-seltzer-che-pop-45-033l-tlk-6419800082392"
-            ),
+            search_url="https://www.k-ruoka.fi/haku?q=Seltzer&tuote=olvi-hard-seltzer-che-pop-45-033l-tlk-6419800082392",
             group_label="Olvi Hard Seltzer Cherry Pop",
             target_store_count=DRINK_STORE_COUNT,
             required_keywords=["cherry", "pop"],
@@ -1044,9 +1135,7 @@ if __name__ == "__main__":
 
         res_koff_ld_cherry = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/haku?q=Long%20drink%20Cherry&tuote=koff-ld-vibe-55-033l-tlk-6415600595254"
-            ),
+            search_url="https://www.k-ruoka.fi/haku?q=Long%20drink%20Cherry&tuote=koff-ld-vibe-55-033l-tlk-6415600595254",
             group_label="Koff Long Drink Vibe Cherry",
             target_store_count=DRINK_STORE_COUNT,
             required_keywords=["koff", "vibe"],
@@ -1058,9 +1147,7 @@ if __name__ == "__main__":
 
         res_pirkka_lohifile = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/kauppa/tuotehaku/kala-ja-merenelavat/tuorekala/lohi?tuote=pirkka-lohifile-c-n850g-ruodoton-asc-vak-2371635400007"
-            ),
+            search_url="https://www.k-ruoka.fi/kauppa/tuotehaku/kala-ja-merenelavat/tuorekala/lohi?tuote=pirkka-lohifile-c-n850g-ruodoton-asc-vak-2371635400007",
             group_label="Pirkka Lohifilee (n. 850 g)",
             target_store_count=DEFAULT_STORE_COUNT,
             required_keywords=["pirkka", "lohifile"],
@@ -1072,9 +1159,7 @@ if __name__ == "__main__":
 
         res_nocco_joulukalenteri_2026 = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/haku?q=Nocco&tuote=nocco-joulukalenteri-2026-033l-23-tlk-7340131606195"
-            ),
+            search_url="https://www.k-ruoka.fi/haku?q=Nocco&tuote=nocco-joulukalenteri-2026-033l-23-tlk-7340131606195",
             group_label="NOCCO Joulukalenteri 2026",
             target_store_count=DEFAULT_STORE_COUNT,
             required_keywords=["nocco", "joulukalenteri"],
@@ -1086,9 +1171,7 @@ if __name__ == "__main__":
 
         res_redbull_joulukalenteri = check_product_group(
             page=page,
-            search_url=(
-                "https://www.k-ruoka.fi/haku?q=Joulukalenteri&tuote=red-bull-joulukalenteri-26-025l-24-tlk-9002490299842"
-            ),
+            search_url="https://www.k-ruoka.fi/haku?q=Joulukalenteri&tuote=red-bull-joulukalenteri-26-025l-24-tlk-9002490299842",
             group_label="Red Bull Joulukalenteri",
             target_store_count=DEFAULT_STORE_COUNT,
             required_keywords=["red bull", "joulukalenteri"],
@@ -1101,6 +1184,7 @@ if __name__ == "__main__":
         browser.close()
 
     save_discovered_stores(discovered_registry)
+    save_json_dict(MISS_CACHE_FILE, miss_cache)
 
     res_kokonais = (
         res_6pack
@@ -1125,66 +1209,22 @@ if __name__ == "__main__":
             "items": res_kokonais,
         },
         "6-pack": {"name": "6-packit", "buyQuantity": 4, "items": res_6pack},
-        "24-pack-limut": {
-            "name": "24-packit (Limut)",
-            "buyQuantity": 2,
-            "items": res_limut,
-        },
-        "novelle": {
-            "name": "24-packit (Novelle)",
-            "buyQuantity": 2,
-            "items": res_novelle,
-        },
+        "24-pack-limut": {"name": "24-packit (Limut)", "buyQuantity": 2, "items": res_limut},
+        "novelle": {"name": "24-packit (Novelle)", "buyQuantity": 2, "items": res_novelle},
         "18-pack": {"name": "18-packit", "buyQuantity": 2, "items": res_18pack},
-        "18-pack-tulkki": {
-            "name": "18-packit (Tölkki)",
-            "buyQuantity": 2,
-            "items": res_18pack_tulkki,
-        },
+        "18-pack-tulkki": {"name": "18-packit (Tölkki)", "buyQuantity": 2, "items": res_18pack_tulkki},
         "7up": {"name": "7up 6-packit", "buyQuantity": 4, "items": res_7up},
-        "mountaindew": {
-            "name": "Mountain Dew 6-packit",
-            "buyQuantity": 4,
-            "items": res_mountaindew,
-        },
-        "muumilimu": {
-            "name": "Muumilimu (0.5L)",
-            "buyQuantity": 4,
-            "items": res_muumilimu,
-        },
-        "muumilimu-6pack": {
-            "name": "Muumilimu 6-pack (Tölkki)",
-            "buyQuantity": 4,
-            "items": res_muumilimu_6pack,
-        },
+        "mountaindew": {"name": "Mountain Dew 6-packit", "buyQuantity": 4, "items": res_mountaindew},
+        "muumilimu": {"name": "Muumilimu (0.5L)", "buyQuantity": 4, "items": res_muumilimu},
+        "muumilimu-6pack": {"name": "Muumilimu 6-pack (Tölkki)", "buyQuantity": 4, "items": res_muumilimu_6pack},
         "dr-pepper": {"name": "Dr. Pepper", "buyQuantity": 4, "items": res_drpepper},
         "julmust": {"name": "Nocco Julmust", "buyQuantity": 4, "items": res_julmust},
         "volt-cola": {"name": "Volt Cola (0.5L)", "buyQuantity": 4, "items": res_voltcola},
-        "olvi-hard-seltzer-cherry-pop": {
-            "name": "Olvi Hard Seltzer Cherry Pop",
-            "buyQuantity": 1,
-            "items": res_hard_seltzer_cherry,
-        },
-        "koff-ld-vibe-cherry": {
-            "name": "Koff Long Drink Vibe Cherry",
-            "buyQuantity": 1,
-            "items": res_koff_ld_cherry,
-        },
-        "pirkka-lohifile": {
-            "name": "Pirkka Lohifilee (n. 850 g)",
-            "buyQuantity": 1,
-            "items": res_pirkka_lohifile,
-        },
-        "nocco-joulukalenteri-2026": {
-            "name": "NOCCO Joulukalenteri 2026",
-            "buyQuantity": 1,
-            "items": res_nocco_joulukalenteri_2026,
-        },
-        "redbull-joulukalenteri": {
-            "name": "Red Bull Joulukalenteri",
-            "buyQuantity": 1,
-            "items": res_redbull_joulukalenteri,
-        },
+        "olvi-hard-seltzer-cherry-pop": {"name": "Olvi Hard Seltzer Cherry Pop", "buyQuantity": 1, "items": res_hard_seltzer_cherry},
+        "koff-ld-vibe-cherry": {"name": "Koff Long Drink Vibe Cherry", "buyQuantity": 1, "items": res_koff_ld_cherry},
+        "pirkka-lohifile": {"name": "Pirkka Lohifilee (n. 850 g)", "buyQuantity": 1, "items": res_pirkka_lohifile},
+        "nocco-joulukalenteri-2026": {"name": "NOCCO Joulukalenteri 2026", "buyQuantity": 1, "items": res_nocco_joulukalenteri_2026},
+        "redbull-joulukalenteri": {"name": "Red Bull Joulukalenteri", "buyQuantity": 1, "items": res_redbull_joulukalenteri},
     }
 
     with open("data.json", "w", encoding="utf-8") as f:
