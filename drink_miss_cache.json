@@ -1,233 +1,544 @@
 {
     "6-packit": {},
     "24-packit (Limut)": {},
-    "24-packit (Novelle)": {},
-    "18-packit": {},
-    "18-packit (Tölkki)": {},
-    "7up 6-packit": {},
-    "Mountain Dew 6-packit": {},
-    "Muumilimu (0.5L)": {
-        "k-market-kyrola": {
-            "misses": 1,
+    "24-packit (Novelle)": {
+        "k-supermarket-nikinmaki": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-market-kinnari": {
-            "misses": 1,
+        "k-supermarket-hakunila": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-market-kalevantori": {
-            "misses": 1,
+        "k-supermarket-masi": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-market-keravan-asema": {
-            "misses": 1,
+        "k-supermarket-martsari": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-market-ahjontori": {
-            "misses": 1,
+        "k-supermarket-jakomaki": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-market-satukallio": {
-            "misses": 1,
+        "k-supermarket-vierema": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-market-haarajoki": {
-            "misses": 1,
+        "k-supermarket-viikki": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-supermarket-oregano": {
-            "misses": 1,
+        "k-supermarket-myllypuro": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-market-mikkola": {
-            "misses": 1,
+        "k-supermarket-pohjois-haaga": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-market-riskilakuja": {
-            "misses": 1,
+        "k-supermarket-haaga": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-market-ristipuro": {
-            "misses": 1,
+        "k-supermarket-munkki": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-market-simonkallio": {
-            "misses": 1,
+        "k-citymarket-malmi": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-market-hyvinkaankyla": {
-            "misses": 1,
+        "k-citymarket-sello": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-market-siltamaki": {
-            "misses": 1,
+        "k-supermarket-postitalo": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-market-pukinmaki": {
-            "misses": 1,
+        "k-supermarket-kumela": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-fortuna": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kaisaniemi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-grani": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-palkane": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kaukajarvi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kankaro": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-tammelan-stadion": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-westeri": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-torikeskus": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-mylly": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-onnipekka": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-piikkio": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-ruokaniitty": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-merituuli": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-hameenkatu": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-soukka": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-nummenpakka": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-annika": {
+            "misses": 2,
             "skip_until": 0
         }
     },
-    "Muumilimu 6-pack (Tölkki)": {
-        "k-market-kalevantori": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-satukallio": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-oregano": {
-            "misses": 1,
-            "skip_until": 0
-        }
-    },
-    "Dr. Pepper": {
-        "k-market-kalevantori": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-puistori": {
-            "misses": 1,
-            "skip_until": 0
-        }
-    },
-    "Nocco Julmust": {
+    "18-packit": {
         "k-supermarket-hyrra": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-lahela": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-sahankulma": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-kinnari": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-saunakallio": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-kalevantori": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-keravan-asema": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-haarajoki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-korso": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-kulomaki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-mikkola": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-ristipuro": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-simonkallio": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-kartanonkoski": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-hyvinkaankyla": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-siltamaki": {
-            "misses": 1,
-            "skip_until": 0
-        }
-    },
-    "Volt Cola": {
-        "k-supermarket-hyrra": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-lahela": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-parila": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-kyrola": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-kinnari": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-jarvenpaa": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-saunakallio": {
-            "misses": 1,
+            "misses": 2,
             "skip_until": 0
         },
         "k-supermarket-pajala": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-karuselli": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-kalevantori": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-kerava": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-keravan-asema": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-ahjontori": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-satukallio": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-haarajoki": {
-            "misses": 1,
+            "misses": 2,
             "skip_until": 0
         },
         "k-supermarket-kellokoski": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-vantaa-kivisto": {
-            "misses": 1,
+            "misses": 2,
             "skip_until": 0
         },
         "k-citymarket-kivisto": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-korso": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-nikinmaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-mikkola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-peltola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-yliveto": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-jokela": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-nurmijarvi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-masi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-honkatori": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-jakomaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-vierema": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-niipperi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-konala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-helsinki-columbus": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-easton": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-columbus": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kontumarket": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-basilika": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-pohjois-haaga": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-haaga": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-hertta": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-derby": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-redi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-tripla": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-perkkaa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-munkki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-malmi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-sello": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kasarmi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-saari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-ekenas-tammisaari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-tarmola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kumela": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-vihti": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-karkkila": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-orimattila": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-itis": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-fortuna": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kaisaniemi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kamppi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-hatila": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-lippulaiva": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-aurora": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-grani": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-mankkaa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-vattuniemi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-ahtiala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-vaaksy": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-koskituuli": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-palkane": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kuljun-kartano": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kangasala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kaukajarvi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-nekala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-valtari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kaleva": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-tammelan-stadion": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kuninkaankulma": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-harkatie": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-loimaa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-westeri": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-paimio": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-lempola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-lautturi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-torikeskus": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-teljanportti": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-eura": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-mylly": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-hansa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-arena": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-fori": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-turku-skanssi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-piikkio": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-tapiola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-suuris": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-lasihytti": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-veikkola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-pyynpaa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-soukka": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-laitila": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-itapoiju": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-masku": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-ellen": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-runosmaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-herttuankulma": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-porvoo": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-lietori": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-katariina": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-reimari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-linkki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-sakyla": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-pooki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-loviisa-lovisa": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-pirkanpoika": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-loytis": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-herkkuduo": {
+            "misses": 1,
+            "skip_until": 0
+        }
+    },
+    "18-packit (Tölkki)": {
+        "k-citymarket-jarvenpaa": {
             "misses": 1,
             "skip_until": 0
         },
@@ -239,10 +550,6 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-ilola": {
-            "misses": 1,
-            "skip_until": 0
-        },
         "k-supermarket-hakunila": {
             "misses": 1,
             "skip_until": 0
@@ -251,239 +558,11 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-mikkola": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-rekola": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-mikkola": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-vantaa-koivukyla": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-koivukyla": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-riskilakuja": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-ristipuro": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-simonkallio": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-kielotie": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-yliveto": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-jokiniemi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-tikkuri": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-dixi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-vantaa-tammisto": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-kartanonkoski": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-kastanja": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-jumbo": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-tammisto": {
-            "misses": 1,
-            "skip_until": 0
-        },
         "k-supermarket-jokela": {
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-manteli-vantaa": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-suutarila": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-tapuli": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-puistori": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-heikinlaakso": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-hyvinkaankyla": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-hyvinkaa": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-masi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-nurmijarvi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-siltamaki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-toyrynummi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-torpparinmaki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-martinlaakson-ostari": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-martsari": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-honkatori": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-pikkusisko": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-pukinmaki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-jakomaki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-vierema": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-lahde": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-niipperi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-lahderanta": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-klaukkala": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-lansimaki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-louhela": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-savela": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-myyrmaki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-myyrvalinta": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-viikki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-latokartano": {
-            "misses": 1,
-            "skip_until": 0
-        },
         "k-supermarket-myllypuro": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-hameenkyla": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-pihlajisto": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-pahkina": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-vesala": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-siilitie": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-maununneva": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-kontumarket": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-helsinki-easton": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-helsinki-columbus": {
             "misses": 1,
             "skip_until": 0
         },
@@ -495,31 +574,7 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-kannelmaki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-easton": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-columbus": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-karppala": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-haaga": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-derby": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-leppavaara": {
+        "k-supermarket-pohjois-haaga": {
             "misses": 1,
             "skip_until": 0
         },
@@ -527,15 +582,241 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-mellunmaki": {
+        "k-supermarket-munkki": {
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-arabianranta": {
+        "k-citymarket-malmi": {
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-reimarla": {
+        "k-citymarket-sello": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-kasarmi": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-postitalo": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-espoo-iso-omena": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-nummela": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-porvoo": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-turenki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-heinola": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-valkeakoski": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-itis": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-fortuna": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-westbest": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-nastola": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-koskituuli": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-palkane": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-mari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-kuljun-kartano": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-kangasala": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-kaukajarvi": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-suvituuli": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-valtari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-ruokamylly": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-tammelan-stadion": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-pouru": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-lempola": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-pernio": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-torikeskus": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-mylly": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-onnipekka": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-fori": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-tapiola": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-ruokaniitty": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-hameenkatu": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-lietori": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-soukka": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-mynamaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-masku": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-herttuankulma": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-annika": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-katariina": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-pooki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-pirkkala": {
+            "misses": 1,
+            "skip_until": 0
+        }
+    },
+    "7up 6-packit": {
+        "k-market-kyrola": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-saunakallio": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kalevantori": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-satukallio": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-haarajoki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kulomaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-mikkola": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-simonkallio": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-suutarila": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-heikinlaakso": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-hyvinkaankyla": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-siltamaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-toyrynummi": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-vesala": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-siilitie": {
             "misses": 1,
             "skip_until": 0
         },
@@ -551,19 +832,7 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-naapuri": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-redi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-perkkaa": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-tripla": {
+        "k-market-aurinkolahti-helsinki": {
             "misses": 1,
             "skip_until": 0
         },
@@ -571,31 +840,213 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-pikku-redi": {
+        "k-market-pasilan-asema": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-munkkiniemi": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-verkkosaari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-merihaka": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-peltosaari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kasari-helsinki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-nummela": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-pikku-huopalahti": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-aitolahti": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-martti": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kivikko": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-ostersundom": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-alppila": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-ruskeasuo": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kisahalli": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-valittaja": {
+            "misses": 1,
+            "skip_until": 0
+        }
+    },
+    "Mountain Dew 6-packit": {
+        "k-market-sahankulma": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kyrola": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kinnari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-keravan-asema": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-satukallio": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-haarajoki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-kellokoski": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-kivisto": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kulomaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-nikinmaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-hakunila": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-mikkola": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-riskilakuja": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-simonkallio": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-dixi": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kartanonkoski": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-jokela": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-suutarila": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-heikinlaakso": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-hyvinkaankyla": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-siltamaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-toyrynummi": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-pikkusisko": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-pukinmaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-myyrvalinta": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-latokartano": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-vesala": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-myllypadontie": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-siilitie": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-karppala": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-basilika": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kurkimaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-toukola": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-arabianranta": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-rastila": {
             "misses": 1,
             "skip_until": 0
         },
         "k-market-aurinkolahti-helsinki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-helsinki-malmi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-espoo-sello": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-munkki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-malminmaki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-makelankatu": {
             "misses": 1,
             "skip_until": 0
         },
@@ -611,19 +1062,7 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-citymarket-malmi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-sello": {
-            "misses": 1,
-            "skip_until": 0
-        },
         "k-market-sello": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-merihaka": {
             "misses": 1,
             "skip_until": 0
         },
@@ -631,35 +1070,11 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-supermarket-saari": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-kasarmi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-hameenlinna-hameensaari": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-postitalo": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-masurkka": {
-            "misses": 1,
-            "skip_until": 0
-        },
         "k-market-peltosaari": {
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-ruokasaari": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-keinusaari": {
+        "k-supermarket-kasarmi": {
             "misses": 1,
             "skip_until": 0
         },
@@ -679,75 +1094,19 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-citymarket-mantsala": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-espoo-iso-omena": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-iso-omena": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-helsinki-ruoholahti": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-ruoholahti": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-ruoholahti": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-lohja": {
-            "misses": 1,
-            "skip_until": 0
-        },
         "k-market-nummela": {
             "misses": 1,
             "skip_until": 0
         },
-        "k-supermarket-tarmola": {
+        "k-supermarket-nummela": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-porvoo": {
             "misses": 1,
             "skip_until": 0
         },
         "k-market-hakalantori": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-veturi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-munckinkatu": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-riihimaki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-kumela": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-vihti": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-karkkila": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-orimattila": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-turenki": {
             "misses": 1,
             "skip_until": 0
         },
@@ -759,43 +1118,7 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-laaksolahti": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-okeroinen": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-lahti-laune": {
-            "misses": 1,
-            "skip_until": 0
-        },
         "k-market-paavola": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-lahti-paavola": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-lahti-karisma": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-hameenlinna-tiirio": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-hattula": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-heinola": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-valkeakoski": {
             "misses": 1,
             "skip_until": 0
         },
@@ -807,142 +1130,6 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-ukko-pekka": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-pikkupekka": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-itis": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-aurora": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-grani": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-fortuna": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-mankkaa": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-westbest": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-vattuniemi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-kamppi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-tapiola": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-hatila": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-akaa": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-kunkku": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-ruokaniitty": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-merituuli": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-forssa": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-nastola": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-suvituuli": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-kankaro": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-torkkari": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-mari": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-ratina": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-hameenkatu": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-pouru": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-salo": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-suuris": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-kaisaniemi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-lippulaiva": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-lasihytti": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-amerinkulma": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-ruokakippari": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-sorkka": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-lyyra": {
-            "misses": 1,
-            "skip_until": 0
-        },
         "k-market-kivikko": {
             "misses": 1,
             "skip_until": 0
@@ -951,11 +1138,11 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-alppila": {
+        "k-supermarket-itis": {
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-mansku": {
+        "k-market-alppila": {
             "misses": 1,
             "skip_until": 0
         },
@@ -963,15 +1150,7 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-eino-leinon-katu": {
-            "misses": 1,
-            "skip_until": 0
-        },
         "k-market-kisahalli": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-valittaja": {
             "misses": 1,
             "skip_until": 0
         },
@@ -1027,10 +1206,6 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-suomenlinna": {
-            "misses": 1,
-            "skip_until": 0
-        },
         "k-market-katajanokka": {
             "misses": 1,
             "skip_until": 0
@@ -1039,7 +1214,7 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-liisankatu": {
+        "k-supermarket-kaisaniemi": {
             "misses": 1,
             "skip_until": 0
         },
@@ -1047,27 +1222,7 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-etu-toolo": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-pohjoinen-rautatiekatu": {
-            "misses": 1,
-            "skip_until": 0
-        },
         "k-market-pacius": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-kaikala": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-visamaki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-hallituskatu": {
             "misses": 1,
             "skip_until": 0
         },
@@ -1080,10 +1235,6 @@
             "skip_until": 0
         },
         "k-market-esplanadi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-kotikontu": {
             "misses": 1,
             "skip_until": 0
         },
@@ -1107,19 +1258,7 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-roba": {
-            "misses": 1,
-            "skip_until": 0
-        },
         "k-market-ojoinen": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-karhitie": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-sampo": {
             "misses": 1,
             "skip_until": 0
         },
@@ -1135,10 +1274,6 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-pikkuveli": {
-            "misses": 1,
-            "skip_until": 0
-        },
         "k-market-kivi": {
             "misses": 1,
             "skip_until": 0
@@ -1147,381 +1282,77 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-kilo": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-ahtiala": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-vaaksy": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-koskituuli": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-palkane": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-kuljun-kartano": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-kangasala": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-kaukajarvi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-nekala": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-valtari": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-ruokamylly": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-kaleva": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-tammelan-stadion": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-kuninkaankulma": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-harkatie": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-loimaa": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-westeri": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-paimio": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-lempola": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-pernio": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-lautturi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-sastamala": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-torikeskus": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-teljanportti": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-eura": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-mylly": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-onnipekka": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-hansa": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-eurajoen-portti": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-arena": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-turku-lansikeskus": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-turku-ravattula": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-fori": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-turku-kupittaa": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-turku-skanssi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-deli": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-piikkio": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-kuusisto": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-kompis": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-taika": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-karhula": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-itavayla": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-kuninkaanherkku": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-marski": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-sara": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-niiva": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-puumala": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-karpalo": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-perala": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-jyvaskyla-keljo": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-laukaa": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-tikkari": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-market-pasaati": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-kotka": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-kouvola": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-lempaala-ideapark": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-pirkanpoika": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-loytis": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-tampere-turtola": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-tampere-linnainmaa": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-pirkkala": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-herkkuduo": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-tampere-lielahti": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-nokia": {
+        "k-supermarket-grani": {
             "misses": 1,
             "skip_until": 0
         }
     },
-    "Olvi Hard Seltzer Cherry Pop": {
-        "k-supermarket-hyrra": {
-            "misses": 1,
+    "Muumilimu (0.5L)": {
+        "k-market-kyrola": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-citymarket-jarvenpaa": {
-            "misses": 1,
+        "k-market-kinnari": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-supermarket-pajala": {
-            "misses": 1,
+        "k-market-kalevantori": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-supermarket-karuselli": {
-            "misses": 1,
+        "k-market-keravan-asema": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-citymarket-kerava": {
-            "misses": 1,
+        "k-market-ahjontori": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-supermarket-kellokoski": {
-            "misses": 1,
+        "k-market-satukallio": {
+            "misses": 2,
             "skip_until": 0
         },
-        "k-citymarket-vantaa-kivisto": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-kivisto": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-korso": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-nikinmaki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-hakunila": {
-            "misses": 1,
+        "k-market-haarajoki": {
+            "misses": 2,
             "skip_until": 0
         },
         "k-supermarket-oregano": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-mikkola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-riskilakuja": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-ristipuro": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-simonkallio": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-hyvinkaankyla": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-siltamaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-pukinmaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-lansimaki": {
             "misses": 1,
             "skip_until": 0
         },
-        "k-citymarket-mikkola": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-vantaa-koivukyla": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-koivukyla": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-peltola": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-yliveto": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-vantaa-tammisto": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-vantaa-jumbo": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-jumbo": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-tammisto": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-jokela": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-hyvinkaa": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-masi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-nurmijarvi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-torpparinmaki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-martinlaakson-ostari": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-martsari": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-honkatori": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-jakomaki": {
+        "k-market-savela": {
             "misses": 1,
             "skip_until": 0
         },
@@ -1529,31 +1360,15 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-supermarket-lahde": {
+        "k-market-myyrvalinta": {
             "misses": 1,
             "skip_until": 0
         },
-        "k-citymarket-vantaa-myyrmaki": {
+        "k-market-latokartano": {
             "misses": 1,
             "skip_until": 0
         },
-        "k-supermarket-niipperi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-lahderanta": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-klaukkala": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-myyrmaki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-viikki": {
+        "k-market-vesala": {
             "misses": 1,
             "skip_until": 0
         },
@@ -1561,23 +1376,11 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-supermarket-hameenkyla": {
+        "k-market-siilitie": {
             "misses": 1,
             "skip_until": 0
         },
-        "k-supermarket-mustapekka": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-kontumarket": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-helsinki-easton": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-helsinki-columbus": {
+        "k-market-pahkina": {
             "misses": 1,
             "skip_until": 0
         },
@@ -1585,19 +1388,7 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-supermarket-konala": {
-            "misses": 1,
-            "skip_until": 0
-        },
         "k-supermarket-basilika": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-easton": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-columbus": {
             "misses": 1,
             "skip_until": 0
         },
@@ -1605,15 +1396,373 @@
             "misses": 1,
             "skip_until": 0
         },
+        "k-market-toukola": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-rastila": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-munkkiniemi": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-verkkosaari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-peltosaari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-ruokasaari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-keinusaari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kasari-helsinki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-porvoo": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-kumela": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-pikku-huopalahti": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-aitolahti": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-laaksolahti": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-ukko-pekka": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kivikko": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-amerinkulma": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-ruskeasuo": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kisahalli": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-valittaja": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-launonen": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-ruokakippari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kalasatama": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kruunuvuorenranta": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-hameentie-42": {
+            "misses": 1,
+            "skip_until": 0
+        }
+    },
+    "Muumilimu 6-pack (Tölkki)": {
+        "k-market-kalevantori": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-oregano": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-siltamaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-pikkusisko": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-pukinmaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-lansimaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-savela": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-latokartano": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-vesala": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-myllypuro": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-myllypadontie": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-siilitie": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kannelmaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kurkimaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-toukola": {
+            "misses": 1,
+            "skip_until": 0
+        },
         "k-supermarket-haaga": {
             "misses": 1,
             "skip_until": 0
         },
-        "k-supermarket-derby": {
+        "k-market-rastila": {
             "misses": 1,
             "skip_until": 0
         },
-        "k-supermarket-leppavaara": {
+        "k-market-roihuvuori": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-pasilan-asema": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-sture": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-makelankatu": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-munkkiniemi": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-merihaka": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-masurkka": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-keinusaari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kasari-helsinki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-pikku-huopalahti": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-aitolahti": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-paavola": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-ukko-pekka": {
+            "misses": 1,
+            "skip_until": 0
+        }
+    },
+    "Dr. Pepper": {
+        "k-market-kalevantori": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-puistori": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-siltamaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-vesala": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-myllypadontie": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kurkimaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-toukola": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-munkkiniemi": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-verkkosaari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kasari-helsinki": {
+            "misses": 1,
+            "skip_until": 0
+        }
+    },
+    "Nocco Julmust": {
+        "k-supermarket-hyrra": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-lahela": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-sahankulma": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kinnari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-saunakallio": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kalevantori": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-keravan-asema": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-haarajoki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-korso": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kulomaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-mikkola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-ristipuro": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-simonkallio": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kartanonkoski": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-hyvinkaankyla": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-siltamaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-lansimaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-savela": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-myyrvalinta": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-louhela": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-latokartano": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-vesala": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-mustapekka": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-karppala": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-mellunmaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kurkimaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-toukola": {
             "misses": 1,
             "skip_until": 0
         },
@@ -1625,31 +1774,23 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-supermarket-redi": {
+        "k-supermarket-derby": {
             "misses": 1,
             "skip_until": 0
         },
-        "k-supermarket-perkkaa": {
+        "k-market-pasilan-asema": {
             "misses": 1,
             "skip_until": 0
         },
-        "k-supermarket-tripla": {
+        "k-market-makelankatu": {
             "misses": 1,
             "skip_until": 0
         },
-        "k-citymarket-helsinki-malmi": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-citymarket-espoo-sello": {
+        "k-market-munkkiniemi": {
             "misses": 1,
             "skip_until": 0
         },
         "k-supermarket-munkki": {
-            "misses": 1,
-            "skip_until": 0
-        },
-        "k-supermarket-malminmaki": {
             "misses": 1,
             "skip_until": 0
         },
@@ -1661,10 +1802,1454 @@
             "misses": 1,
             "skip_until": 0
         },
+        "k-market-sello": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-peltosaari": {
+            "misses": 1,
+            "skip_until": 0
+        },
         "k-supermarket-saari": {
             "misses": 1,
             "skip_until": 0
         },
+        "k-supermarket-kasarmi": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-hameenlinna-hameensaari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-jatkasaari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-hameensaari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-lohja": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-nummela": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-hakalantori": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-munckinkatu": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-vihti": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-karkkila": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-pikku-huopalahti": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-paavola": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-valkeakoski": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-martti": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-ukko-pekka": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kivikko": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-alppila": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-ruskeasuo": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kisahalli": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-valittaja": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kontio": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-launonen": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-kruunuvuorenranta": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-sorkka": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-lyyra": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-topeliuksenkatu": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-fortuna": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-loppi": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-nihti": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-suomenlinna": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-krunikka": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-liisankatu": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-pacius": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-visamaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-nuppola": {
+            "misses": 1,
+            "skip_until": 0
+        }
+    },
+    "Volt Cola": {
+        "k-supermarket-hyrra": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-lahela": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-parila": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kyrola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kinnari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-jarvenpaa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-saunakallio": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-pajala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-karuselli": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kalevantori": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-kerava": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-keravan-asema": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-ahjontori": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-satukallio": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-haarajoki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kellokoski": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-vantaa-kivisto": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-kivisto": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-korso": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-nikinmaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-ilola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-hakunila": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-oregano": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-mikkola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-rekola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-mikkola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-vantaa-koivukyla": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-koivukyla": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-riskilakuja": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-ristipuro": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-simonkallio": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kielotie": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-yliveto": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-jokiniemi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-tikkuri": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-dixi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-vantaa-tammisto": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kartanonkoski": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kastanja": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-jumbo": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-tammisto": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-jokela": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-manteli-vantaa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-suutarila": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-tapuli": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-puistori": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-heikinlaakso": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-hyvinkaankyla": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-hyvinkaa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-masi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-nurmijarvi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-siltamaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-toyrynummi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-torpparinmaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-martinlaakson-ostari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-martsari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-honkatori": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-pikkusisko": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-pukinmaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-jakomaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-vierema": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-lahde": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-niipperi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-lahderanta": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-klaukkala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-lansimaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-louhela": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-savela": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-myyrmaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-myyrvalinta": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-viikki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-latokartano": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-myllypuro": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-hameenkyla": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-pihlajisto": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-pahkina": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-vesala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-siilitie": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-maununneva": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kontumarket": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-helsinki-easton": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-helsinki-columbus": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-pahkinarinne": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-basilika": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kannelmaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-easton": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-columbus": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-karppala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-haaga": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-derby": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-leppavaara": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-hertta": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-mellunmaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-arabianranta": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-reimarla": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kurkimaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-toukola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-rastila": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-naapuri": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-redi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-perkkaa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-tripla": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-roihuvuori": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-pikku-redi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-aurinkolahti-helsinki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-helsinki-malmi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-espoo-sello": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-munkki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-makelankatu": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-pasilan-asema": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-sture": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-munkkiniemi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-malmi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-sello": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-verkkosaari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-saari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kasarmi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-hameenlinna-hameensaari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-postitalo": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-masurkka": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-peltosaari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-ruokasaari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-keinusaari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-jatkasaari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-hameensaari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kasari-helsinki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-ekenas-tammisaari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-mantsala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-iso-omena": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-helsinki-ruoholahti": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-ruoholahti": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-ruoholahti": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-nummela": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-tarmola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-hakalantori": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-veturi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-munckinkatu": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-riihimaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kumela": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-vihti": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-karkkila": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-orimattila": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-turenki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-pikku-huopalahti": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-aitolahti": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-laaksolahti": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-okeroinen": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-lahti-laune": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-paavola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-lahti-paavola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-lahti-karisma": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-hameenlinna-tiirio": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-hattula": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-heinola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-valkeakoski": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kaakkola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-martti": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-ukko-pekka": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-pikkupekka": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-itis": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-aurora": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-fortuna": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-mankkaa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-westbest": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-vattuniemi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-tapiola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-hatila": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-akaa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kunkku": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-ruokaniitty": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-merituuli": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-forssa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-nastola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-suvituuli": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kankaro": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-torkkari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-mari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-ratina": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-hameenkatu": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-pouru": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-salo": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kaisaniemi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-lasihytti": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-amerinkulma": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-sorkka": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-lyyra": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kivikko": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-ostersundom": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-alppila": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-mansku": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-ruskeasuo": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-eino-leinon-katu": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kisahalli": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-valittaja": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kontio": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-launonen": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kalasatama": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kruunuvuorenranta": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-hameentie-42": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kallio": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-topeliuksenkatu": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-toolontori": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-museokatu": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-tervapata": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-loppi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-linnatuuli": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-nihti": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-suomenlinna": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-krunikka": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-liisankatu": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-meclu": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-etu-toolo": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-pohjoinen-rautatiekatu": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-pacius": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kaikala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-visamaki": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-hallituskatu": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-nuppola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-manu": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-esplanadi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kotikontu": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-erottaja": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-freda": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-eerikinkatu": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-lonnrotinkatu": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-lonkan-herkku": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-roba": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-ojoinen": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-karhitie": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-sampo": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-albertin-herkku": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-pietari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kaivopuisto": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-pikkuveli": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kivi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kilo": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-ahtiala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-vaaksy": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-koskituuli": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-palkane": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kuljun-kartano": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kangasala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kaukajarvi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-nekala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-valtari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-ruokamylly": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-kaleva": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-tammelan-stadion": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-harkatie": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-loimaa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-westeri": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-paimio": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-lempola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-pernio": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-lautturi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-sastamala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-torikeskus": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-teljanportti": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-eura": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-mylly": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-onnipekka": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-hansa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-eurajoen-portti": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-arena": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-turku-ravattula": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-fori": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-turku-kupittaa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-turku-skanssi": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-deli": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-piikkio": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kuusisto": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kompis": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-taika": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-karhula": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-itavayla": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-kuninkaanherkku": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-marski": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-sara": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-niiva": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-puumala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-karpalo": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-perala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-jyvaskyla-keljo": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-laukaa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-tikkari": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-pasaati": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-kotka": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-lempaala-ideapark": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-pirkanpoika": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-loytis": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-tampere-turtola": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-tampere-linnainmaa": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-pirkkala": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-supermarket-herkkuduo": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-citymarket-nokia": {
+            "misses": 2,
+            "skip_until": 0
+        },
+        "k-market-roykka": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-nummela": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-porvoo": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-kirkkonummi": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-biilitalo": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-lietori": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-veikkola": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-rosmariini": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-rauma": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-pyynpaa": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-soukka": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-laitila": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-itapoiju": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-mynamaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-masku": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-ellen": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-raisio-center": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-runosmaki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-herttuankulma": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-nummenpakka": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-annika": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-katariina": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-reimari": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-linkki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-ylojarvi": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-sakyla": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-pooki": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-supermarket-loviisa-lovisa": {
+            "misses": 1,
+            "skip_until": 0
+        }
+    },
+    "Olvi Hard Seltzer Cherry Pop": {
         "k-supermarket-kasarmi": {
             "misses": 1,
             "skip_until": 0
