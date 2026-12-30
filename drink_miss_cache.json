@@ -2092,10 +2092,6 @@
             "misses": 1,
             "skip_until": 0
         },
-        "k-market-kielotie": {
-            "misses": 2,
-            "skip_until": 0
-        },
         "k-market-krunikka": {
             "misses": 2,
             "skip_until": 0
@@ -2216,10 +2212,6 @@
         },
         "k-market-ukko-pekka": {
             "misses": 2,
-            "skip_until": 0
-        },
-        "k-supermarket-hyrra": {
-            "misses": 1,
             "skip_until": 0
         }
     },
@@ -5906,5 +5898,6 @@
             "misses": 1,
             "skip_until": 0
         }
-    }
+    },
+    "Coca-Cola Zero Vanilja 6-pack": {}
 }

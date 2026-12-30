@@ -1,0 +1,344 @@
+[
+  {
+    "id": "6-pack",
+    "label": "6-packit",
+    "search_url": "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=Pepsi%20max&tuote=pepsi-max-033l-tlk-6-pack-6413605015555",
+    "required_keywords": [
+      "6"
+    ],
+    "exclude_keywords": [
+      "dippi",
+      "taffel",
+      "mauste",
+      "kastike",
+      "chip"
+    ],
+    "liters": 1.98,
+    "deposit": 0.9,
+    "buyQuantity": 4,
+    "count_type": "default",
+    "include_in_kokonais": true,
+    "enabled": false
+  },
+  {
+    "id": "24-pack-limut",
+    "label": "24-packit (Limut)",
+    "search_url": "https://www.k-ruoka.fi/haku?q=24%20pack&tuote=coca-cola-zero-033l-kmp-24-pack-6415600550413",
+    "required_keywords": [
+      "24"
+    ],
+    "exclude_keywords": [
+      "novelle",
+      "kivennäisvesi",
+      "vichy"
+    ],
+    "liters": 7.92,
+    "deposit": 2.4,
+    "buyQuantity": 2,
+    "count_type": "default",
+    "include_in_kokonais": true,
+    "enabled": true
+  },
+  {
+    "id": "novelle",
+    "label": "24-packit (Novelle)",
+    "search_url": "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=novelle&tuote=novelle-kivennaisve-033l-kmp-24-pack-6413601003846",
+    "required_keywords": [
+      "novelle"
+    ],
+    "exclude_keywords": [],
+    "liters": 7.92,
+    "deposit": 2.4,
+    "buyQuantity": 2,
+    "count_type": "default",
+    "include_in_kokonais": false,
+    "enabled": false
+  },
+  {
+    "id": "18-pack",
+    "label": "18-packit",
+    "search_url": "https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat/cola-juomat?tuote=pepsi-max-033l-kmp-18-pack-6413605291584",
+    "required_keywords": [
+      "18"
+    ],
+    "exclude_keywords": [
+      "novelle",
+      "kivennäisvesi"
+    ],
+    "liters": 5.94,
+    "deposit": 1.8,
+    "buyQuantity": 2,
+    "count_type": "default",
+    "include_in_kokonais": true,
+    "enabled": false
+  },
+  {
+    "id": "18-pack-tulkki",
+    "label": "18-packit (Tölkki)",
+    "search_url": "https://www.k-ruoka.fi/haku?q=24%20pack%20pepsi&tuote=pepsi-max-033l-tlk-18-pack-6413605203440",
+    "required_keywords": [
+      "18"
+    ],
+    "exclude_keywords": [
+      "novelle",
+      "kivennäisvesi"
+    ],
+    "liters": 5.94,
+    "deposit": 2.7,
+    "buyQuantity": 2,
+    "count_type": "default",
+    "include_in_kokonais": true,
+    "enabled": false
+  },
+  {
+    "id": "7up",
+    "label": "7up 6-packit",
+    "search_url": "https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=7up-zero-sugar-033l-tlk-6-pack-6413605254411",
+    "required_keywords": [
+      "7up"
+    ],
+    "exclude_keywords": [
+      "dippi",
+      "taffel",
+      "mauste",
+      "kastike",
+      "chip"
+    ],
+    "liters": 1.98,
+    "deposit": 0.9,
+    "buyQuantity": 4,
+    "count_type": "default",
+    "include_in_kokonais": true,
+    "enabled": false
+  },
+  {
+    "id": "mountaindew",
+    "label": "Mountain Dew 6-packit",
+    "search_url": "https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=mountain-dew-no-sugar-033l-tlk-6-pack-6413605191600",
+    "required_keywords": [
+      "mountain",
+      "dew"
+    ],
+    "exclude_keywords": [
+      "dippi",
+      "taffel",
+      "mauste",
+      "kastike",
+      "chip"
+    ],
+    "liters": 1.98,
+    "deposit": 0.9,
+    "buyQuantity": 4,
+    "count_type": "default",
+    "include_in_kokonais": true,
+    "enabled": false
+  },
+  {
+    "id": "muumilimu",
+    "label": "Muumilimu (0.5L)",
+    "search_url": "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=Muumi&tuote=muumi-metsamansikka-sokeriton-05l-kmp-6415600566667",
+    "required_keywords": [
+      "0,5l"
+    ],
+    "exclude_keywords": [
+      "dippi",
+      "taffel",
+      "mauste",
+      "kastike",
+      "chip"
+    ],
+    "liters": 0.5,
+    "deposit": 0.2,
+    "buyQuantity": 4,
+    "count_type": "default",
+    "include_in_kokonais": true,
+    "enabled": true
+  },
+  {
+    "id": "muumilimu-6pack",
+    "label": "Muumilimu 6-pack (Tölkki)",
+    "search_url": "https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=muumi-metsamansikka-033l-tlk-6-pack-6415600591737",
+    "required_keywords": [
+      "muumi"
+    ],
+    "exclude_keywords": [
+      "dippi",
+      "taffel",
+      "mauste",
+      "kastike",
+      "chip"
+    ],
+    "liters": 1.98,
+    "deposit": 0.9,
+    "buyQuantity": 4,
+    "count_type": "default",
+    "include_in_kokonais": true,
+    "enabled": true
+  },
+  {
+    "id": "dr-pepper",
+    "label": "Dr. Pepper",
+    "search_url": "https://www.k-ruoka.fi/kauppa/tuotehaku/juomat/virvoitusjuomat?tuote=dr-pepper-original-033l-tlk-6-pack-6415600596589",
+    "required_keywords": [
+      "dr",
+      "pepper"
+    ],
+    "exclude_keywords": [
+      "dippi",
+      "taffel",
+      "mauste",
+      "kastike",
+      "chip"
+    ],
+    "liters": 1.98,
+    "deposit": 0.9,
+    "buyQuantity": 4,
+    "count_type": "default",
+    "include_in_kokonais": true,
+    "enabled": true
+  },
+  {
+    "id": "julmust",
+    "label": "Nocco Julmust",
+    "search_url": "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=julmust&tuote=nocco-julmust-033l-tlk-7340131605853",
+    "required_keywords": [
+      "julmust"
+    ],
+    "exclude_keywords": [
+      "dippi",
+      "taffel",
+      "mauste",
+      "kastike",
+      "chip"
+    ],
+    "liters": 0.33,
+    "deposit": 0.15,
+    "buyQuantity": 4,
+    "count_type": "default",
+    "include_in_kokonais": true,
+    "enabled": true
+  },
+  {
+    "id": "volt-cola",
+    "label": "Volt Cola",
+    "search_url": "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=volt%20cola&tuote=volt-cola-energy-05l-tlk-4027752000795",
+    "required_keywords": [
+      "volt",
+      "cola"
+    ],
+    "exclude_keywords": [
+      "dippi",
+      "taffel",
+      "mauste",
+      "kastike",
+      "chip"
+    ],
+    "liters": 0.5,
+    "deposit": 0.15,
+    "buyQuantity": 4,
+    "count_type": "default",
+    "include_in_kokonais": true,
+    "enabled": false
+  },
+  {
+    "id": "olvi-hard-seltzer-cherry-pop",
+    "label": "Olvi Hard Seltzer Cherry Pop",
+    "search_url": "https://www.k-ruoka.fi/haku?q=Seltzer&tuote=olvi-hard-seltzer-che-pop-45-033l-tlk-6419800082392",
+    "required_keywords": [
+      "cherry",
+      "pop"
+    ],
+    "exclude_keywords": [],
+    "liters": 0.33,
+    "deposit": 0.15,
+    "buyQuantity": 1,
+    "count_type": "drink",
+    "include_in_kokonais": true,
+    "enabled": false
+  },
+  {
+    "id": "koff-ld-vibe-cherry",
+    "label": "Koff Long Drink Vibe Cherry",
+    "search_url": "https://www.k-ruoka.fi/haku?q=Long%20drink%20Cherry&tuote=koff-ld-vibe-55-033l-tlk-6415600595254",
+    "required_keywords": [
+      "koff",
+      "vibe"
+    ],
+    "exclude_keywords": [],
+    "liters": 0.33,
+    "deposit": 0.15,
+    "buyQuantity": 1,
+    "count_type": "drink",
+    "include_in_kokonais": true,
+    "enabled": false
+  },
+  {
+    "id": "coca-cola-zero-vanilja-6pack",
+    "label": "Coca-Cola Zero Vanilja 6-pack",
+    "search_url": "https://www.k-ruoka.fi/kauppa/tuotehaku?haku=cola%20cherry&tuote=coca-cola-zero-vanilja-033-tlk-6-pack-6415600574563",
+    "required_keywords": [
+      "vanilja"
+    ],
+    "exclude_keywords": [
+      "dippi",
+      "taffel",
+      "mauste",
+      "kastike",
+      "chip"
+    ],
+    "liters": 1.98,
+    "deposit": 0.9,
+    "buyQuantity": 4,
+    "count_type": "default",
+    "include_in_kokonais": true,
+    "enabled": true
+  },
+  {
+    "id": "pirkka-lohifile",
+    "label": "Pirkka Lohifilee (n. 850 g)",
+    "search_url": "https://www.k-ruoka.fi/kauppa/tuotehaku/kala-ja-merenelavat/tuorekala/lohi?tuote=pirkka-lohifile-c-n850g-ruodoton-asc-vak-2371635400007",
+    "required_keywords": [
+      "pirkka",
+      "lohifile"
+    ],
+    "exclude_keywords": [],
+    "liters": 0.85,
+    "deposit": 0.0,
+    "buyQuantity": 1,
+    "count_type": "default",
+    "include_in_kokonais": false,
+    "enabled": false
+  },
+  {
+    "id": "nocco-joulukalenteri-2026",
+    "label": "NOCCO Joulukalenteri 2026",
+    "search_url": "https://www.k-ruoka.fi/haku?q=Nocco&tuote=nocco-joulukalenteri-2026-033l-23-tlk-7340131606195",
+    "required_keywords": [
+      "nocco",
+      "joulukalenteri"
+    ],
+    "exclude_keywords": [],
+    "liters": 7.59,
+    "deposit": 3.45,
+    "buyQuantity": 1,
+    "count_type": "default",
+    "include_in_kokonais": false,
+    "enabled": false
+  },
+  {
+    "id": "redbull-joulukalenteri",
+    "label": "Red Bull Joulukalenteri",
+    "search_url": "https://www.k-ruoka.fi/haku?q=Joulukalenteri&tuote=red-bull-joulukalenteri-26-025l-24-tlk-9002490299842",
+    "required_keywords": [
+      "red bull",
+      "joulukalenteri"
+    ],
+    "exclude_keywords": [],
+    "liters": 6.0,
+    "deposit": 3.6,
+    "buyQuantity": 1,
+    "count_type": "default",
+    "include_in_kokonais": false,
+    "enabled": false
+  }
+]
