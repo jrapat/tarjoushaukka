@@ -37,7 +37,7 @@
     "buyQuantity": 2,
     "count_type": "default",
     "include_in_kokonais": true,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "novelle",
@@ -152,7 +152,7 @@
     "buyQuantity": 4,
     "count_type": "default",
     "include_in_kokonais": true,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "muumilimu-6pack",
@@ -195,7 +195,7 @@
     "buyQuantity": 4,
     "count_type": "default",
     "include_in_kokonais": true,
-    "enabled": true
+    "enabled": false
   },
   {
     "id": "julmust",

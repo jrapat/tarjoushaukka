@@ -2263,72 +2263,72 @@
     },
     "Nocco Julmust": {
         "k-supermarket-hyrra": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-market-lahela": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-market-sahankulma": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-market-kinnari": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-market-saunakallio": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-market-kalevantori": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-market-keravan-asema": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-market-haarajoki": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-supermarket-korso": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-market-kulomaki": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-market-mikkola": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-market-ristipuro": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-market-simonkallio": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-market-kartanonkoski": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-market-hyvinkaankyla": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-market-siltamaki": {
-            "misses": 4,
-            "skip_until": 1798396179.1010158
+            "misses": 5,
+            "skip_until": 1798801083.661215
         },
         "k-market-lansimaki": {
-            "misses": 3,
-            "skip_until": 1798396179.1010158
+            "misses": 4,
+            "skip_until": 1798801083.661215
         },
         "k-market-myyrvalinta": {
             "misses": 3,
@@ -2567,8 +2567,8 @@
             "skip_until": 0
         },
         "k-market-heikinlaakso": {
-            "misses": 2,
-            "skip_until": 0
+            "misses": 3,
+            "skip_until": 1798801083.661215
         },
         "k-market-nummela": {
             "misses": 2,
@@ -2587,6 +2587,22 @@
             "skip_until": 0
         },
         "k-market-lonnrotinkatu": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-jumbo": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-tammisto": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-market-savela": {
+            "misses": 1,
+            "skip_until": 0
+        },
+        "k-citymarket-myyrmaki": {
             "misses": 1,
             "skip_until": 0
         }
